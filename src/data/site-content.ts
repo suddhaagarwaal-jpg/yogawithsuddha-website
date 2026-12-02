@@ -64,9 +64,9 @@ export const HERO_CONTENT = {
     "Discover the power of yoga, mindful movement and meditation with personalised guidance from Suddha, an experienced yoga and wellness coach with over 10 years of teaching experience.",
   primaryCta: "Explore My Programs",
   secondaryCta: "Book Your Session",
-  heroImage: "/images/suddha-dancer.jpg",
+  heroImage: "/images/suddha-side-angle.jpg",
   heroImageAlt:
-    "Suddha Agarwaal practicing Dancer Pose (Natarajasana) in a sunlit yoga studio",
+    "Suddha Agarwaal practicing Extended Side Angle Pose in a sunlit yoga studio",
 };
 
 export const WHY_BENEFITS = [
@@ -121,18 +121,18 @@ export const ABOUT_CONTENT = {
   practiceGallery: [
     {
       src: "/images/suddha-lunge.jpg",
-      alt: "Suddha practicing a gentle crescent lunge posture on her yoga mat",
+      alt: "Suddha practicing a low lunge posture on a sage mat in a sunlit oak studio",
       caption: "Mobility & Strength",
     },
     {
-      src: "/images/suddha-side-angle.jpg",
-      alt: "Suddha practicing an open side-angle posture with mindful alignment",
-      caption: "Alignment & Balance",
+      src: "/images/suddha-forward-fold.jpg",
+      alt: "Suddha practicing a standing forward fold posture with mindful alignment",
+      caption: "Flexibility & Alignment",
     },
     {
-      src: "/images/suddha-dancer.jpg",
-      alt: "Suddha practicing Dancer Pose beside sunlit greenery",
-      caption: "Focus & Grace",
+      src: "/images/suddha-side-angle.jpg",
+      alt: "Suddha practicing an extended side-angle posture in natural daylight",
+      caption: "Balance & Focus",
     },
   ],
   introVideo: {

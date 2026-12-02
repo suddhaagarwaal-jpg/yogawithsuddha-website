@@ -142,11 +142,11 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto max-w-lg lg:max-w-none"
           >
-            {/* Primary Hero Image Frame */}
-            <div className="relative aspect-[4/4.6] overflow-hidden rounded-[2rem] border border-[#547C50]/20 bg-[#F6EFE2] shadow-[0_30px_60px_-20px_rgba(46,82,40,0.22)]">
+            {/* Primary Hero Image Frame (4:3 matches 1200x896 studio photography) */}
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-[#547C50]/20 bg-[#F6EFE2] shadow-[0_30px_60px_-20px_rgba(46,82,40,0.22)]">
               <motion.div
                 style={prefersReduced ? undefined : { y: imageY }}
-                className="relative h-[108%] w-full -top-[4%]"
+                className="relative h-[104%] w-full -top-[2%]"
               >
                 <Image
                   src={HERO_CONTENT.heroImage}
@@ -160,21 +160,21 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
               {/* Soft botanical gradient overlay for calm cohesion */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E3B1A]/55 via-transparent to-[#FCF8F0]/10"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E3B1A]/60 via-transparent to-transparent"
               />
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-[#FCF8F0]">
+              <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between text-[#FCF8F0] sm:bottom-5 sm:left-6 sm:right-6">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#EAD9BA]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#EAD9BA]">
                     Yoga with Suddha
                   </p>
-                  <p className="font-display text-xl font-medium sm:text-2xl">
+                  <p className="font-display text-lg font-medium sm:text-2xl">
                     Mindful Movement, Breath &amp; Stillness
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Floating Branded Meditation Portrait Card */}
+            {/* Floating Branded Coaching Card */}
             <motion.div
               animate={prefersReduced ? undefined : { y: [0, -8, 0] }}
               transition={{
@@ -184,10 +184,10 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
               }}
               className="hidden sm:flex items-center gap-3.5 rounded-2xl border border-[#547C50]/20 bg-[#FFFDF8]/95 p-3 pr-5 shadow-[0_18px_36px_-12px_rgba(30,59,26,0.22)] backdrop-blur-md sm:absolute sm:-bottom-6 sm:-left-6"
             >
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[#547C50]/30">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[#547C50]/30 bg-[#FCF8F0]">
                 <Image
-                  src="/images/suddha-meditation-glow.jpg"
-                  alt="Suddha Agarwaal in meditation"
+                  src="/images/logo.jpg"
+                  alt="Yoga with Suddha emblem"
                   fill
                   sizes="56px"
                   className="object-cover"

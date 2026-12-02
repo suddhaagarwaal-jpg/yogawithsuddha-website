@@ -17,31 +17,31 @@ export function AboutSection({ onOpenBooking }: AboutSectionProps) {
           {/* Left: Branded Portrait + Real Practice Gallery */}
           <FadeInUp className="lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-[#547C50]/20 bg-[#FFFDF8] p-3 shadow-[0_24px_48px_-20px_rgba(46,82,40,0.22)]">
-                <div className="relative h-full w-full overflow-hidden rounded-[1.5rem]">
+              <div className="relative aspect-square overflow-hidden rounded-full border border-[#547C50]/20 bg-[#FFFDF8] p-2.5 shadow-[0_24px_48px_-20px_rgba(46,82,40,0.22)]">
+                <div className="relative h-full w-full overflow-hidden rounded-full">
                   <Image
                     src={ABOUT_CONTENT.portraitImage}
                     alt={ABOUT_CONTENT.portraitAlt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover"
+                    className="object-cover object-center"
                   />
                 </div>
               </div>
 
-              {/* Practice thumbnails strip from uploaded studio photos */}
-              <div className="mt-4 grid grid-cols-3 gap-3">
+              {/* Practice thumbnails strip from cohesive studio photos */}
+              <div className="mt-6 grid grid-cols-3 gap-3">
                 {ABOUT_CONTENT.practiceGallery.map((photo) => (
                   <div
                     key={photo.src}
-                    className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#547C50]/15 bg-[#F6EFE2]"
+                    className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#547C50]/15 bg-[#F6EFE2] shadow-sm"
                   >
                     <Image
                       src={photo.src}
                       alt={photo.alt}
                       fill
-                      sizes="160px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 33vw, 180px"
+                      className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1E3B1A]/75 to-transparent px-2 py-1.5">
                       <p className="text-[11px] font-medium text-[#FCF8F0]">
