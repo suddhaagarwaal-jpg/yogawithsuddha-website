@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  /* Extracted directly from Yoga with Suddha logo & brand portraits */
+  --bg-ivory: #fcf8f0;
+  --bg-cream: #f6efe2;
+  --bg-sand: #efe4d1;
+  --surface-card: #fffdf8;
+  --brand-sage: #547c50;
+  --brand-sage-soft: #6f946b;
+  --brand-forest: #2e5228;
+  --brand-deep: #1e3b1a;
+  --brand-gold: #c8a870;
+  --brand-gold-soft: #ead9ba;
+  --ink-primary: #1f291e;
+  --ink-secondary: #4d594b;
+  --border-subtle: rgba(84, 124, 80, 0.16);
+}
+
+@theme inline {
+  --color-ivory: var(--bg-ivory);
+  --color-cream: var(--bg-cream);
+  --color-sand: var(--bg-sand);
+  --color-card: var(--surface-card);
+  --color-sage: var(--brand-sage);
+  --color-sage-soft: var(--brand-sage-soft);
+  --color-forest: var(--brand-forest);
+  --color-deep: var(--brand-deep);
+  --color-gold: var(--brand-gold);
+  --color-gold-soft: var(--brand-gold-soft);
+  --color-ink: var(--ink-primary);
+  --color-muted: var(--ink-secondary);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-jakarta);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Soft botanical selection highlight */
+::selection {
+  background-color: rgba(84, 124, 80, 0.2);
+  color: var(--brand-deep);
+}
