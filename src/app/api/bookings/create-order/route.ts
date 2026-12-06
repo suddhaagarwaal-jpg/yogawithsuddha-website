@@ -8,7 +8,24 @@ import {
   getRazorpayClient,
   isRazorpayConfigured,
 } from "@/lib/booking-service";
+import type { MarketCountryCode } from "@/lib/pricing-config";
 import { isDatabaseAvailable, prisma } from "@/lib/prisma";
+import {
+  checkTrialEligibilityAndCredit,
+  getPricingCatalog,
+} from "@/lib/trial-booking-service";
+
+function inferMarketCode(
+  currency: string,
+  marketCode?: MarketCountryCode
+): MarketCountryCode {
+  if (marketCode) return marketCode;
+  if (currency === "GBP") return "UK";
+  if (currency === "AUD") return "AUSTRALIA";
+  if (currency === "AED") return "UAE";
+  if (currency === "INR") return "INDIA";
+  return "USA";
+}
 
 export async function POST(request: Request) {
   try {
@@ -26,25 +43,56 @@ export async function POST(request: Request) {
     }
 
     const input = parsed.data;
-    const programs = await getActivePrograms();
-    const selectedProgram = programs.find((p) => p.slug === input.programSlug);
+    const [programs, catalog] = await Promise.all([
+      getActivePrograms(),
+      getPricingCatalog(),
+    ]);
 
-    if (!selectedProgram) {
-      return NextResponse.json(
-        { error: "Selected program was not found." },
-        { status: 404 }
-      );
+    const marketCode = inferMarketCode(input.currency, input.marketCode);
+    const isPrivate20Hr =
+      input.programSlug === "holistic-wellness-coaching" ||
+      input.programSlug === "20-hour-personal-wellness-coaching";
+
+    let selectedName = catalog.privateCoaching.title;
+    let originalAmountMinor = catalog.privateCoaching.pricesMinor[marketCode];
+
+    if (!isPrivate20Hr) {
+      const selectedProgram = programs.find((p) => p.slug === input.programSlug);
+      if (!selectedProgram) {
+        return NextResponse.json(
+          { error: "Selected program was not found." },
+          { status: 404 }
+        );
+      }
+      selectedName = selectedProgram.name;
+      originalAmountMinor = selectedProgram.pricesMinor[input.currency];
     }
 
-    // Authoritative server-side price lookup (never trust client-submitted price)
-    const amountMinor = selectedProgram.pricesMinor[input.currency];
-    if (!Number.isInteger(amountMinor) || amountMinor <= 0) {
+    if (!Number.isInteger(originalAmountMinor) || originalAmountMinor <= 0) {
       return NextResponse.json(
         { error: `Pricing is not configured for ${input.currency}.` },
         { status: 422 }
       );
     }
 
+    // Apply backend-verified 7-day Trial Fee Credit when enrolling in the 20-Hour Programme
+    let trialCreditMinor = 0;
+    let trialBookingId: string | null = null;
+    if (isPrivate20Hr) {
+      const creditCheck = await checkTrialEligibilityAndCredit({
+        email: input.email,
+        marketCode,
+      });
+      if (creditCheck.eligibleForCredit && creditCheck.trialBookingId) {
+        trialCreditMinor = Math.min(
+          creditCheck.creditAmountMinor,
+          originalAmountMinor - 100
+        );
+        trialBookingId = creditCheck.trialBookingId;
+      }
+    }
+
+    const finalAmountMinor = originalAmountMinor - trialCreditMinor;
     const bookingReference = generateBookingReference();
     const dbReady = await isDatabaseAvailable();
     const razorpayReady = isRazorpayConfigured();
@@ -56,14 +104,15 @@ export async function POST(request: Request) {
     if (razorpayReady && razorpay) {
       try {
         const order = await razorpay.orders.create({
-          amount: amountMinor,
+          amount: finalAmountMinor,
           currency: input.currency,
           receipt: bookingReference,
           notes: {
-            programSlug: selectedProgram.slug,
-            programName: selectedProgram.name,
+            programSlug: input.programSlug,
+            programName: selectedName,
             country: input.country,
             timezone: input.clientTimezone,
+            trialCreditMinor: String(trialCreditMinor),
           },
         });
         razorpayOrderId = order.id;
@@ -74,14 +123,13 @@ export async function POST(request: Request) {
         return NextResponse.json(
           {
             error:
-              "Unable to create Razorpay order for the selected currency. Please confirm international currency activation in your Razorpay dashboard or try another currency.",
+              "Unable to create Razorpay order for the selected currency. Please confirm international currency activation in your Razorpay dashboard or contact Sudha for an approved payment link.",
             details: errorMessage,
           },
           { status: 422 }
         );
       }
     } else {
-      // Local preview order ID when Razorpay keys are not yet configured in .env
       razorpayOrderId = `order_preview_${crypto.randomBytes(6).toString("hex")}`;
     }
 
@@ -106,24 +154,24 @@ export async function POST(request: Request) {
           },
         });
 
-        const dbProgram = await tx.program.findUnique({
-          where: { slug: selectedProgram.slug },
-          select: { id: true },
-        });
-
         const booking = await tx.booking.create({
           data: {
             bookingReference,
             customerId: customer.id,
-            programId: dbProgram?.id ?? null,
-            programSlug: selectedProgram.slug,
-            programName: selectedProgram.name,
+            programSlug: input.programSlug,
+            programName: selectedName,
             preferredTime: input.preferredTime,
             clientTimezone: input.clientTimezone,
             preferredStartDate: input.preferredStartDate || null,
             message: input.message || null,
             currency: input.currency,
-            amountMinor,
+            originalAmountMinor,
+            trialCreditMinor,
+            amountMinor: finalAmountMinor,
+            trialBookingId,
+            sessionsTotal: catalog.privateCoaching.totalSessions,
+            sessionDurationMin: catalog.privateCoaching.sessionDurationMin,
+            weeksDuration: catalog.privateCoaching.weeksDuration,
             status: "PENDING",
           },
         });
@@ -134,7 +182,7 @@ export async function POST(request: Request) {
             customerId: customer.id,
             provider: "razorpay",
             razorpayOrderId,
-            amountMinor,
+            amountMinor: finalAmountMinor,
             currency: input.currency,
             status: "CREATED",
           },
@@ -149,14 +197,15 @@ export async function POST(request: Request) {
         bookingId: result.bookingId,
         bookingReference,
         razorpayOrderId,
-        amountMinor,
+        originalAmountMinor,
+        trialCreditMinor,
+        amountMinor: finalAmountMinor,
         currency: input.currency,
-        programName: selectedProgram.name,
+        programName: selectedName,
         keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || null,
       });
     }
 
-    // Preview store fallback when MySQL is not yet connected
     const bookingId = `prev_${crypto.randomUUID()}`;
     getPreviewStore().set(bookingId, {
       bookingId,
@@ -165,12 +214,15 @@ export async function POST(request: Request) {
       email: input.email.toLowerCase(),
       country: input.country,
       whatsappFull: `${input.whatsappCode} ${input.whatsappNumber}`,
-      programSlug: selectedProgram.slug,
-      programName: selectedProgram.name,
+      programSlug: input.programSlug,
+      programName: selectedName,
       preferredTime: input.preferredTime,
       clientTimezone: input.clientTimezone,
       currency: input.currency,
-      amountMinor,
+      originalAmountMinor,
+      trialCreditMinor,
+      trialBookingId,
+      amountMinor: finalAmountMinor,
       razorpayOrderId,
       status: "PENDING",
     });
@@ -181,9 +233,11 @@ export async function POST(request: Request) {
       bookingId,
       bookingReference,
       razorpayOrderId,
-      amountMinor,
+      originalAmountMinor,
+      trialCreditMinor,
+      amountMinor: finalAmountMinor,
       currency: input.currency,
-      programName: selectedProgram.name,
+      programName: selectedName,
       keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || null,
     });
   } catch (error) {

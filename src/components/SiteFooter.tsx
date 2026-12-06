@@ -155,13 +155,28 @@ export function SiteFooter() {
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#EAD9BA]">
               Connect
             </p>
-            <div className="mt-4 space-y-3 text-sm">
+            <div className="mt-4 space-y-2.5 text-sm">
               <a
                 href={`mailto:${BRAND_CONTACT.email}`}
                 className="flex items-center gap-2 text-[#FCF8F0]/85 hover:text-[#FCF8F0]"
               >
                 <Mail className="h-4 w-4 text-[#EAD9BA]" />
                 <span>{BRAND_CONTACT.email}</span>
+              </a>
+              <a
+                href={`mailto:${BRAND_CONTACT.secondaryEmail}`}
+                className="flex items-center gap-2 text-xs text-[#FCF8F0]/75 hover:text-[#FCF8F0]"
+              >
+                <Mail className="h-3.5 w-3.5 text-[#EAD9BA]" />
+                <span>{BRAND_CONTACT.secondaryEmail}</span>
+              </a>
+              <a
+                href={BRAND_CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-xs font-medium text-[#EAD9BA] hover:text-[#FCF8F0]"
+              >
+                WhatsApp: {BRAND_CONTACT.whatsappDisplay}
               </a>
               <div className="flex flex-wrap gap-2.5">
                 <a

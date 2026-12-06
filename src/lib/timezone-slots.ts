@@ -1,0 +1,297 @@
+/**
+ * Reliable IST <-> UTC <-> Client IANA Timezone Scheduling Engine
+ * IST (Asia/Kolkata) is fixed at UTC+05:30 with no daylight saving time.
+ * Client timezone conversions use Intl.DateTimeFormat with the IANA zone,
+ * ensuring accurate Daylight Saving Time (DST) handling for USA, UK & Australia.
+ */
+
+export interface AvailabilityRuleItem {
+  id: string;
+  weekday: number; // 0 = Sun ... 6 = Sat
+  startTimeIst: string; // "HH:MM"
+  endTimeIst: string; // "HH:MM"
+  slotDurationMin: number;
+  bufferMin: number;
+  isEnabled: boolean;
+}
+
+export interface BlockedDateItem {
+  id: string;
+  dateStr: string; // "YYYY-MM-DD" in IST
+  startTimeIst?: string | null;
+  endTimeIst?: string | null;
+  reason: string;
+  isHoliday: boolean;
+}
+
+export interface CustomSlotItem {
+  id: string;
+  dateStr: string;
+  startTimeIst: string;
+  isActive: boolean;
+}
+
+export interface ComputedTimeSlot {
+  slotStartUtc: string; // ISO string
+  slotEndUtc: string; // ISO string
+  slotDateIst: string; // YYYY-MM-DD
+  slotTimeIst: string; // HH:MM
+  istDisplay: string; // e.g. "07:00 AM – 08:00 AM IST"
+  clientDateDisplay: string; // e.g. "Mon, Dec 7, 2026"
+  clientTimeDisplay: string; // e.g. "8:30 PM – 9:30 PM EST"
+  clientTimezone: string;
+}
+
+export const DEFAULT_AVAILABILITY_RULES: AvailabilityRuleItem[] = [
+  {
+    id: "rule-sun",
+    weekday: 0,
+    startTimeIst: "08:00",
+    endTimeIst: "12:00",
+    slotDurationMin: 60,
+    bufferMin: 15,
+    isEnabled: false,
+  },
+  {
+    id: "rule-mon",
+    weekday: 1,
+    startTimeIst: "07:00",
+    endTimeIst: "20:00",
+    slotDurationMin: 60,
+    bufferMin: 15,
+    isEnabled: true,
+  },
+  {
+    id: "rule-tue",
+    weekday: 2,
+    startTimeIst: "07:00",
+    endTimeIst: "20:00",
+    slotDurationMin: 60,
+    bufferMin: 15,
+    isEnabled: true,
+  },
+  {
+    id: "rule-wed",
+    weekday: 3,
+    startTimeIst: "07:00",
+    endTimeIst: "20:00",
+    slotDurationMin: 60,
+    bufferMin: 15,
+    isEnabled: true,
+  },
+  {
+    id: "rule-thu",
+    weekday: 4,
+    startTimeIst: "07:00",
+    endTimeIst: "20:00",
+    slotDurationMin: 60,
+    bufferMin: 15,
+    isEnabled: true,
+  },
+  {
+    id: "rule-fri",
+    weekday: 5,
+    startTimeIst: "07:00",
+    endTimeIst: "20:00",
+    slotDurationMin: 60,
+    bufferMin: 15,
+    isEnabled: true,
+  },
+  {
+    id: "rule-sat",
+    weekday: 6,
+    startTimeIst: "08:00",
+    endTimeIst: "14:00",
+    slotDurationMin: 60,
+    bufferMin: 15,
+    isEnabled: true,
+  },
+];
+
+function parseMinutes(hhmm: string): number {
+  const [h, m] = hhmm.split(":").map(Number);
+  return h * 60 + m;
+}
+
+function formatMinutes(totalMin: number): string {
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+}
+
+export function istDateTimeToUtcDate(dateStr: string, timeIst: string): Date {
+  // IST is always +05:30
+  return new Date(`${dateStr}T${timeIst}:00+05:30`);
+}
+
+export function getIstTodayStr(now = new Date()): string {
+  const formatter = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  return formatter.format(now);
+}
+
+export function addDaysToDateStr(dateStr: string, days: number): string {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + days));
+  return dt.toISOString().slice(0, 10);
+}
+
+export function getIstWeekday(dateStr: string): number {
+  const utcNoon = new Date(`${dateStr}T12:00:00+05:30`);
+  return utcNoon.getUTCDay();
+}
+
+export function formatSlotInTimezone(
+  startUtc: Date,
+  endUtc: Date,
+  timeZone: string
+): { dateDisplay: string; timeDisplay: string } {
+  const safeTz = validateIanaTimezone(timeZone);
+  const dateDisplay = new Intl.DateTimeFormat("en-US", {
+    timeZone: safeTz,
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(startUtc);
+
+  const startStr = new Intl.DateTimeFormat("en-US", {
+    timeZone: safeTz,
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(startUtc);
+
+  const endStr = new Intl.DateTimeFormat("en-US", {
+    timeZone: safeTz,
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZoneName: "short",
+  }).format(endUtc);
+
+  return {
+    dateDisplay,
+    timeDisplay: `${startStr} – ${endStr}`,
+  };
+}
+
+export function validateIanaTimezone(tz: string): string {
+  try {
+    Intl.DateTimeFormat(undefined, { timeZone: tz });
+    return tz;
+  } catch {
+    return "UTC";
+  }
+}
+
+/**
+ * Generates available 60-minute trial slots for a given IST date range,
+ * respecting weekday rules, buffers, blocked dates/hours, custom slots,
+ * minimum lead time (2 hours), and existing confirmed/active pending bookings.
+ */
+export function computeAvailableSlotsForDate(params: {
+  dateStr: string;
+  clientTimezone: string;
+  rules: AvailabilityRuleItem[];
+  blockedDates: BlockedDateItem[];
+  customSlots: CustomSlotItem[];
+  bookedUtcRanges: Array<{ startUtc: Date; endUtc: Date }>;
+  now?: Date;
+}): ComputedTimeSlot[] {
+  const now = params.now ?? new Date();
+  const minBookingTime = new Date(now.getTime() + 2 * 60 * 60 * 1000); // 2h notice
+  const weekday = getIstWeekday(params.dateStr);
+  const rule = params.rules.find((r) => r.weekday === weekday);
+
+  // Full-day block check
+  const dayBlocks = params.blockedDates.filter((b) => b.dateStr === params.dateStr);
+  if (dayBlocks.some((b) => !b.startTimeIst || !b.endTimeIst)) {
+    return [];
+  }
+
+  const candidateTimes = new Set<string>();
+  const duration = rule?.slotDurationMin ?? 60;
+  const buffer = rule?.bufferMin ?? 15;
+
+  if (rule && rule.isEnabled) {
+    const startMin = parseMinutes(rule.startTimeIst);
+    const endMin = parseMinutes(rule.endTimeIst);
+    for (
+      let cursor = startMin;
+      cursor + duration <= endMin;
+      cursor += duration + buffer
+    ) {
+      candidateTimes.add(formatMinutes(cursor));
+    }
+  }
+
+  for (const cs of params.customSlots) {
+    if (cs.dateStr === params.dateStr && cs.isActive) {
+      candidateTimes.add(cs.startTimeIst);
+    }
+  }
+
+  const sortedTimes = Array.from(candidateTimes).sort();
+  const available: ComputedTimeSlot[] = [];
+
+  for (const timeIst of sortedTimes) {
+    const startMin = parseMinutes(timeIst);
+    const endMin = startMin + duration;
+
+    // Check partial blocked windows on this date
+    const hitsBlockedWindow = dayBlocks.some((b) => {
+      if (!b.startTimeIst || !b.endTimeIst) return true;
+      const bStart = parseMinutes(b.startTimeIst);
+      const bEnd = parseMinutes(b.endTimeIst);
+      return startMin < bEnd && endMin > bStart;
+    });
+    if (hitsBlockedWindow) continue;
+
+    const slotStartUtc = istDateTimeToUtcDate(params.dateStr, timeIst);
+    const slotEndUtc = new Date(slotStartUtc.getTime() + duration * 60 * 1000);
+
+    if (slotStartUtc <= minBookingTime) continue;
+
+    // Double-booking & buffer collision check
+    const bufferMs = buffer * 60 * 1000;
+    const conflicts = params.bookedUtcRanges.some((booked) => {
+      const existingStart = booked.startUtc.getTime() - bufferMs;
+      const existingEnd = booked.endUtc.getTime() + bufferMs;
+      return (
+        slotStartUtc.getTime() < existingEnd &&
+        slotEndUtc.getTime() > existingStart
+      );
+    });
+    if (conflicts) continue;
+
+    const istFormatted = formatSlotInTimezone(
+      slotStartUtc,
+      slotEndUtc,
+      "Asia/Kolkata"
+    );
+    const clientFormatted = formatSlotInTimezone(
+      slotStartUtc,
+      slotEndUtc,
+      params.clientTimezone
+    );
+
+    const istTimeClean = istFormatted.timeDisplay.replace(/GMT\+5:30|IST/g, "IST");
+    available.push({
+      slotStartUtc: slotStartUtc.toISOString(),
+      slotEndUtc: slotEndUtc.toISOString(),
+      slotDateIst: params.dateStr,
+      slotTimeIst: timeIst,
+      istDisplay: `${istFormatted.dateDisplay}, ${istTimeClean}`,
+      clientDateDisplay: clientFormatted.dateDisplay,
+      clientTimeDisplay: clientFormatted.timeDisplay,
+      clientTimezone: validateIanaTimezone(params.clientTimezone),
+    });
+  }
+
+  return available;
+}

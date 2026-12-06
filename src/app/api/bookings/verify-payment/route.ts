@@ -6,6 +6,7 @@ import {
   verifyRazorpaySignature,
 } from "@/lib/booking-service";
 import { isDatabaseAvailable, prisma } from "@/lib/prisma";
+import { getPreviewTrialState } from "@/lib/trial-booking-service";
 
 export async function POST(request: Request) {
   try {
@@ -23,7 +24,6 @@ export async function POST(request: Request) {
     const razorpayConfigured = isRazorpayConfigured();
     const dbReady = await isDatabaseAvailable();
 
-    // Never allow client-triggered preview bypass when live Razorpay keys are active
     if (razorpayConfigured) {
       const secret = process.env.RAZORPAY_KEY_SECRET!;
       const valid = verifyRazorpaySignature({
@@ -68,11 +68,11 @@ export async function POST(request: Request) {
         );
       }
 
-      // Prevent duplicate payment processing (idempotency guard)
       if (existingPayment.status === "CAPTURED") {
         return NextResponse.json({
           verified: true,
           alreadyProcessed: true,
+          persistedToDatabase: true,
           bookingReference: existingPayment.booking.bookingReference,
           razorpayPaymentId: existingPayment.razorpayPaymentId,
           verifiedAt: existingPayment.verifiedAt,
@@ -80,8 +80,8 @@ export async function POST(request: Request) {
       }
 
       const now = new Date();
-      await prisma.$transaction([
-        prisma.payment.update({
+      await prisma.$transaction(async (tx) => {
+        await tx.payment.update({
           where: { id: existingPayment.id },
           data: {
             razorpayPaymentId: input.razorpayPaymentId,
@@ -89,12 +89,20 @@ export async function POST(request: Request) {
             status: "CAPTURED",
             verifiedAt: now,
           },
-        }),
-        prisma.booking.update({
+        });
+        await tx.booking.update({
           where: { id: existingPayment.bookingId },
           data: { status: "CONFIRMED" },
-        }),
-      ]);
+        });
+        if (existingPayment.booking.trialBookingId) {
+          await tx.trialBooking.update({
+            where: { id: existingPayment.booking.trialBookingId },
+            data: {
+              creditAppliedBookingId: existingPayment.booking.bookingReference,
+            },
+          });
+        }
+      });
 
       return NextResponse.json({
         verified: true,
@@ -106,7 +114,6 @@ export async function POST(request: Request) {
       });
     }
 
-    // Preview store verification when MySQL is not connected yet
     const record = getPreviewStore().get(input.bookingId);
     if (!record || record.razorpayOrderId !== input.razorpayOrderId) {
       return NextResponse.json(
@@ -129,6 +136,15 @@ export async function POST(request: Request) {
     record.status = "CONFIRMED";
     record.razorpayPaymentId = input.razorpayPaymentId;
     record.verifiedAt = new Date().toISOString();
+
+    if (record.trialBookingId) {
+      const trial = getPreviewTrialState().trialBookings.find(
+        (t) => t.id === record.trialBookingId
+      );
+      if (trial) {
+        trial.creditAppliedBookingId = record.bookingReference;
+      }
+    }
 
     return NextResponse.json({
       verified: true,

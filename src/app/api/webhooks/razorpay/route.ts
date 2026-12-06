@@ -94,6 +94,15 @@ export async function POST(request: Request) {
           razorpayPaymentId: paymentId,
         },
       });
+
+      await prisma.trialBooking.updateMany({
+        where: { razorpayOrderId: orderId, status: { not: "CONFIRMED" } },
+        data: {
+          status: "CONFIRMED",
+          razorpayPaymentId: paymentId,
+          verifiedAt: new Date(),
+        },
+      });
     } else if (event.event === "payment.failed") {
       await prisma.payment.updateMany({
         where: { razorpayOrderId: orderId, status: "CREATED" },
@@ -103,6 +112,11 @@ export async function POST(request: Request) {
             paymentEntity?.error_description || "Webhook reported payment failure",
           rawPayload: event as object,
         },
+      });
+
+      await prisma.trialBooking.updateMany({
+        where: { razorpayOrderId: orderId, status: "PENDING" },
+        data: { status: "FAILED" },
       });
     }
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteShell } from "@/components/SiteShell";
-import { getProgramsWithOverrides } from "@/lib/platform-store";
+import { getPricingCatalog } from "@/lib/trial-booking-service";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -76,7 +76,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const programs = await getProgramsWithOverrides().catch(() => undefined);
+  const pricingCatalog = await getPricingCatalog().catch(() => undefined);
 
   return (
     <html
@@ -84,7 +84,7 @@ export default async function RootLayout({
       className={`${cormorant.variable} ${jakarta.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-[#FCF8F0] text-[#1F291E]">
-        <SiteShell initialPrograms={programs}>{children}</SiteShell>
+        <SiteShell initialPricingCatalog={pricingCatalog}>{children}</SiteShell>
       </body>
     </html>
   );

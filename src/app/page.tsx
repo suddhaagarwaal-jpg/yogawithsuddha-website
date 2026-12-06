@@ -1,26 +1,11 @@
 import { HomePlatform } from "@/components/HomePlatform";
 import { FAQS } from "@/data/site-content";
-import {
-  getCredentialsList,
-  getTestimonialsList,
-  getWellnessCoachingConfig,
-} from "@/lib/platform-store";
+import { getPricingCatalog } from "@/lib/trial-booking-service";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [credentials, testimonials, wellnessConfig] = await Promise.all([
-    getCredentialsList(false),
-    getTestimonialsList(false),
-    getWellnessCoachingConfig(),
-  ]);
+  const catalog = await getPricingCatalog();
 
-  return (
-    <HomePlatform
-      credentials={credentials}
-      testimonials={testimonials}
-      faqs={FAQS}
-      wellnessConfig={wellnessConfig}
-    />
-  );
+  return <HomePlatform faqs={FAQS} catalog={catalog} />;
 }

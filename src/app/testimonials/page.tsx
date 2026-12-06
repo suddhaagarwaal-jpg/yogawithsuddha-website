@@ -12,10 +12,11 @@ export const dynamic = "force-dynamic";
 
 export default async function TestimonialsPage() {
   const testimonials = await getTestimonialsList(false);
+  const verifiedOnly = testimonials.filter((t) => !t.isPlaceholder);
 
   return (
     <div className="bg-[#FCF8F0]">
-      <TestimonialsSection testimonials={testimonials} />
+      <TestimonialsSection testimonials={verifiedOnly} />
     </div>
   );
 }

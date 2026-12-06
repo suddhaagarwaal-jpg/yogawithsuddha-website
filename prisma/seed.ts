@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { Prisma, PrismaClient } from "@prisma/client";
 import {
   CREDENTIALS,
   DEFAULT_INDIA_MEMBERSHIPS,
@@ -8,6 +8,8 @@ import {
   PROGRAMS,
   TESTIMONIALS,
 } from "../src/data/site-content";
+import { DEFAULT_PRICING_CATALOG } from "../src/lib/pricing-config";
+import { DEFAULT_AVAILABILITY_RULES } from "../src/lib/timezone-slots";
 
 const prisma = new PrismaClient();
 
@@ -24,8 +26,8 @@ async function main() {
         durationLabel: p.durationLabel,
         scheduleInfo: p.scheduleInfo,
         suitableFor: p.suitableFor,
-        featuresJson: p.features,
-        pricesJson: p.pricesMinor,
+        featuresJson: p.features as unknown as Prisma.InputJsonValue,
+        pricesJson: p.pricesMinor as unknown as Prisma.InputJsonValue,
         isRecommended: p.isRecommended,
         isPlaceholder: p.isPlaceholder,
         sortOrder: i,
@@ -37,8 +39,8 @@ async function main() {
         durationLabel: p.durationLabel,
         scheduleInfo: p.scheduleInfo,
         suitableFor: p.suitableFor,
-        featuresJson: p.features,
-        pricesJson: p.pricesMinor,
+        featuresJson: p.features as unknown as Prisma.InputJsonValue,
+        pricesJson: p.pricesMinor as unknown as Prisma.InputJsonValue,
         isRecommended: p.isRecommended,
         isPlaceholder: p.isPlaceholder,
         sortOrder: i,
@@ -120,7 +122,7 @@ async function main() {
         billingLabel: m.billingLabel,
         priceInrMinor: m.priceInrMinor,
         mode: m.mode,
-        featuresJson: m.features,
+        featuresJson: m.features as unknown as Prisma.InputJsonValue,
         isPopular: m.isPopular,
         isActive: m.isActive,
         sortOrder: i,
@@ -133,7 +135,7 @@ async function main() {
         billingLabel: m.billingLabel,
         priceInrMinor: m.priceInrMinor,
         mode: m.mode,
-        featuresJson: m.features,
+        featuresJson: m.features as unknown as Prisma.InputJsonValue,
         isPopular: m.isPopular,
         isActive: m.isActive,
         sortOrder: i,
@@ -141,12 +143,48 @@ async function main() {
     });
   }
 
+  for (const rule of DEFAULT_AVAILABILITY_RULES) {
+    await prisma.availabilityRule.upsert({
+      where: { weekday: rule.weekday },
+      update: {
+        startTimeIst: rule.startTimeIst,
+        endTimeIst: rule.endTimeIst,
+        slotDurationMin: rule.slotDurationMin,
+        bufferMin: rule.bufferMin,
+        isEnabled: rule.isEnabled,
+      },
+      create: {
+        weekday: rule.weekday,
+        startTimeIst: rule.startTimeIst,
+        endTimeIst: rule.endTimeIst,
+        slotDurationMin: rule.slotDurationMin,
+        bufferMin: rule.bufferMin,
+        isEnabled: rule.isEnabled,
+      },
+    });
+  }
+
   await prisma.siteSetting.upsert({
     where: { key: "wellness_coaching_config" },
-    update: { valueJson: DEFAULT_WELLNESS_COACHING_CONFIG },
+    update: {
+      valueJson:
+        DEFAULT_WELLNESS_COACHING_CONFIG as unknown as Prisma.InputJsonValue,
+    },
     create: {
       key: "wellness_coaching_config",
-      valueJson: DEFAULT_WELLNESS_COACHING_CONFIG,
+      valueJson:
+        DEFAULT_WELLNESS_COACHING_CONFIG as unknown as Prisma.InputJsonValue,
+    },
+  });
+
+  await prisma.siteSetting.upsert({
+    where: { key: "pricing_catalog" },
+    update: {
+      valueJson: DEFAULT_PRICING_CATALOG as unknown as Prisma.InputJsonValue,
+    },
+    create: {
+      key: "pricing_catalog",
+      valueJson: DEFAULT_PRICING_CATALOG as unknown as Prisma.InputJsonValue,
     },
   });
 

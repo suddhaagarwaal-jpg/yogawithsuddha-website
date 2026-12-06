@@ -1,17 +1,18 @@
 import { NextResponse } from "next/server";
 import {
   ADMIN_COOKIE_NAME,
+  authenticateAdminRole,
   createAdminSessionToken,
-  isAdminAuthenticated,
+  getAdminSession,
   isUsingDefaultAdminPassword,
   SESSION_MAX_AGE_SECONDS,
-  verifyAdminPassword,
 } from "@/lib/admin-auth";
 
 export async function GET() {
-  const authenticated = await isAdminAuthenticated();
+  const session = await getAdminSession();
   return NextResponse.json({
-    authenticated,
+    authenticated: session.authenticated,
+    role: session.role,
     usingDefaultPassword: isUsingDefaultAdminPassword(),
   });
 }
@@ -19,15 +20,16 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as { password?: string };
-    if (!body.password || !verifyAdminPassword(body.password)) {
+    const role = body.password ? authenticateAdminRole(body.password) : null;
+    if (!role) {
       return NextResponse.json(
         { error: "Invalid administrator password." },
         { status: 401 }
       );
     }
 
-    const token = createAdminSessionToken();
-    const res = NextResponse.json({ authenticated: true });
+    const token = createAdminSessionToken(role);
+    const res = NextResponse.json({ authenticated: true, role });
     res.cookies.set(ADMIN_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: "lax",
@@ -45,7 +47,7 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE() {
-  const res = NextResponse.json({ authenticated: false });
+  const res = NextResponse.json({ authenticated: false, role: null });
   res.cookies.set(ADMIN_COOKIE_NAME, "", {
     httpOnly: true,
     maxAge: 0,

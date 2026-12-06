@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { Award, CheckCircle2, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { CredentialsShowcase } from "@/components/credentials/CredentialsShowcase";
 import { ABOUT_CONTENT, BRAND_CONTACT } from "@/data/site-content";
-import { getCredentialsList } from "@/lib/platform-store";
 
 export const metadata: Metadata = {
   title: "About Sudha Agarwaal",
@@ -12,11 +10,7 @@ export const metadata: Metadata = {
     "Meet Sudha Agarwaal—Yoga Trainer, Life Coach, Wellness & Personal Development Professional and JCI National Trainer of India with 15 years of experience.",
 };
 
-export const dynamic = "force-dynamic";
-
-export default async function AboutPage() {
-  const credentials = await getCredentialsList(false);
-
+export default function AboutPage() {
   return (
     <div className="bg-[#FCF8F0]">
       <section className="py-16 sm:py-24">
@@ -85,48 +79,29 @@ export default async function AboutPage() {
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              {/* Short text qualifications summary (certificate images live exclusively on /credentials) */}
+              <div className="mt-8 rounded-2xl border border-[#547C50]/18 bg-[#F6EFE2] p-5 text-sm text-[#4D594B]">
+                <p className="font-semibold text-[#1F291E]">
+                  Verified Background Summary
+                </p>
+                <p className="mt-1.5 leading-relaxed">
+                  312-Hour Yoga Teacher&apos;s Training (Aadarsh Amdavad, 2022),
+                  Holistic Thyroid Healing &amp; Hormone Balance Program (IIAS,
+                  2025), Props Yoga Certification (Gyanish Yoga Studio, 2025),
+                  National Trainer of JCI India (2015), Silva Mind Control Basic
+                  Series 101–404 (2014), and residential Vipassana meditation
+                  practice.
+                </p>
                 <Link
-                  href="/wellness-coaching"
-                  className="rounded-full bg-[#547C50] px-6 py-3 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228]"
+                  href="/credentials"
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E5228] underline underline-offset-4 hover:text-[#547C50]"
                 >
-                  Explore Wellness Coaching
-                </Link>
-                <Link
-                  href="/training-workshops"
-                  className="rounded-full border border-[#547C50]/35 px-6 py-3 text-sm font-semibold text-[#2E5228] hover:bg-[#F6EFE2]"
-                >
-                  Training &amp; Workshops
+                  <Award className="h-3.5 w-3.5" />
+                  <span>Inspect All Individual Certificates &rarr;</span>
                 </Link>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Credentials Preview on About Page */}
-      <section className="bg-[#F6EFE2] py-16 sm:py-20 border-t border-[#547C50]/12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="font-display text-3xl font-semibold text-[#1F291E] sm:text-4xl">
-                Professional Qualifications, Certifications &amp; Continuing
-                Learning
-              </h2>
-              <p className="mt-2 text-sm text-[#4D594B]">
-                Verified certifications in yoga education, leadership training
-                and mindset coaching.
-              </p>
-            </div>
-            <Link
-              href="/credentials"
-              className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-5 py-2.5 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228]"
-            >
-              <Award className="h-4 w-4" />
-              <span>View Full Certificate Gallery</span>
-            </Link>
-          </div>
-          <CredentialsShowcase credentials={credentials} compactPreview />
         </div>
       </section>
     </div>

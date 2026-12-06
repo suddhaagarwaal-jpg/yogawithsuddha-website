@@ -1,13 +1,13 @@
 import crypto from "crypto";
 import Razorpay from "razorpay";
 import { z } from "zod";
-import { PROGRAMS, type ProgramItem } from "@/data/site-content";
+import { type ProgramItem } from "@/data/site-content";
 import type { SupportedCurrency } from "@/lib/currencies";
-import { isDatabaseAvailable, prisma } from "@/lib/prisma";
 
 export const createOrderSchema = z.object({
   programSlug: z.string().min(1).max(100),
   currency: z.enum(["USD", "GBP", "AUD", "AED", "INR"]),
+  marketCode: z.enum(["USA", "UK", "AUSTRALIA", "UAE", "INDIA"]).optional(),
   fullName: z.string().trim().min(2, "Please enter your full name").max(140),
   email: z.string().trim().email("Please enter a valid email address").max(191),
   country: z.string().trim().min(2, "Please select your country").max(80),
@@ -55,6 +55,9 @@ export interface PreviewBookingRecord {
   preferredTime: string;
   clientTimezone: string;
   currency: SupportedCurrency;
+  originalAmountMinor?: number;
+  trialCreditMinor?: number;
+  trialBookingId?: string | null;
   amountMinor: number;
   razorpayOrderId: string;
   razorpayPaymentId?: string;

@@ -113,14 +113,16 @@ export const BRAND_CONTACT = {
     "Yoga Trainer | Life Coach | Wellness & Personal Development Professional | JCI National Trainer of India",
   experienceYears: "15 Years",
   domain: "yogawithsuddha.com",
-  email: "hello@yogawithsuddha.com",
-  emailIsPlaceholder: true,
-  whatsappDisplay: "+91 [Add Official WhatsApp Number]",
+  email: "suddhaagarwaal@gmail.com",
+  secondaryEmail: "sudhahagarwal@gmail.com",
+  emailIsPlaceholder: false,
+  whatsappDisplay: "+91 9428360206",
+  whatsappHref: "https://wa.me/919428360206",
   instagramUrl: "https://instagram.com/yogawithsuddha",
   instagramHandle: "@yogawithsuddha",
-  youtubeUrl: "https://youtube.com/@yogawithsuddha",
-  youtubeHandle: "Yoga with Suddha",
-  socialsArePlaceholder: true,
+  youtubeUrl: "https://www.youtube.com/@YogaWithSuddhaOfficial",
+  youtubeHandle: "@YogaWithSuddhaOfficial",
+  socialsArePlaceholder: false,
 };
 
 export const HERO_CONTENT = {
@@ -771,41 +773,7 @@ export const PROGRAMS: ProgramItem[] = [
   },
 ];
 
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: "placeholder-testimonial-1",
-    clientName: "[Verified Client Name — Editable in Admin]",
-    location: "[City, USA / UK / Australia]",
-    programTaken: "Holistic Wellness & Lifestyle Coaching",
-    quote:
-      "Editable placeholder reserved for an authentic client reflection. Add real client testimonials, photos or video stories via the Admin Dashboard once approved by the client.",
-    mediaType: "text",
-    isPlaceholder: true,
-    isPublished: true,
-  },
-  {
-    id: "placeholder-testimonial-2",
-    clientName: "[Verified Client Name — Editable in Admin]",
-    location: "[London, UK]",
-    programTaken: "1-to-1 Yoga & Breathwork Coaching",
-    quote:
-      "Placeholder space for an international client story or video reflection. No fabricated testimonials, ratings or unverified results are displayed here.",
-    mediaType: "text",
-    isPlaceholder: true,
-    isPublished: true,
-  },
-  {
-    id: "placeholder-testimonial-3",
-    clientName: "[Verified Participant — Editable in Admin]",
-    location: "[Ahmedabad / Online India]",
-    programTaken: "India Yoga Classes / Workshop",
-    quote:
-      "Placeholder space for an India class member or corporate workshop participant testimonial. Update directly in the Admin panel.",
-    mediaType: "text",
-    isPlaceholder: true,
-    isPublished: true,
-  },
-];
+export const TESTIMONIALS: TestimonialItem[] = [];
 
 export const FAQS: FaqItem[] = [
   {

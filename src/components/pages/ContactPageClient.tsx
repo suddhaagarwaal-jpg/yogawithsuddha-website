@@ -98,12 +98,37 @@ export function ContactPageClient() {
             <div className="rounded-3xl border border-[#547C50]/15 bg-[#FFFDF8] p-6 text-sm text-[#4D594B] space-y-2">
               <p className="flex items-center gap-2 font-semibold text-[#1F291E]">
                 <Mail className="h-4 w-4 text-[#547C50]" />
-                <span>{BRAND_CONTACT.email}</span>
+                <a href={`mailto:${BRAND_CONTACT.email}`} className="hover:underline">
+                  {BRAND_CONTACT.email}
+                </a>
+              </p>
+              <p className="flex items-center gap-2 text-xs text-[#4D594B]">
+                <Mail className="h-3.5 w-3.5 text-[#547C50]" />
+                <a href={`mailto:${BRAND_CONTACT.secondaryEmail}`} className="hover:underline">
+                  {BRAND_CONTACT.secondaryEmail}
+                </a>
+              </p>
+              <p className="text-xs font-medium text-[#2E5228]">
+                WhatsApp:{" "}
+                <a
+                  href={BRAND_CONTACT.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  {BRAND_CONTACT.whatsappDisplay}
+                </a>
               </p>
               <p className="text-xs">
-                {BRAND_CONTACT.emailIsPlaceholder
-                  ? "Editable placeholder email — update in src/data/site-content.ts"
-                  : "Official contact email"}
+                YouTube:{" "}
+                <a
+                  href={BRAND_CONTACT.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#2E5228] underline"
+                >
+                  {BRAND_CONTACT.youtubeHandle}
+                </a>
               </p>
             </div>
           </div>

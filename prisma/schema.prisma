@@ -12,6 +12,7 @@ enum BookingStatus {
   CONFIRMED
   FAILED
   CANCELLED
+  RESCHEDULED
 }
 
 enum PaymentStatus {
@@ -42,18 +43,29 @@ enum DeliveryMode {
   HYBRID
 }
 
+enum GenderRestriction {
+  UNISEX
+  FEMALE_ONLY
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  STAFF
+}
+
 model Customer {
-  id             String    @id @default(cuid())
-  fullName       String    @db.VarChar(140)
-  email          String    @unique @db.VarChar(191)
-  country        String    @db.VarChar(80)
-  whatsappCode   String    @db.VarChar(12)
-  whatsappNumber String    @db.VarChar(32)
-  timezone       String    @db.VarChar(80)
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
+  id             String         @id @default(cuid())
+  fullName       String         @db.VarChar(140)
+  email          String         @unique @db.VarChar(191)
+  country        String         @db.VarChar(80)
+  whatsappCode   String         @db.VarChar(12)
+  whatsappNumber String         @db.VarChar(32)
+  timezone       String         @db.VarChar(80)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
   bookings       Booking[]
   payments       Payment[]
+  trialBookings  TrialBooking[]
 
   @@index([country])
 }
@@ -69,7 +81,7 @@ model Program {
   featuresJson  Json
   pricesJson    Json
   isRecommended Boolean   @default(false)
-  isPlaceholder Boolean   @default(true)
+  isPlaceholder Boolean   @default(false)
   isActive      Boolean   @default(true)
   sortOrder     Int       @default(0)
   createdAt     DateTime  @default(now())
@@ -80,29 +92,107 @@ model Program {
 }
 
 model Booking {
-  id                 String        @id @default(cuid())
-  bookingReference   String        @unique @db.VarChar(40)
-  customerId         String
-  programId          String?
-  programSlug        String        @db.VarChar(100)
-  programName        String        @db.VarChar(160)
-  preferredTime      String        @db.VarChar(120)
-  clientTimezone     String        @db.VarChar(80)
-  preferredStartDate String?       @db.VarChar(40)
-  message            String?       @db.Text
-  currency           String        @db.VarChar(8)
-  amountMinor        Int
-  status             BookingStatus @default(PENDING)
-  createdAt          DateTime      @default(now())
-  updatedAt          DateTime      @updatedAt
+  id                  String        @id @default(cuid())
+  bookingReference    String        @unique @db.VarChar(40)
+  customerId          String
+  programId           String?
+  programSlug         String        @db.VarChar(100)
+  programName         String        @db.VarChar(160)
+  preferredTime       String        @db.VarChar(120)
+  clientTimezone      String        @db.VarChar(80)
+  preferredStartDate  String?       @db.VarChar(40)
+  message             String?       @db.Text
+  currency            String        @db.VarChar(8)
+  originalAmountMinor Int           @default(0)
+  trialCreditMinor    Int           @default(0)
+  amountMinor         Int
+  trialBookingId      String?       @unique
+  sessionsTotal       Int           @default(20)
+  sessionDurationMin  Int           @default(60)
+  weeksDuration       Int           @default(4)
+  meetingLink         String?       @db.VarChar(255)
+  status              BookingStatus @default(PENDING)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
 
-  customer Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
-  program  Program?  @relation(fields: [programId], references: [id], onDelete: SetNull)
-  payments Payment[]
+  customer     Customer      @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  program      Program?      @relation(fields: [programId], references: [id], onDelete: SetNull)
+  trialBooking TrialBooking? @relation(fields: [trialBookingId], references: [id], onDelete: SetNull)
+  payments     Payment[]
 
   @@index([customerId])
   @@index([programSlug])
   @@index([status, createdAt])
+}
+
+model TrialBooking {
+  id                     String        @id @default(cuid())
+  bookingReference       String        @unique @db.VarChar(40)
+  customerId             String
+  fullName               String        @db.VarChar(140)
+  email                  String        @db.VarChar(191)
+  country                String        @db.VarChar(80)
+  whatsappCode           String        @db.VarChar(12)
+  whatsappNumber         String        @db.VarChar(32)
+  clientTimezone         String        @db.VarChar(80)
+  slotStartUtc           DateTime
+  slotEndUtc             DateTime
+  slotDateIst            String        @db.VarChar(20)
+  slotTimeIst            String        @db.VarChar(20)
+  goal                   String        @db.VarChar(255)
+  notes                  String?       @db.Text
+  currency               String        @db.VarChar(8)
+  amountMinor            Int
+  status                 BookingStatus @default(PENDING)
+  meetingLink            String?       @db.VarChar(255)
+  razorpayOrderId        String        @unique @db.VarChar(100)
+  razorpayPaymentId      String?       @unique @db.VarChar(100)
+  razorpaySignature      String?       @db.VarChar(255)
+  verifiedAt             DateTime?
+  adminOverrideRepeat    Boolean       @default(false)
+  creditAppliedBookingId String?       @db.VarChar(100)
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  booking  Booking?
+
+  @@index([email, status])
+  @@index([slotStartUtc, status])
+  @@index([slotDateIst, status])
+}
+
+model AvailabilityRule {
+  id              String   @id @default(cuid())
+  weekday         Int      @unique // 0 = Sun ... 6 = Sat (IST)
+  startTimeIst    String   @db.VarChar(10) // "07:00"
+  endTimeIst      String   @db.VarChar(10) // "20:00"
+  slotDurationMin Int      @default(60)
+  bufferMin       Int      @default(15)
+  isEnabled       Boolean  @default(true)
+  updatedAt       DateTime @updatedAt
+}
+
+model BlockedDate {
+  id           String   @id @default(cuid())
+  dateStr      String   @db.VarChar(20) // YYYY-MM-DD in IST
+  startTimeIst String?  @db.VarChar(10) // null = full day blocked
+  endTimeIst   String?  @db.VarChar(10)
+  reason       String   @db.VarChar(180)
+  isHoliday    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  @@index([dateStr])
+}
+
+model CustomSlot {
+  id           String   @id @default(cuid())
+  dateStr      String   @db.VarChar(20) // YYYY-MM-DD in IST
+  startTimeIst String   @db.VarChar(10) // "15:30"
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  @@unique([dateStr, startTimeIst])
 }
 
 model Payment {
@@ -139,7 +229,7 @@ model Testimonial {
   mediaType     String   @default("text") @db.VarChar(20)
   mediaUrl      String?  @db.VarChar(255)
   posterUrl     String?  @db.VarChar(255)
-  isPlaceholder Boolean  @default(true)
+  isPlaceholder Boolean  @default(false)
   isPublished   Boolean  @default(true)
   sortOrder     Int      @default(0)
   createdAt     DateTime @default(now())
@@ -197,41 +287,43 @@ model DiscoveryCall {
 }
 
 model Enquiry {
-  id                     String      @id @default(cuid())
-  reference              String      @unique @db.VarChar(40)
-  enquiryType            EnquiryType
-  fullName               String      @db.VarChar(140)
-  email                  String      @db.VarChar(191)
-  phone                  String?     @db.VarChar(40)
-  country                String?     @db.VarChar(80)
-  organisation           String?     @db.VarChar(160)
-  audienceSize           String?     @db.VarChar(60)
-  deliveryMode           String?     @db.VarChar(60)
-  durationPreference     String?     @db.VarChar(80)
-  moduleCategoriesJson   Json?
-  message                String      @db.Text
-  status                 String      @default("NEW") @db.VarChar(32)
-  createdAt              DateTime    @default(now())
-  updatedAt              DateTime    @updatedAt
+  id                   String      @id @default(cuid())
+  reference            String      @unique @db.VarChar(40)
+  enquiryType          EnquiryType
+  fullName             String      @db.VarChar(140)
+  email                String      @db.VarChar(191)
+  phone                String?     @db.VarChar(40)
+  country              String?     @db.VarChar(80)
+  organisation         String?     @db.VarChar(160)
+  audienceSize         String?     @db.VarChar(60)
+  deliveryMode         String?     @db.VarChar(60)
+  durationPreference   String?     @db.VarChar(80)
+  moduleCategoriesJson Json?
+  message              String      @db.Text
+  status               String      @default("NEW") @db.VarChar(32)
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
 
   @@index([enquiryType, status, createdAt])
 }
 
 model YogaBatch {
-  id             String              @id @default(cuid())
-  title          String              @db.VarChar(140)
-  mode           DeliveryMode
-  daysLabel      String              @db.VarChar(120)
-  timeLabel      String              @db.VarChar(100)
-  timezone       String              @default("Asia/Kolkata") @db.VarChar(60)
-  locationLabel  String              @db.VarChar(160)
-  levelLabel     String              @db.VarChar(100)
-  instructorNote String?             @db.VarChar(255)
-  isActive       Boolean             @default(true)
-  sortOrder      Int                 @default(0)
-  createdAt      DateTime            @default(now())
-  updatedAt      DateTime            @updatedAt
-  registrations  ClassRegistration[]
+  id                String              @id @default(cuid())
+  title             String              @db.VarChar(140)
+  mode              DeliveryMode
+  genderRestriction GenderRestriction   @default(UNISEX)
+  countryScope      String              @default("INDIA") @db.VarChar(32)
+  daysLabel         String              @db.VarChar(120)
+  timeLabel         String              @db.VarChar(100)
+  timezone          String              @default("Asia/Kolkata") @db.VarChar(60)
+  locationLabel     String              @db.VarChar(160)
+  levelLabel        String              @db.VarChar(100)
+  instructorNote    String?             @db.VarChar(255)
+  isActive          Boolean             @default(true)
+  sortOrder         Int                 @default(0)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  registrations     ClassRegistration[]
 
   @@index([isActive, sortOrder])
 }
@@ -256,23 +348,27 @@ model MembershipPlan {
 }
 
 model ClassRegistration {
-  id                String         @id @default(cuid())
-  registrationRef   String         @unique @db.VarChar(40)
-  fullName          String         @db.VarChar(140)
-  email             String         @db.VarChar(191)
-  phone             String         @db.VarChar(40)
-  city              String         @db.VarChar(100)
+  id                String   @id @default(cuid())
+  registrationRef   String   @unique @db.VarChar(40)
+  fullName          String   @db.VarChar(140)
+  email             String   @db.VarChar(191)
+  phone             String   @db.VarChar(40)
+  city              String   @db.VarChar(100)
+  country           String   @default("India") @db.VarChar(80)
+  participantGender String   @default("FEMALE") @db.VarChar(20)
   batchId           String?
   planId            String?
-  preferredMode     String         @db.VarChar(40)
+  preferredMode     String   @db.VarChar(40)
+  durationMonths    Int      @default(1)
+  currency          String   @default("INR") @db.VarChar(8)
   amountInrMinor    Int
-  paymentStatus     String         @default("PENDING") @db.VarChar(32)
-  membershipStatus  String         @default("ACTIVE") @db.VarChar(32)
-  attendanceCount   Int            @default(0)
-  razorpayOrderId   String?        @unique @db.VarChar(100)
-  razorpayPaymentId String?        @unique @db.VarChar(100)
-  createdAt         DateTime       @default(now())
-  updatedAt         DateTime       @updatedAt
+  paymentStatus     String   @default("PENDING") @db.VarChar(32)
+  membershipStatus  String   @default("ACTIVE") @db.VarChar(32)
+  attendanceCount   Int      @default(0)
+  razorpayOrderId   String?  @unique @db.VarChar(100)
+  razorpayPaymentId String?  @unique @db.VarChar(100)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 
   batch YogaBatch?      @relation(fields: [batchId], references: [id], onDelete: SetNull)
   plan  MembershipPlan? @relation(fields: [planId], references: [id], onDelete: SetNull)
@@ -286,4 +382,15 @@ model SiteSetting {
   key       String   @id @db.VarChar(100)
   valueJson Json
   updatedAt DateTime @updatedAt
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique @db.VarChar(191)
+  name         String    @db.VarChar(120)
+  role         AdminRole @default(SUPER_ADMIN)
+  passwordHash String    @db.VarChar(255)
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 }

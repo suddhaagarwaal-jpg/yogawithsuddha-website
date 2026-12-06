@@ -9,20 +9,33 @@ import {
 } from "react";
 import { BookingModal } from "@/components/booking/BookingModal";
 import { DiscoveryCallModal } from "@/components/booking/DiscoveryCallModal";
+import { TrialBookingModal } from "@/components/booking/TrialBookingModal";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { PROGRAMS, type ProgramItem } from "@/data/site-content";
-import type { SupportedCurrency } from "@/lib/currencies";
+import {
+  DEFAULT_PRICING_CATALOG,
+  detectMarketCountryFromLocale,
+  type MarketCountryCode,
+  type PricingCatalogConfig,
+} from "@/lib/pricing-config";
 
 interface SiteModalContextValue {
+  selectedMarket: MarketCountryCode;
+  setSelectedMarket: (code: MarketCountryCode) => void;
+  pricingCatalog: PricingCatalogConfig;
+  openTrialBooking: (overrideMarket?: MarketCountryCode) => void;
+  openPrivateBooking: (overrideMarket?: MarketCountryCode) => void;
   openDiscoveryCall: (defaultInterest?: string) => void;
-  openBooking: (programSlug?: string, currency?: SupportedCurrency) => void;
 }
 
 const SiteModalContext = createContext<SiteModalContextValue>({
+  selectedMarket: "USA",
+  setSelectedMarket: () => {},
+  pricingCatalog: DEFAULT_PRICING_CATALOG,
+  openTrialBooking: () => {},
+  openPrivateBooking: () => {},
   openDiscoveryCall: () => {},
-  openBooking: () => {},
 });
 
 export function useSiteModals() {
@@ -31,42 +44,90 @@ export function useSiteModals() {
 
 export function SiteShell({
   children,
-  initialPrograms = PROGRAMS,
+  initialPricingCatalog = DEFAULT_PRICING_CATALOG,
 }: {
   children: ReactNode;
-  initialPrograms?: ProgramItem[];
+  initialPricingCatalog?: PricingCatalogConfig;
 }) {
-  const [discoveryOpen, setDiscoveryOpen] = useState(false);
-  const [discoveryInterest, setDiscoveryInterest] = useState<string | undefined>(
-    undefined
+  const [selectedMarket, setSelectedMarket] = useState<MarketCountryCode>(() =>
+    detectMarketCountryFromLocale()
+  );
+
+  const [trialOpen, setTrialOpen] = useState(false);
+  const [trialMarket, setTrialMarket] = useState<MarketCountryCode | null>(
+    null
   );
 
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [bookingSlug, setBookingSlug] = useState<string | undefined>(
-    initialPrograms[0]?.slug
+  const [bookingMarket, setBookingMarket] = useState<MarketCountryCode | null>(
+    null
   );
-  const [currency, setCurrency] = useState<SupportedCurrency>("USD");
+
+  const [discoveryOpen, setDiscoveryOpen] = useState(false);
+  const [discoveryInterest, setDiscoveryInterest] = useState<
+    string | undefined
+  >(undefined);
+
+  const openTrialBooking = useCallback(
+    (overrideMarket?: MarketCountryCode) => {
+      setTrialMarket(overrideMarket ?? selectedMarket);
+      setTrialOpen(true);
+    },
+    [selectedMarket]
+  );
+
+  const openPrivateBooking = useCallback(
+    (overrideMarket?: MarketCountryCode) => {
+      setBookingMarket(overrideMarket ?? selectedMarket);
+      setBookingOpen(true);
+    },
+    [selectedMarket]
+  );
 
   const openDiscoveryCall = useCallback((defaultInterest?: string) => {
     setDiscoveryInterest(defaultInterest);
     setDiscoveryOpen(true);
   }, []);
 
-  const openBooking = useCallback(
-    (programSlug?: string, targetCurrency?: SupportedCurrency) => {
-      if (targetCurrency) setCurrency(targetCurrency);
-      setBookingSlug(programSlug ?? initialPrograms[0]?.slug);
-      setBookingOpen(true);
-    },
-    [initialPrograms]
-  );
-
   return (
-    <SiteModalContext.Provider value={{ openDiscoveryCall, openBooking }}>
-      <SiteHeader onOpenDiscoveryCall={openDiscoveryCall} />
+    <SiteModalContext.Provider
+      value={{
+        selectedMarket,
+        setSelectedMarket,
+        pricingCatalog: initialPricingCatalog,
+        openTrialBooking,
+        openPrivateBooking,
+        openDiscoveryCall,
+      }}
+    >
+      <SiteHeader
+        selectedMarket={selectedMarket}
+        onMarketChange={setSelectedMarket}
+        onOpenTrialBooking={() => openTrialBooking()}
+      />
       <main className="flex-1 pt-[4.5rem]">{children}</main>
       <SiteFooter />
       <ConsentBanner />
+
+      {trialOpen && (
+        <TrialBookingModal
+          key={trialMarket ?? selectedMarket}
+          isOpen={trialOpen}
+          onClose={() => setTrialOpen(false)}
+          initialMarket={trialMarket ?? selectedMarket}
+          trialConfig={initialPricingCatalog.trialSession}
+        />
+      )}
+
+      {bookingOpen && (
+        <BookingModal
+          key={bookingMarket ?? selectedMarket}
+          isOpen={bookingOpen}
+          onClose={() => setBookingOpen(false)}
+          initialMarket={bookingMarket ?? selectedMarket}
+          privateConfig={initialPricingCatalog.privateCoaching}
+        />
+      )}
 
       {discoveryOpen && (
         <DiscoveryCallModal
@@ -74,18 +135,6 @@ export function SiteShell({
           isOpen={discoveryOpen}
           onClose={() => setDiscoveryOpen(false)}
           defaultInterest={discoveryInterest}
-        />
-      )}
-
-      {bookingOpen && (
-        <BookingModal
-          key={bookingSlug ?? "default"}
-          isOpen={bookingOpen}
-          onClose={() => setBookingOpen(false)}
-          programs={initialPrograms}
-          initialProgramSlug={bookingSlug}
-          currency={currency}
-          onCurrencyChange={setCurrency}
         />
       )}
     </SiteModalContext.Provider>
