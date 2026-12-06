@@ -117,34 +117,8 @@ export function verifyRazorpaySignature(params: {
   return crypto.timingSafeEqual(expectedBuf, providedBuf);
 }
 
+import { getProgramsWithOverrides } from "@/lib/platform-store";
+
 export async function getActivePrograms(): Promise<ProgramItem[]> {
-  const dbReady = await isDatabaseAvailable();
-  if (!dbReady) {
-    return PROGRAMS;
-  }
-  try {
-    const rows = await prisma.program.findMany({
-      where: { isActive: true },
-      orderBy: { sortOrder: "asc" },
-    });
-    if (rows.length === 0) {
-      return PROGRAMS;
-    }
-    return rows.map((r) => ({
-      slug: r.slug,
-      name: r.name,
-      tagline: r.tagline,
-      durationLabel: r.durationLabel,
-      scheduleInfo: r.scheduleInfo,
-      suitableFor: r.suitableFor,
-      features: Array.isArray(r.featuresJson)
-        ? (r.featuresJson as string[])
-        : [],
-      pricesMinor: r.pricesJson as Record<SupportedCurrency, number>,
-      isRecommended: r.isRecommended,
-      isPlaceholder: r.isPlaceholder,
-    }));
-  } catch {
-    return PROGRAMS;
-  }
+  return getProgramsWithOverrides();
 }

@@ -1,15 +1,26 @@
-import { HomeClient } from "@/components/HomeClient";
-import { FAQS, PROGRAMS, TESTIMONIALS } from "@/data/site-content";
-import { getActivePrograms } from "@/lib/booking-service";
+import { HomePlatform } from "@/components/HomePlatform";
+import { FAQS } from "@/data/site-content";
+import {
+  getCredentialsList,
+  getTestimonialsList,
+  getWellnessCoachingConfig,
+} from "@/lib/platform-store";
+
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const programs = await getActivePrograms().catch(() => PROGRAMS);
+  const [credentials, testimonials, wellnessConfig] = await Promise.all([
+    getCredentialsList(false),
+    getTestimonialsList(false),
+    getWellnessCoachingConfig(),
+  ]);
 
   return (
-    <HomeClient
-      programs={programs}
-      testimonials={TESTIMONIALS}
+    <HomePlatform
+      credentials={credentials}
+      testimonials={testimonials}
       faqs={FAQS}
+      wellnessConfig={wellnessConfig}
     />
   );
 }

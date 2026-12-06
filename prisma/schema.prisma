@@ -21,6 +21,27 @@ enum PaymentStatus {
   REFUNDED
 }
 
+enum CredentialCategory {
+  YOGA_WELLNESS
+  LEADERSHIP_TRAINING
+  COACHING_MINDSET
+  MEDITATION_PRACTICE
+}
+
+enum EnquiryType {
+  COACHING
+  EMOTIONAL_SUPPORT
+  CORPORATE_TRAINING
+  INDIA_CLASSES
+  GENERAL
+}
+
+enum DeliveryMode {
+  ONLINE
+  OFFLINE
+  HYBRID
+}
+
 model Customer {
   id             String    @id @default(cuid())
   fullName       String    @db.VarChar(140)
@@ -135,4 +156,134 @@ model Faq {
   createdAt   DateTime @default(now())
 
   @@index([isPublished, sortOrder])
+}
+
+model Credential {
+  id            String             @id @default(cuid())
+  title         String             @db.VarChar(180)
+  category      CredentialCategory
+  issuer        String             @db.VarChar(180)
+  dateLabel     String             @db.VarChar(80)
+  certificateNo String?            @db.VarChar(80)
+  description   String             @db.Text
+  imageUrl      String?            @db.VarChar(255)
+  isEventPhoto  Boolean            @default(false)
+  isPublished   Boolean            @default(true)
+  sortOrder     Int                @default(0)
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  @@index([category, isPublished, sortOrder])
+}
+
+model DiscoveryCall {
+  id              String   @id @default(cuid())
+  reference       String   @unique @db.VarChar(40)
+  fullName        String   @db.VarChar(140)
+  email           String   @db.VarChar(191)
+  country         String   @db.VarChar(80)
+  whatsappCode    String   @db.VarChar(12)
+  whatsappNumber  String   @db.VarChar(32)
+  timezone        String   @db.VarChar(80)
+  preferredSlot   String   @db.VarChar(120)
+  preferredDate   String?  @db.VarChar(40)
+  serviceInterest String   @db.VarChar(120)
+  goals           String?  @db.Text
+  status          String   @default("REQUESTED") @db.VarChar(32)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model Enquiry {
+  id                     String      @id @default(cuid())
+  reference              String      @unique @db.VarChar(40)
+  enquiryType            EnquiryType
+  fullName               String      @db.VarChar(140)
+  email                  String      @db.VarChar(191)
+  phone                  String?     @db.VarChar(40)
+  country                String?     @db.VarChar(80)
+  organisation           String?     @db.VarChar(160)
+  audienceSize           String?     @db.VarChar(60)
+  deliveryMode           String?     @db.VarChar(60)
+  durationPreference     String?     @db.VarChar(80)
+  moduleCategoriesJson   Json?
+  message                String      @db.Text
+  status                 String      @default("NEW") @db.VarChar(32)
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
+
+  @@index([enquiryType, status, createdAt])
+}
+
+model YogaBatch {
+  id             String              @id @default(cuid())
+  title          String              @db.VarChar(140)
+  mode           DeliveryMode
+  daysLabel      String              @db.VarChar(120)
+  timeLabel      String              @db.VarChar(100)
+  timezone       String              @default("Asia/Kolkata") @db.VarChar(60)
+  locationLabel  String              @db.VarChar(160)
+  levelLabel     String              @db.VarChar(100)
+  instructorNote String?             @db.VarChar(255)
+  isActive       Boolean             @default(true)
+  sortOrder      Int                 @default(0)
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  registrations  ClassRegistration[]
+
+  @@index([isActive, sortOrder])
+}
+
+model MembershipPlan {
+  id             String              @id @default(cuid())
+  slug           String              @unique @db.VarChar(100)
+  name           String              @db.VarChar(140)
+  durationMonths Int
+  billingLabel   String              @db.VarChar(80)
+  priceInrMinor  Int
+  mode           DeliveryMode
+  featuresJson   Json
+  isPopular      Boolean             @default(false)
+  isActive       Boolean             @default(true)
+  sortOrder      Int                 @default(0)
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  registrations  ClassRegistration[]
+
+  @@index([isActive, sortOrder])
+}
+
+model ClassRegistration {
+  id                String         @id @default(cuid())
+  registrationRef   String         @unique @db.VarChar(40)
+  fullName          String         @db.VarChar(140)
+  email             String         @db.VarChar(191)
+  phone             String         @db.VarChar(40)
+  city              String         @db.VarChar(100)
+  batchId           String?
+  planId            String?
+  preferredMode     String         @db.VarChar(40)
+  amountInrMinor    Int
+  paymentStatus     String         @default("PENDING") @db.VarChar(32)
+  membershipStatus  String         @default("ACTIVE") @db.VarChar(32)
+  attendanceCount   Int            @default(0)
+  razorpayOrderId   String?        @unique @db.VarChar(100)
+  razorpayPaymentId String?        @unique @db.VarChar(100)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  batch YogaBatch?      @relation(fields: [batchId], references: [id], onDelete: SetNull)
+  plan  MembershipPlan? @relation(fields: [planId], references: [id], onDelete: SetNull)
+
+  @@index([batchId])
+  @@index([planId])
+  @@index([paymentStatus, membershipStatus])
+}
+
+model SiteSetting {
+  key       String   @id @db.VarChar(100)
+  valueJson Json
+  updatedAt DateTime @updatedAt
 }

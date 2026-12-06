@@ -1,0 +1,77 @@
+"use client";
+
+import { Cookie, X } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+
+const CONSENT_KEY = "yws_analytics_consent";
+
+function getInitialVisibility(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return !localStorage.getItem(CONSENT_KEY);
+  } catch {
+    return false;
+  }
+}
+
+export function ConsentBanner() {
+  const [visible, setVisible] = useState(getInitialVisibility);
+
+  if (!visible) return null;
+
+  const choose = (choice: "accepted" | "essential_only") => {
+    try {
+      localStorage.setItem(CONSENT_KEY, choice);
+    } catch {
+      // Ignore storage failures
+    }
+    setVisible(false);
+  };
+
+  return (
+    <aside
+      aria-label="Cookie and analytics consent"
+      className="fixed bottom-4 left-4 right-4 z-40 mx-auto max-w-3xl rounded-2xl border border-[#547C50]/25 bg-[#FFFDF8]/96 p-4 shadow-xl backdrop-blur-md sm:flex sm:items-center sm:justify-between sm:gap-4"
+    >
+      <div className="flex items-start gap-3">
+        <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-[#547C50]" />
+        <p className="text-xs leading-relaxed text-[#4D594B]">
+          We use essential storage for booking state and optional privacy-respecting
+          analytics to improve international accessibility. See our{" "}
+          <Link
+            href="/privacy-policy"
+            className="font-semibold text-[#2E5228] underline underline-offset-2"
+          >
+            Privacy Policy
+          </Link>
+          .
+        </p>
+      </div>
+      <div className="mt-3 flex shrink-0 items-center gap-2 sm:mt-0">
+        <button
+          type="button"
+          onClick={() => choose("essential_only")}
+          className="rounded-full border border-[#547C50]/30 px-3.5 py-1.5 text-xs font-medium text-[#2E5228] hover:bg-[#F6EFE2]"
+        >
+          Essential Only
+        </button>
+        <button
+          type="button"
+          onClick={() => choose("accepted")}
+          className="rounded-full bg-[#547C50] px-4 py-1.5 text-xs font-semibold text-[#FCF8F0] hover:bg-[#2E5228]"
+        >
+          Accept Analytics
+        </button>
+        <button
+          type="button"
+          onClick={() => choose("essential_only")}
+          aria-label="Dismiss consent notice"
+          className="rounded-full p-1 text-[#4D594B] hover:bg-[#F6EFE2]"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+    </aside>
+  );
+}

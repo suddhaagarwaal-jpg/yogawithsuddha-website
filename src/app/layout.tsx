@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { SiteShell } from "@/components/SiteShell";
+import { getProgramsWithOverrides } from "@/lib/platform-store";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -22,48 +24,46 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default:
-      "Yoga with Suddha | Personalised Online Yoga & Holistic Wellness Coaching",
+      "Yoga with Suddha | Wellness Coaching, Yoga & Personal Growth by Sudha Agarwaal",
     template: "%s | Yoga with Suddha",
   },
   description:
-    "Online yoga classes, breathing practices, meditation and personalised wellness coaching with Suddha Agarwaal (10+ years experience) for clients in the USA, UK, Australia and worldwide.",
+    "Yoga with Suddha, founded by Sudha Agarwaal (15 years experience, JCI National Trainer of India), offers personalised holistic wellness coaching, mind-body support, personal growth workshops and India yoga classes.",
   keywords: [
-    "Online Yoga Classes",
-    "Personalised Yoga Coaching",
-    "Online Yoga Coach",
-    "Yoga for Healthy Living",
-    "Yoga and Meditation Classes",
-    "Holistic Wellness Coaching",
-    "Online Yoga Classes for Beginners",
     "Yoga with Suddha",
-    "Suddha Agarwaal",
+    "Sudha Agarwaal",
+    "Holistic Wellness Coaching",
+    "Personalised Yoga Coaching",
+    "JCI National Trainer of India",
+    "Corporate Wellness Workshops",
+    "Online Yoga Classes",
+    "Mindset and Lifestyle Coaching",
   ],
-  authors: [{ name: "Suddha Agarwaal" }],
+  authors: [{ name: "Sudha Agarwaal" }],
   creator: "Yoga with Suddha",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
     siteName: "Yoga with Suddha",
-    title:
-      "Yoga with Suddha | Transform Your Health. Reconnect With Yourself.",
+    title: "Yoga with Suddha | A Healthier You. A More Balanced Life. A Stronger You.",
     description:
-      "Experience mindful movement, guided breathwork, meditation and personalised online yoga coaching with Suddha Agarwaal.",
+      "Personalised yoga, holistic wellness, lifestyle coaching, mindset development and professional learning with Sudha Agarwaal.",
     images: [
       {
-        url: "/images/suddha-meditation-glow.jpg",
-        width: 1024,
-        height: 1024,
-        alt: "Yoga with Suddha — Suddha Agarwaal seated in meditation",
+        url: "/images/suddha-side-angle.jpg",
+        width: 1200,
+        height: 896,
+        alt: "Sudha Agarwaal — Yoga with Suddha",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yoga with Suddha | Online Yoga & Wellness Coaching",
+    title: "Yoga with Suddha | Wellness Coaching & Personal Growth",
     description:
-      "Personalised online yoga classes and holistic wellness coaching for the USA, UK, Australia and beyond.",
-    images: ["/images/suddha-meditation-glow.jpg"],
+      "15 years of experience in yoga, wellness, mindset development and leadership training.",
+    images: ["/images/suddha-side-angle.jpg"],
   },
   robots: {
     index: true,
@@ -71,18 +71,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const programs = await getProgramsWithOverrides().catch(() => undefined);
+
   return (
     <html
       lang="en"
       className={`${cormorant.variable} ${jakarta.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-[#FCF8F0] text-[#1F291E]">
-        {children}
+        <SiteShell initialPrograms={programs}>{children}</SiteShell>
       </body>
     </html>
   );
