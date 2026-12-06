@@ -10,42 +10,50 @@ import type { TestimonialItem } from "@/data/site-content";
 
 interface TestimonialsSectionProps {
   testimonials: TestimonialItem[];
+  isHomeSection?: boolean;
 }
 
 export function TestimonialsSection({
   testimonials,
+  isHomeSection = false,
 }: TestimonialsSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const HeadingTag = isHomeSection ? "h2" : "h1";
 
   if (testimonials.length === 0) {
     return (
-      <section id="testimonials" className="relative bg-[#FCF8F0] py-20 sm:py-28">
+      <section
+        id="testimonials"
+        className="relative bg-[#F6EFE2] py-16 sm:py-20 border-t border-[#547C50]/12"
+      >
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-block rounded-full border border-[#547C50]/25 bg-[#F6EFE2] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#547C50]">
-            Client Stories
+          <span className="inline-block rounded-full border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#547C50]">
+            Testimonials
           </span>
-          <h1 className="font-display mt-4 text-4xl font-semibold text-[#1F291E] sm:text-5xl">
-            Authentic Client Reflections
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#4D594B]">
+          <HeadingTag className="font-display mt-4 text-3xl font-semibold text-[#1F291E] sm:text-4xl">
+            Real People. Real Journeys.
+          </HeadingTag>
+          <p className="mt-3 text-sm leading-relaxed text-[#4D594B] sm:text-base">
             Verified client stories and video reflections are published here
-            only with explicit client permission. No fabricated reviews or
+            with explicit client permission. No fabricated reviews or
             placeholder ratings are displayed.
           </p>
-          <div className="mt-8 flex justify-center gap-3">
-            <Link
-              href="/wellness-coaching"
-              className="rounded-full bg-[#547C50] px-6 py-3 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228]"
-            >
-              Explore Wellness Coaching
-            </Link>
-            <Link
-              href="/credentials"
-              className="rounded-full border border-[#547C50]/35 px-6 py-3 text-sm font-semibold text-[#2E5228] hover:bg-[#F6EFE2]"
-            >
-              View Credentials
-            </Link>
-          </div>
+          {!isHomeSection && (
+            <div className="mt-7 flex justify-center gap-3">
+              <Link
+                href="/wellness-coaching"
+                className="rounded-full bg-[#547C50] px-6 py-3 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228]"
+              >
+                Explore Wellness Coaching
+              </Link>
+              <Link
+                href="/credentials"
+                className="rounded-full border border-[#547C50]/35 px-6 py-3 text-sm font-semibold text-[#2E5228] hover:bg-[#FCF8F0]"
+              >
+                View Credentials
+              </Link>
+            </div>
+          )}
         </div>
       </section>
     );
@@ -63,15 +71,18 @@ export function TestimonialsSection({
   };
 
   return (
-    <section id="testimonials" className="relative bg-[#FCF8F0] py-20 sm:py-28">
+    <section
+      id="testimonials"
+      className="relative bg-[#F6EFE2] py-20 sm:py-24 border-t border-[#547C50]/12"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeInUp className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full border border-[#547C50]/25 bg-[#F6EFE2] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#547C50]">
-            Client Stories
+          <span className="inline-block rounded-full border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#547C50]">
+            Testimonials
           </span>
-          <h1 className="font-display mt-4 text-4xl font-semibold leading-tight text-[#1F291E] sm:text-5xl">
+          <HeadingTag className="font-display mt-4 text-3xl font-semibold leading-tight text-[#1F291E] sm:text-4xl lg:text-5xl">
             Real People. Real Journeys.
-          </h1>
+          </HeadingTag>
         </FadeInUp>
 
         <div className="mx-auto mt-12 max-w-4xl">

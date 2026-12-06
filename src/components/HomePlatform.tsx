@@ -17,6 +17,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { CountrySelector } from "@/components/CountrySelector";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { useSiteModals } from "@/components/SiteShell";
 import {
   ABOUT_CONTENT,
@@ -26,6 +27,7 @@ import {
   FIVE_PILLARS,
   HERO_CONTENT,
   SERVICE_DIVISIONS,
+  type TestimonialItem,
   TRUST_HIGHLIGHTS,
 } from "@/data/site-content";
 import {
@@ -38,9 +40,14 @@ import {
 interface HomePlatformProps {
   faqs: FaqItem[];
   catalog: PricingCatalogConfig;
+  testimonials: TestimonialItem[];
 }
 
-export function HomePlatform({ faqs, catalog }: HomePlatformProps) {
+export function HomePlatform({
+  faqs,
+  catalog,
+  testimonials,
+}: HomePlatformProps) {
   const {
     selectedMarket,
     setSelectedMarket,
@@ -89,17 +96,27 @@ export function HomePlatform({ faqs, catalog }: HomePlatformProps) {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => openTrialBooking(selectedMarket)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-6 py-3.5 text-sm font-semibold text-[#FCF8F0] shadow-md transition-colors hover:bg-[#2E5228]"
-              >
-                <Calendar className="h-4 w-4" />
-                <span>
-                  Book a Trial Session (
-                  {formatFixedPrice(trialPrice, market.currency)})
-                </span>
-              </button>
+              {!isIndia ? (
+                <button
+                  type="button"
+                  onClick={() => openTrialBooking(selectedMarket)}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-6 py-3.5 text-sm font-semibold text-[#FCF8F0] shadow-md transition-colors hover:bg-[#2E5228]"
+                >
+                  <Calendar className="h-4 w-4" />
+                  <span>
+                    Book a Trial Session (
+                    {formatFixedPrice(trialPrice, market.currency)})
+                  </span>
+                </button>
+              ) : (
+                <Link
+                  href="/india-yoga-classes"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-6 py-3.5 text-sm font-semibold text-[#FCF8F0] shadow-md transition-colors hover:bg-[#2E5228]"
+                >
+                  <Users className="h-4 w-4" />
+                  <span>Explore India Yoga Classes (₹800 / ₹1,800)</span>
+                </Link>
+              )}
 
               <Link
                 href="/wellness-coaching"
@@ -197,33 +214,56 @@ export function HomePlatform({ faqs, catalog }: HomePlatformProps) {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-3">
-            {/* Card 1: 60-Min Paid Introductory Trial */}
-            <div className="flex flex-col rounded-[2rem] border border-[#547C50]/18 bg-[#FFFDF8] p-7">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#547C50]">
-                One-Time 60-Minute Session
-              </span>
-              <h3 className="font-display mt-2 text-2xl font-semibold text-[#1F291E]">
-                Introductory Session with Sudha
-              </h3>
-              <p className="font-display mt-4 text-4xl font-semibold text-[#2E5228]">
-                {formatFixedPrice(trialPrice, market.currency)}{" "}
-                <span className="text-xs font-sans font-normal text-[#4D594B]">
-                  {market.currency}
+            {/* Card 1: 60-Min Paid Introductory Trial (USA, UK, Australia, UAE only) OR India Guidance */}
+            {!isIndia ? (
+              <div className="flex flex-col rounded-[2rem] border border-[#547C50]/18 bg-[#FFFDF8] p-7">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#547C50]">
+                  One-Time 60-Minute Session (USA, UK, AU, UAE)
                 </span>
-              </p>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-[#4D594B]">
-                {catalog.trialSession.description} Credited in full if you enrol
-                in the 20-hour programme within{" "}
-                {catalog.trialSession.creditWindowDays} calendar days.
-              </p>
-              <button
-                type="button"
-                onClick={() => openTrialBooking(selectedMarket)}
-                className="mt-6 w-full rounded-full border border-[#547C50] py-3 text-sm font-semibold text-[#2E5228] hover:bg-[#547C50] hover:text-[#FCF8F0] transition-colors"
-              >
-                Book a Trial Session
-              </button>
-            </div>
+                <h3 className="font-display mt-2 text-2xl font-semibold text-[#1F291E]">
+                  Introductory Session with Sudha
+                </h3>
+                <p className="font-display mt-4 text-4xl font-semibold text-[#2E5228]">
+                  {formatFixedPrice(trialPrice, market.currency)}{" "}
+                  <span className="text-xs font-sans font-normal text-[#4D594B]">
+                    {market.currency}
+                  </span>
+                </p>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-[#4D594B]">
+                  {catalog.trialSession.description} Credited in full if you
+                  enrol in the 20-hour programme within{" "}
+                  {catalog.trialSession.creditWindowDays} calendar days.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => openTrialBooking(selectedMarket)}
+                  className="mt-6 w-full rounded-full border border-[#547C50] py-3 text-sm font-semibold text-[#2E5228] hover:bg-[#547C50] hover:text-[#FCF8F0] transition-colors"
+                >
+                  Book a Trial Session
+                </button>
+              </div>
+            ) : (
+              <div className="flex flex-col rounded-[2rem] border border-[#547C50]/18 bg-[#FFFDF8] p-7">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#547C50]">
+                  India Clients • Personal Enquiry
+                </span>
+                <h3 className="font-display mt-2 text-2xl font-semibold text-[#1F291E]">
+                  Personal Consultation &amp; Guidance
+                </h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-[#4D594B]">
+                  The paid 60-minute introductory trial is exclusively for USA,
+                  UK, Australia and UAE residents. Clients in India can join
+                  our daily online/studio yoga batches or send a coaching
+                  enquiry directly.
+                </p>
+                <Link
+                  href="/contact"
+                  className="mt-6 inline-flex w-full items-center justify-center rounded-full border border-[#547C50] py-3 text-sm font-semibold text-[#2E5228] hover:bg-[#547C50] hover:text-[#FCF8F0] transition-colors"
+                >
+                  Contact Sudha Directly
+                </Link>
+              </div>
+            )}
 
             {/* Card 2: 20-Hour Personal Coaching */}
             <div className="flex flex-col rounded-[2rem] border border-[#547C50] bg-[#2E5228] p-7 text-[#FCF8F0] shadow-xl">
@@ -440,7 +480,10 @@ export function HomePlatform({ faqs, catalog }: HomePlatformProps) {
         </div>
       </section>
 
-      {/* 7. FAQS */}
+      {/* 7. TESTIMONIALS (Shown on Home, hidden from top bar) */}
+      <TestimonialsSection testimonials={testimonials} isHomeSection />
+
+      {/* 8. FAQS */}
       <FaqSection faqs={faqs} />
 
       {/* 8. FINAL BOOKING & ENQUIRY SECTION */}

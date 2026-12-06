@@ -285,68 +285,111 @@ export function WellnessCoachingClient({
                 >
                   <span>Enrol in 20-Hour Programme</span>
                 </button>
+                {selectedMarket !== "INDIA" ? (
+                  <button
+                    type="button"
+                    onClick={() => openTrialBooking(selectedMarket)}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#547C50] px-6 py-3.5 text-sm font-semibold text-[#2E5228] hover:bg-[#F6EFE2]"
+                  >
+                    <Calendar className="h-4 w-4" />
+                    <span>Start with 60-Min Trial</span>
+                  </button>
+                ) : (
+                  <Link
+                    href="/india-yoga-classes"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#547C50] px-6 py-3.5 text-sm font-semibold text-[#2E5228] hover:bg-[#F6EFE2]"
+                  >
+                    <span>Explore India Group Yoga</span>
+                  </Link>
+                )}
+              </div>
+            </div>
+
+            {/* Paid 60-Minute Introductory Session Card (USA, UK, AU, UAE only) */}
+            {selectedMarket !== "INDIA" ? (
+              <div className="flex flex-col justify-between rounded-[2rem] border border-[#547C50]/25 bg-[#2E5228] p-7 text-[#FCF8F0] shadow-xl lg:col-span-5 sm:p-9">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD9BA]/35 bg-[#FCF8F0]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#EAD9BA]">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>One-Time 60-Min Private Session (USA, UK, AU, UAE)</span>
+                  </span>
+                  <h2 className="font-display mt-4 text-3xl font-semibold">
+                    {trialConfig.title}
+                  </h2>
+                  <div className="mt-4 flex items-baseline gap-2">
+                    <span className="font-display text-5xl font-semibold text-[#EAD9BA]">
+                      {formatFixedPrice(trialPrice, market.currency)}
+                    </span>
+                    <span className="text-xs uppercase text-[#FCF8F0]/80">
+                      {market.currency} • {trialConfig.durationMin} Minutes
+                    </span>
+                  </div>
+
+                  <p className="mt-4 text-sm leading-relaxed text-[#FCF8F0]/90">
+                    {trialConfig.description}
+                  </p>
+
+                  {trialConfig.creditPolicyEnabled && (
+                    <div className="mt-6 rounded-2xl border border-[#EAD9BA]/30 bg-[#FCF8F0]/10 p-4 text-xs leading-relaxed text-[#FCF8F0]/90">
+                      <p className="font-semibold text-[#EAD9BA]">
+                        {trialConfig.creditWindowDays}-Day Trial Fee Credit Policy
+                      </p>
+                      <p className="mt-1">
+                        If you enrol in the 20-Hour Personal Wellness Coaching
+                        Programme within {trialConfig.creditWindowDays} calendar
+                        days after your introductory session, 100% of your{" "}
+                        <strong>
+                          {formatFixedPrice(trialPrice, market.currency)}
+                        </strong>{" "}
+                        trial fee is credited automatically towards your programme
+                        investment. (Limit: 1 trial per new client.)
+                      </p>
+                    </div>
+                  )}
+                </div>
+
                 <button
                   type="button"
                   onClick={() => openTrialBooking(selectedMarket)}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#547C50] px-6 py-3.5 text-sm font-semibold text-[#2E5228] hover:bg-[#F6EFE2]"
+                  className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FCF8F0] px-6 py-4 text-sm font-semibold text-[#2E5228] hover:bg-[#EAD9BA]"
                 >
                   <Calendar className="h-4 w-4" />
-                  <span>Start with 60-Min Trial</span>
+                  <span>Book a Trial Session</span>
                 </button>
               </div>
-            </div>
-
-            {/* Paid 60-Minute Introductory Session Card */}
-            <div className="flex flex-col justify-between rounded-[2rem] border border-[#547C50]/25 bg-[#2E5228] p-7 text-[#FCF8F0] shadow-xl lg:col-span-5 sm:p-9">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD9BA]/35 bg-[#FCF8F0]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#EAD9BA]">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>One-Time 60-Min Private Session</span>
-                </span>
-                <h2 className="font-display mt-4 text-3xl font-semibold">
-                  {trialConfig.title}
-                </h2>
-                <div className="mt-4 flex items-baseline gap-2">
-                  <span className="font-display text-5xl font-semibold text-[#EAD9BA]">
-                    {formatFixedPrice(trialPrice, market.currency)}
+            ) : (
+              <div className="flex flex-col justify-between rounded-[2rem] border border-[#547C50]/25 bg-[#2E5228] p-7 text-[#FCF8F0] shadow-xl lg:col-span-5 sm:p-9">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD9BA]/35 bg-[#FCF8F0]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#EAD9BA]">
+                    <Users className="h-3.5 w-3.5" />
+                    <span>India Classes &amp; Enquiries</span>
                   </span>
-                  <span className="text-xs uppercase text-[#FCF8F0]/80">
-                    {market.currency} • {trialConfig.durationMin} Minutes
-                  </span>
+                  <h2 className="font-display mt-4 text-3xl font-semibold">
+                    Looking to Join from India?
+                  </h2>
+                  <p className="mt-4 text-sm leading-relaxed text-[#FCF8F0]/90">
+                    The 60-minute paid introductory trial session is reserved
+                    exclusively for USA, UK, Australia, and UAE / Dubai
+                    residents. For Indian clients, join our daily India Group
+                    Yoga batches or send an enquiry directly.
+                  </p>
                 </div>
-
-                <p className="mt-4 text-sm leading-relaxed text-[#FCF8F0]/90">
-                  {trialConfig.description}
-                </p>
-
-                {trialConfig.creditPolicyEnabled && (
-                  <div className="mt-6 rounded-2xl border border-[#EAD9BA]/30 bg-[#FCF8F0]/10 p-4 text-xs leading-relaxed text-[#FCF8F0]/90">
-                    <p className="font-semibold text-[#EAD9BA]">
-                      {trialConfig.creditWindowDays}-Day Trial Fee Credit Policy
-                    </p>
-                    <p className="mt-1">
-                      If you enrol in the 20-Hour Personal Wellness Coaching
-                      Programme within {trialConfig.creditWindowDays} calendar
-                      days after your introductory session, 100% of your{" "}
-                      <strong>
-                        {formatFixedPrice(trialPrice, market.currency)}
-                      </strong>{" "}
-                      trial fee is credited automatically towards your programme
-                      investment. (Limit: 1 trial per new client.)
-                    </p>
-                  </div>
-                )}
+                <div className="mt-8 flex flex-col gap-3">
+                  <Link
+                    href="/india-yoga-classes"
+                    className="inline-flex w-full items-center justify-center rounded-full bg-[#FCF8F0] px-6 py-3.5 text-sm font-semibold text-[#2E5228] hover:bg-[#EAD9BA]"
+                  >
+                    View India Group Yoga (₹800 / ₹1,800)
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="inline-flex w-full items-center justify-center rounded-full border border-[#EAD9BA]/45 px-6 py-3 text-sm font-semibold text-[#EAD9BA]"
+                  >
+                    Send Coaching Enquiry
+                  </Link>
+                </div>
               </div>
-
-              <button
-                type="button"
-                onClick={() => openTrialBooking(selectedMarket)}
-                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FCF8F0] px-6 py-4 text-sm font-semibold text-[#2E5228] hover:bg-[#EAD9BA]"
-              >
-                <Calendar className="h-4 w-4" />
-                <span>Book a Trial Session</span>
-              </button>
-            </div>
+            )}
           </div>
 
           <div className="mt-8 flex items-start gap-3 rounded-2xl border border-[#547C50]/20 bg-[#F6EFE2] p-4 text-xs leading-relaxed text-[#4D594B]">

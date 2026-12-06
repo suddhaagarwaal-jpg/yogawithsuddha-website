@@ -12,6 +12,8 @@ import {
   isSlotAvailableForBooking,
 } from "@/lib/trial-booking-service";
 
+import { isUtcRangeBlockedByGroupClassIst } from "@/lib/timezone-slots";
+
 const createTrialSchema = z.object({
   marketCode: z.enum(["USA", "UK", "AUSTRALIA", "UAE", "INDIA"]),
   fullName: z.string().trim().min(2, "Full name is required").max(140),
@@ -43,6 +45,15 @@ export async function POST(request: Request) {
     }
 
     const input = parsed.data;
+    if (input.marketCode === "INDIA") {
+      return NextResponse.json(
+        {
+          error:
+            "The 60-minute paid introductory trial session is available exclusively for USA, UK, Australia, and UAE / Dubai residents. Please explore India Group Yoga or contact us for Indian enquiries.",
+        },
+        { status: 403 }
+      );
+    }
     const market = MARKET_COUNTRIES[input.marketCode as MarketCountryCode];
     const catalog = await getPricingCatalog();
 
@@ -70,12 +81,21 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+    if (isUtcRangeBlockedByGroupClassIst(startUtc, endUtc)) {
+      return NextResponse.json(
+        {
+          error:
+            "Trial sessions cannot be booked between 7:00 AM – 8:00 AM IST or 11:00 AM – 12:00 PM IST when live group classes are in session.",
+        },
+        { status: 422 }
+      );
+    }
     const slotFree = await isSlotAvailableForBooking(startUtc, endUtc);
     if (!slotFree) {
       return NextResponse.json(
         {
           error:
-            "This time slot has just been reserved or booked. Please select another available slot.",
+            "This time slot is already booked by another client. Because Sudha conducts all sessions personally, please select another available time slot.",
         },
         { status: 409 }
       );

@@ -16,6 +16,7 @@ import {
   type CustomSlotItem,
   DEFAULT_AVAILABILITY_RULES,
   getIstTodayStr,
+  isUtcRangeBlockedByGroupClassIst,
 } from "@/lib/timezone-slots";
 
 export interface TrialBookingRecord {
@@ -337,7 +338,14 @@ export async function isSlotAvailableForBooking(
   slotEndUtc: Date,
   excludeBookingId?: string
 ): Promise<boolean> {
-  const { bookedRanges } = await getAvailabilityData();
+  // Single-teacher guard: block 7:00–8:00 AM IST & 11:00–12:00 PM IST group batches
+  if (isUtcRangeBlockedByGroupClassIst(slotStartUtc, slotEndUtc)) {
+    return false;
+  }
+
+  const { rules, bookedRanges } = await getAvailabilityData();
+  const bufferMin = rules[0]?.bufferMin ?? 15;
+  const bufferMs = bufferMin * 60 * 1000;
   const dbReady = await isDatabaseAvailable();
 
   if (!dbReady) {
@@ -351,16 +359,16 @@ export async function isSlotAvailableForBooking(
         (b.status === "PENDING" &&
           now - new Date(b.createdAt).getTime() < 15 * 60 * 1000);
       if (!active) return false;
-      const s = new Date(b.slotStartUtc).getTime();
-      const e = new Date(b.slotEndUtc).getTime();
+      const s = new Date(b.slotStartUtc).getTime() - bufferMs;
+      const e = new Date(b.slotEndUtc).getTime() + bufferMs;
       return slotStartUtc.getTime() < e && slotEndUtc.getTime() > s;
     });
   }
 
   return !bookedRanges.some(
     (b) =>
-      slotStartUtc.getTime() < b.endUtc.getTime() &&
-      slotEndUtc.getTime() > b.startUtc.getTime()
+      slotStartUtc.getTime() < b.endUtc.getTime() + bufferMs &&
+      slotEndUtc.getTime() > b.startUtc.getTime() - bufferMs
   );
 }
 

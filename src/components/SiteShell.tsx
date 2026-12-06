@@ -105,7 +105,7 @@ export function SiteShell({
         onMarketChange={setSelectedMarket}
         onOpenTrialBooking={() => openTrialBooking()}
       />
-      <main className="flex-1 pt-[4.5rem]">{children}</main>
+      <main className="flex-1 pt-[4.5rem] sm:pt-[4.75rem]">{children}</main>
       <SiteFooter />
       <ConsentBanner />
 

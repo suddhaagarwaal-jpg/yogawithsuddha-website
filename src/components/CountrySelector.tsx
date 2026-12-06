@@ -20,11 +20,11 @@ export function CountrySelector({
 }: CountrySelectorProps) {
   return (
     <div
-      className={`inline-flex items-center gap-2 rounded-full border border-[#547C50]/25 bg-[#FFFDF8] ${
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#547C50]/25 bg-[#FFFDF8] ${
         compact ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm"
       }`}
     >
-      <Globe2 className="h-4 w-4 shrink-0 text-[#547C50]" />
+      <Globe2 className="h-3.5 w-3.5 shrink-0 text-[#547C50]" />
       <label htmlFor="market-country-select" className="sr-only">
         Select your country for pricing
       </label>

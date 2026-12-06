@@ -190,9 +190,44 @@ export function validateIanaTimezone(tz: string): string {
 }
 
 /**
+ * Fixed daily Group Yoga windows (IST) during which Sudha is teaching live batches
+ * and cannot take 1-to-1 trial sessions: 7:00–8:00 AM IST & 11:00–12:00 PM IST.
+ */
+export const FIXED_GROUP_CLASS_WINDOWS_IST = [
+  { startMin: 7 * 60, endMin: 8 * 60, label: "7:00 AM – 8:00 AM IST" },
+  { startMin: 11 * 60, endMin: 12 * 60, label: "11:00 AM – 12:00 PM IST" },
+];
+
+export function overlapsFixedGroupClassIst(
+  startMinIst: number,
+  endMinIst: number
+): boolean {
+  return FIXED_GROUP_CLASS_WINDOWS_IST.some(
+    (w) => startMinIst < w.endMin && endMinIst > w.startMin
+  );
+}
+
+export function isUtcRangeBlockedByGroupClassIst(
+  startUtc: Date,
+  endUtc: Date
+): boolean {
+  // Convert UTC instant to IST (UTC+05:30)
+  const istOffsetMs = 330 * 60 * 1000;
+  const sIst = new Date(startUtc.getTime() + istOffsetMs);
+  const eIst = new Date(endUtc.getTime() + istOffsetMs);
+  const sMin = sIst.getUTCHours() * 60 + sIst.getUTCMinutes();
+  const eMin =
+    eIst.getUTCHours() * 60 +
+    eIst.getUTCMinutes() +
+    (eIst.getUTCDate() !== sIst.getUTCDate() ? 24 * 60 : 0);
+  return overlapsFixedGroupClassIst(sMin, eMin);
+}
+
+/**
  * Generates available 60-minute trial slots for a given IST date range,
- * respecting weekday rules, buffers, blocked dates/hours, custom slots,
- * minimum lead time (2 hours), and existing confirmed/active pending bookings.
+ * respecting weekday rules, buffers, fixed 7–8 AM & 11–12 PM group batches,
+ * blocked dates/hours, custom slots, minimum lead time (2 hours), and
+ * single-teacher double-booking locks across all countries.
  */
 export function computeAvailableSlotsForDate(params: {
   dateStr: string;
@@ -221,12 +256,19 @@ export function computeAvailableSlotsForDate(params: {
   if (rule && rule.isEnabled) {
     const startMin = parseMinutes(rule.startTimeIst);
     const endMin = parseMinutes(rule.endTimeIst);
-    for (
-      let cursor = startMin;
-      cursor + duration <= endMin;
-      cursor += duration + buffer
-    ) {
+    // Step carefully in 15-min increments around group class blocks so valid slots like 08:15, 09:30, 12:15 are cleanly generated
+    let cursor = startMin;
+    while (cursor + duration <= endMin) {
+      const slotEnd = cursor + duration;
+      const hitGroup = FIXED_GROUP_CLASS_WINDOWS_IST.find(
+        (w) => cursor < w.endMin && slotEnd > w.startMin
+      );
+      if (hitGroup) {
+        cursor = hitGroup.endMin + buffer;
+        continue;
+      }
       candidateTimes.add(formatMinutes(cursor));
+      cursor = slotEnd + buffer;
     }
   }
 
@@ -242,6 +284,9 @@ export function computeAvailableSlotsForDate(params: {
   for (const timeIst of sortedTimes) {
     const startMin = parseMinutes(timeIst);
     const endMin = startMin + duration;
+
+    // Never allow trial slots during 7–8 AM IST or 11–12 PM IST
+    if (overlapsFixedGroupClassIst(startMin, endMin)) continue;
 
     // Check partial blocked windows on this date
     const hitsBlockedWindow = dayBlocks.some((b) => {

@@ -57,8 +57,12 @@ export function TrialBookingModal({
   initialMarket,
   trialConfig,
 }: TrialBookingModalProps) {
+  const trialCountries = MARKET_COUNTRY_LIST.filter((m) => m.code !== "INDIA");
+  const normalizedInitial: MarketCountryCode =
+    initialMarket === "INDIA" ? "USA" : initialMarket;
   const [step, setStep] = useState<TrialStep>(1);
-  const [marketCode, setMarketCode] = useState<MarketCountryCode>(initialMarket);
+  const [marketCode, setMarketCode] =
+    useState<MarketCountryCode>(normalizedInitial);
   const market = MARKET_COUNTRIES[marketCode];
 
   const [clientTimezone, setClientTimezone] = useState<string>(() =>
@@ -354,10 +358,18 @@ export function TrialBookingModal({
                 </div>
 
                 {/* Country & Timezone */}
+                <p className="rounded-xl border border-[#547C50]/20 bg-[#F6EFE2] px-3.5 py-2.5 text-xs text-[#2E5228]">
+                  Introductory 60-minute trial sessions are exclusively for{" "}
+                  <strong>USA, UK, Australia &amp; UAE / Dubai</strong>{" "}
+                  clients. Slots automatically exclude Sudha&apos;s 7:00–8:00 AM
+                  IST &amp; 11:00–12:00 PM IST group classes and all
+                  already-booked sessions.
+                </p>
+
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1.5">
-                      1. Select Country
+                      1. Select Country (USA, UK, Australia, UAE)
                     </label>
                     <select
                       value={marketCode}
@@ -366,7 +378,7 @@ export function TrialBookingModal({
                       }
                       className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-3.5 py-2.5 text-sm font-medium text-[#1F291E]"
                     >
-                      {MARKET_COUNTRY_LIST.map((m) => (
+                      {trialCountries.map((m) => (
                         <option key={m.code} value={m.code}>
                           {m.label} — {formatFixedPrice(trialConfig.pricesMinor[m.code], m.currency)}
                         </option>
