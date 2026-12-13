@@ -26,11 +26,11 @@ import {
   KineticPhilosophyTrack,
   KineticWord,
   MagneticButton,
-  ParallaxContainer,
   StaggerRevealGrid,
   TiltCard3D,
 } from "@/components/motion/MotionPrimitives";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { MeetSuddhaCollage } from "@/components/sections/MeetSuddhaCollage";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { useSiteModals } from "@/components/SiteShell";
 import {
@@ -38,9 +38,11 @@ import {
   BRAND_CONTACT,
   COACHING_PROCESS_STEPS,
   type CredentialItem,
+  DEFAULT_MEET_SUDDHA_IMAGES,
   type FaqItem,
   FIVE_PILLARS,
   HERO_CONTENT,
+  type MeetSuddhaImagesConfig,
   SERVICE_DIVISIONS,
   type TestimonialItem,
 } from "@/data/site-content";
@@ -56,6 +58,7 @@ interface HomePlatformProps {
   catalog: PricingCatalogConfig;
   testimonials: TestimonialItem[];
   credentials: CredentialItem[];
+  meetSuddhaImages?: MeetSuddhaImagesConfig;
 }
 
 function toUsHomepageText(text: string): string {
@@ -114,6 +117,7 @@ export function HomePlatform({
   catalog,
   testimonials,
   credentials,
+  meetSuddhaImages = DEFAULT_MEET_SUDDHA_IMAGES,
 }: HomePlatformProps) {
   const {
     selectedMarket,
@@ -333,28 +337,19 @@ export function HomePlatform({
         </div>
       </section>
 
-      <section className="overflow-x-clip bg-[#F8F6F0] py-20 sm:py-24">
+      <section
+        id="meet-sudha"
+        className="overflow-x-clip bg-[#F8F6F0] py-20 sm:py-24"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14">
-            {/* Left Column (40%): Wide Landscape Portrait without Distortion */}
-            <div>
-              <ParallaxContainer offset={12}>
-                <div className="overflow-hidden rounded-[2rem] border border-[#B69B65]/40 bg-[#FFFEFA] p-2.5 shadow-[0_24px_60px_-24px_rgba(38,59,50,0.22)] sm:p-3">
-                  <div className="overflow-hidden rounded-[1.5rem] bg-[#EDE8DD]">
-                    <Image
-                      src="/images/suddha-meet-wide.jpg"
-                      alt="Sudha Agarwal practicing a seated side-stretch yoga posture in her studio"
-                      width={1024}
-                      height={512}
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="block h-auto w-full object-contain"
-                    />
-                  </div>
-                </div>
-              </ParallaxContainer>
-            </div>
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[9fr_11fr] lg:gap-12 xl:gap-14">
+            {/* Left Column (~45%): Two-Image Overlapping 4:5 Portrait Collage */}
+            <MeetSuddhaCollage
+              image1Url={meetSuddhaImages.image1Url}
+              image2Url={meetSuddhaImages.image2Url}
+            />
 
-            {/* Right Column (60%): Short Intro, 2x2 Chips & Aligned CTAs */}
+            {/* Right Column (~55%): Short Intro, 2x2 Chips & Aligned CTAs */}
             <FadeInUp className="space-y-4">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#82927A]/30 bg-[#EDE8DD] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#263B32]">
                 <span>MEET SUDHA &bull; 15+ YEARS EXPERIENCE</span>

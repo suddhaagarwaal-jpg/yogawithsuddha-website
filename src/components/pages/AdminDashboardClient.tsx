@@ -7,6 +7,7 @@ import {
   Clock,
   Database,
   DollarSign,
+  Image as ImageIcon,
   Lock,
   LogOut,
   MessageSquare,
@@ -16,10 +17,12 @@ import {
   Users,
 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { AdminMeetSuddhaTab } from "@/components/admin/AdminMeetSuddhaTab";
 import { AdminTestimonialsTab } from "@/components/admin/AdminTestimonialsTab";
 import type {
   CredentialCategoryKey,
   CredentialItem,
+  MeetSuddhaImagesConfig,
   TestimonialItem,
 } from "@/data/site-content";
 import type { ClassRegistrationRecord, DiscoveryCallRecord, EnquiryRecord } from "@/lib/platform-store";
@@ -60,6 +63,7 @@ interface SnapshotData {
   }>;
   credentials: CredentialItem[];
   testimonials: TestimonialItem[];
+  meetSuddhaImages: MeetSuddhaImagesConfig;
   discoveryCalls: DiscoveryCallRecord[];
   enquiries: EnquiryRecord[];
   classRegistrations: ClassRegistrationRecord[];
@@ -71,7 +75,8 @@ type AdminTab =
   | "pricing"
   | "india"
   | "credentials"
-  | "testimonials";
+  | "testimonials"
+  | "meetSuddha";
 
 const WEEKDAY_NAMES = [
   "Sunday",
@@ -295,6 +300,7 @@ export function AdminDashboardClient() {
             { id: "india", label: "Group Yoga & Attendance", icon: Users },
             { id: "credentials", label: "Credentials", icon: Award },
             { id: "testimonials", label: "Testimonials", icon: MessageSquare },
+            { id: "meetSuddha", label: "Meet Sudha", icon: ImageIcon },
           ].map((t) => {
             const Icon = t.icon;
             return (
@@ -1372,6 +1378,14 @@ export function AdminDashboardClient() {
         {tab === "testimonials" && snapshot && (
           <AdminTestimonialsTab
             testimonials={snapshot.testimonials}
+            onRunAction={runAction}
+          />
+        )}
+
+        {/* TAB 7: MEET SUDHA PHOTOS */}
+        {tab === "meetSuddha" && snapshot && (
+          <AdminMeetSuddhaTab
+            images={snapshot.meetSuddhaImages}
             onRunAction={runAction}
           />
         )}

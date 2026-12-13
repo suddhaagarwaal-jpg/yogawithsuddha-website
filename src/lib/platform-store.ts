@@ -3,8 +3,10 @@ import {
   CREDENTIALS,
   type CredentialItem,
   DEFAULT_INDIA_MEMBERSHIPS,
+  DEFAULT_MEET_SUDDHA_IMAGES,
   DEFAULT_WELLNESS_COACHING_CONFIG,
   DEFAULT_YOGA_BATCHES,
+  type MeetSuddhaImagesConfig,
   type MembershipPlanItem,
   PROGRAMS,
   type ProgramItem,
@@ -15,6 +17,7 @@ import {
 } from "@/data/site-content";
 import type { SupportedCurrency } from "@/lib/currencies";
 import { isDatabaseAvailable, prisma } from "@/lib/prisma";
+import { deleteUploadedSiteImageIfManaged } from "@/lib/site-media";
 import { deleteUploadedMediaIfManaged } from "@/lib/testimonial-media";
 
 export interface DiscoveryCallRecord {
@@ -79,6 +82,7 @@ interface PreviewPlatformState {
   batches: YogaBatchItem[];
   memberships: MembershipPlanItem[];
   wellnessConfig: WellnessCoachingConfig;
+  meetSuddhaImages: MeetSuddhaImagesConfig;
   discoveryCalls: DiscoveryCallRecord[];
   enquiries: EnquiryRecord[];
   classRegistrations: ClassRegistrationRecord[];
@@ -96,6 +100,7 @@ function getPreviewState(): PreviewPlatformState {
       batches: [...DEFAULT_YOGA_BATCHES],
       memberships: [...DEFAULT_INDIA_MEMBERSHIPS],
       wellnessConfig: { ...DEFAULT_WELLNESS_COACHING_CONFIG },
+      meetSuddhaImages: { ...DEFAULT_MEET_SUDDHA_IMAGES },
       discoveryCalls: [],
       enquiries: [],
       classRegistrations: [],
@@ -227,6 +232,72 @@ export async function getWellnessCoachingConfig(): Promise<WellnessCoachingConfi
     ...DEFAULT_WELLNESS_COACHING_CONFIG,
     ...(setting.valueJson as Partial<WellnessCoachingConfig>),
   };
+}
+
+function normalizeMeetSuddhaImages(
+  raw: Partial<MeetSuddhaImagesConfig> | null | undefined
+): MeetSuddhaImagesConfig {
+  const img1 =
+    typeof raw?.image1Url === "string" && raw.image1Url.trim()
+      ? raw.image1Url.trim()
+      : DEFAULT_MEET_SUDDHA_IMAGES.image1Url;
+
+  const img2 =
+    raw && "image2Url" in raw
+      ? typeof raw.image2Url === "string" && raw.image2Url.trim()
+        ? raw.image2Url.trim()
+        : null
+      : DEFAULT_MEET_SUDDHA_IMAGES.image2Url;
+
+  return { image1Url: img1, image2Url: img2 };
+}
+
+export async function getMeetSuddhaImagesConfig(): Promise<MeetSuddhaImagesConfig> {
+  const dbReady = await isDatabaseAvailable();
+  if (!dbReady) {
+    return normalizeMeetSuddhaImages(getPreviewState().meetSuddhaImages);
+  }
+  const setting = await prisma.siteSetting.findUnique({
+    where: { key: "meet_suddha_images" },
+  });
+  if (!setting) return { ...DEFAULT_MEET_SUDDHA_IMAGES };
+  return normalizeMeetSuddhaImages(
+    setting.valueJson as Partial<MeetSuddhaImagesConfig>
+  );
+}
+
+export async function updateMeetSuddhaImagesConfig(patch: {
+  image1Url?: string | null;
+  image2Url?: string | null;
+}): Promise<MeetSuddhaImagesConfig> {
+  const current = await getMeetSuddhaImagesConfig();
+  const next = normalizeMeetSuddhaImages({
+    image1Url:
+      patch.image1Url !== undefined
+        ? patch.image1Url || DEFAULT_MEET_SUDDHA_IMAGES.image1Url
+        : current.image1Url,
+    image2Url: patch.image2Url !== undefined ? patch.image2Url : current.image2Url,
+  });
+
+  if (current.image1Url && current.image1Url !== next.image1Url) {
+    await deleteUploadedSiteImageIfManaged(current.image1Url);
+  }
+  if (current.image2Url && current.image2Url !== next.image2Url) {
+    await deleteUploadedSiteImageIfManaged(current.image2Url);
+  }
+
+  const dbReady = await isDatabaseAvailable();
+  if (!dbReady) {
+    getPreviewState().meetSuddhaImages = next;
+    return next;
+  }
+
+  await prisma.siteSetting.upsert({
+    where: { key: "meet_suddha_images" },
+    update: { valueJson: next },
+    create: { key: "meet_suddha_images", valueJson: next },
+  });
+  return next;
 }
 
 export async function updateWellnessCoachingConfig(
@@ -758,12 +829,14 @@ export async function getAdminDashboardSnapshot() {
     batches,
     memberships,
     wellnessConfig,
+    meetSuddhaImages,
   ] = await Promise.all([
     getCredentialsList(true),
     getTestimonialsList(true),
     getYogaBatches(true),
     getIndiaMemberships(true),
     getWellnessCoachingConfig(),
+    getMeetSuddhaImagesConfig(),
   ]);
 
   if (!dbReady) {
@@ -775,6 +848,7 @@ export async function getAdminDashboardSnapshot() {
       batches,
       memberships,
       wellnessConfig,
+      meetSuddhaImages,
       discoveryCalls: state.discoveryCalls,
       enquiries: state.enquiries,
       classRegistrations: state.classRegistrations,
@@ -811,6 +885,7 @@ export async function getAdminDashboardSnapshot() {
     batches,
     memberships,
     wellnessConfig,
+    meetSuddhaImages,
     discoveryCalls: discoveryCalls.map((d) => ({
       ...d,
       createdAt: d.createdAt.toISOString(),

@@ -5,6 +5,7 @@ import { getAdminSession } from "@/lib/admin-auth";
 import {
   deleteTestimonialItem,
   getPreviewState,
+  updateMeetSuddhaImagesConfig,
   upsertCredentialItem,
   upsertTestimonialItem,
 } from "@/lib/platform-store";
@@ -150,6 +151,11 @@ const actionSchema = z.discriminatedUnion("action", [
   z.object({
     action: z.literal("delete_testimonial"),
     id: z.string().min(1),
+  }),
+  z.object({
+    action: z.literal("update_meet_suddha_images"),
+    image1Url: z.string().max(255).nullable().optional(),
+    image2Url: z.string().max(255).nullable().optional(),
   }),
   z.object({
     action: z.literal("increment_attendance"),
@@ -404,6 +410,14 @@ export async function POST(request: Request) {
       case "delete_testimonial": {
         await deleteTestimonialItem(data.id);
         return NextResponse.json({ ok: true });
+      }
+
+      case "update_meet_suddha_images": {
+        const meetSuddhaImages = await updateMeetSuddhaImagesConfig({
+          image1Url: data.image1Url,
+          image2Url: data.image2Url,
+        });
+        return NextResponse.json({ ok: true, meetSuddhaImages });
       }
 
       case "increment_attendance": {

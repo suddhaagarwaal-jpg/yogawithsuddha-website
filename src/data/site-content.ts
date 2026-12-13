@@ -106,6 +106,16 @@ export interface WellnessCoachingConfig {
   includedPillars: string[];
 }
 
+export type MeetSuddhaImagesConfig = {
+  image1Url: string;
+  image2Url: string | null;
+};
+
+export const DEFAULT_MEET_SUDDHA_IMAGES: MeetSuddhaImagesConfig = {
+  image1Url: "/images/suddha-meet-1.jpg",
+  image2Url: "/images/suddha-meet-2.jpg",
+};
+
 export const BRAND_CONTACT = {
   brandName: "Yoga with Suddha",
   founderName: "Sudha Agarwaal",
