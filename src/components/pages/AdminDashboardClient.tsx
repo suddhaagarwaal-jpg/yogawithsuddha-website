@@ -16,6 +16,7 @@ import {
   Users,
 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { AdminTestimonialsTab } from "@/components/admin/AdminTestimonialsTab";
 import type {
   CredentialCategoryKey,
   CredentialItem,
@@ -121,10 +122,6 @@ export function AdminDashboardClient() {
   const [credIssuer, setCredIssuer] = useState("");
   const [credDate, setCredDate] = useState("");
   const [credDesc, setCredDesc] = useState("");
-  const [testName, setTestName] = useState("");
-  const [testLoc, setTestLoc] = useState("");
-  const [testProgram, setTestProgram] = useState("");
-  const [testQuote, setTestQuote] = useState("");
 
   const loadSnapshot = useCallback(async () => {
     const res = await fetch("/api/admin/dashboard");
@@ -1373,99 +1370,10 @@ export function AdminDashboardClient() {
 
         {/* TAB 6: TESTIMONIALS */}
         {tab === "testimonials" && snapshot && (
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-5 rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6 space-y-3">
-              <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
-                Publish Verified Testimonial
-              </h2>
-              <input
-                placeholder="Client Name"
-                value={testName}
-                onChange={(e) => setTestName(e.target.value)}
-                className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
-              />
-              <input
-                placeholder="City / Country"
-                value={testLoc}
-                onChange={(e) => setTestLoc(e.target.value)}
-                className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
-              />
-              <input
-                placeholder="Programme / Workshop"
-                value={testProgram}
-                onChange={(e) => setTestProgram(e.target.value)}
-                className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
-              />
-              <textarea
-                rows={4}
-                placeholder="Client reflection"
-                value={testQuote}
-                onChange={(e) => setTestQuote(e.target.value)}
-                className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
-              />
-              <button
-                type="button"
-                onClick={() => {
-                  if (!testName.trim() || !testQuote.trim()) return;
-                  runAction(
-                    {
-                      action: "upsert_testimonial",
-                      clientName: testName.trim(),
-                      location: testLoc.trim() || "International",
-                      programTaken: testProgram.trim() || "Wellness Coaching",
-                      quote: testQuote.trim(),
-                      mediaType: "text",
-                      isPlaceholder: false,
-                      isPublished: true,
-                    },
-                    "Published testimonial."
-                  );
-                  setTestName("");
-                  setTestLoc("");
-                  setTestProgram("");
-                  setTestQuote("");
-                }}
-                className="rounded-full bg-[#263B32] px-6 py-2.5 text-xs font-semibold text-[#F8F6F0]"
-              >
-                Publish
-              </button>
-            </div>
-
-            <div className="lg:col-span-7 rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6 space-y-2.5">
-              <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
-                Published Testimonials ({snapshot.testimonials.length})
-              </h2>
-              {snapshot.testimonials.map((t) => (
-                <div
-                  key={t.id}
-                  className="flex items-start justify-between gap-3 rounded-2xl border border-[#82927A]/12 bg-[#F8F6F0] p-3.5 text-xs"
-                >
-                  <div>
-                    <p className="font-semibold text-[#1D2722]">
-                      {t.clientName} ({t.location})
-                    </p>
-                    <p className="mt-1 text-[#4A5750]">{t.quote}</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      runAction(
-                        {
-                          action: "upsert_testimonial",
-                          ...t,
-                          isPublished: !(t.isPublished ?? true),
-                        },
-                        "Updated visibility"
-                      )
-                    }
-                    className="rounded-full border border-[#82927A]/35 px-3 py-1 font-semibold text-[#263B32]"
-                  >
-                    {t.isPublished === false ? "Hidden" : "Visible"}
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
+          <AdminTestimonialsTab
+            testimonials={snapshot.testimonials}
+            onRunAction={runAction}
+          />
         )}
       </div>
     </div>

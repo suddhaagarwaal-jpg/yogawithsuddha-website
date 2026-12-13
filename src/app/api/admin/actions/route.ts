@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getAdminSession } from "@/lib/admin-auth";
 import {
+  deleteTestimonialItem,
   getPreviewState,
   upsertCredentialItem,
   upsertTestimonialItem,
@@ -141,9 +142,14 @@ const actionSchema = z.discriminatedUnion("action", [
     programTaken: z.string().max(160),
     quote: z.string().min(5).max(1500),
     mediaType: z.enum(["text", "video", "image"]),
-    mediaUrl: z.string().max(255).optional(),
+    mediaUrl: z.string().max(255).nullable().optional(),
+    posterUrl: z.string().max(255).nullable().optional(),
     isPlaceholder: z.boolean(),
     isPublished: z.boolean(),
+  }),
+  z.object({
+    action: z.literal("delete_testimonial"),
+    id: z.string().min(1),
   }),
   z.object({
     action: z.literal("increment_attendance"),
@@ -393,6 +399,11 @@ export async function POST(request: Request) {
       case "upsert_testimonial": {
         const testimonial = await upsertTestimonialItem(data);
         return NextResponse.json({ ok: true, testimonial });
+      }
+
+      case "delete_testimonial": {
+        await deleteTestimonialItem(data.id);
+        return NextResponse.json({ ok: true });
       }
 
       case "increment_attendance": {

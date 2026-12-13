@@ -15,6 +15,7 @@ import {
 } from "@/data/site-content";
 import type { SupportedCurrency } from "@/lib/currencies";
 import { isDatabaseAvailable, prisma } from "@/lib/prisma";
+import { deleteUploadedMediaIfManaged } from "@/lib/testimonial-media";
 
 export interface DiscoveryCallRecord {
   id: string;
@@ -276,21 +277,42 @@ export async function getTestimonialsList(
 }
 
 export async function upsertTestimonialItem(
-  item: Omit<TestimonialItem, "id"> & { id?: string }
+  item: Omit<TestimonialItem, "id" | "mediaUrl" | "posterUrl"> & {
+    id?: string;
+    mediaUrl?: string | null;
+    posterUrl?: string | null;
+  }
 ): Promise<TestimonialItem> {
+  const cleanMediaUrl = item.mediaUrl || undefined;
+  const cleanPosterUrl = item.posterUrl || undefined;
   const dbReady = await isDatabaseAvailable();
   if (!dbReady) {
     const state = getPreviewState();
     if (item.id) {
       const idx = state.testimonials.findIndex((t) => t.id === item.id);
       if (idx >= 0) {
-        const updated = { ...state.testimonials[idx], ...item, id: item.id };
+        const prev = state.testimonials[idx];
+        const updated: TestimonialItem = {
+          ...prev,
+          ...item,
+          id: item.id,
+          mediaUrl: cleanMediaUrl,
+          posterUrl: cleanPosterUrl,
+        };
         state.testimonials[idx] = updated;
+        if (prev.mediaUrl && prev.mediaUrl !== cleanMediaUrl) {
+          await deleteUploadedMediaIfManaged(prev.mediaUrl);
+        }
+        if (prev.posterUrl && prev.posterUrl !== cleanPosterUrl) {
+          await deleteUploadedMediaIfManaged(prev.posterUrl);
+        }
         return updated;
       }
     }
     const created: TestimonialItem = {
       ...item,
+      mediaUrl: cleanMediaUrl,
+      posterUrl: cleanPosterUrl,
       id: `test-${crypto.randomBytes(4).toString("hex")}`,
       isPublished: item.isPublished ?? true,
     };
@@ -299,6 +321,7 @@ export async function upsertTestimonialItem(
   }
 
   if (item.id) {
+    const prev = await prisma.testimonial.findUnique({ where: { id: item.id } });
     const updated = await prisma.testimonial.update({
       where: { id: item.id },
       data: {
@@ -307,12 +330,18 @@ export async function upsertTestimonialItem(
         programTaken: item.programTaken || null,
         quote: item.quote,
         mediaType: item.mediaType,
-        mediaUrl: item.mediaUrl ?? null,
-        posterUrl: item.posterUrl ?? null,
+        mediaUrl: cleanMediaUrl ?? null,
+        posterUrl: cleanPosterUrl ?? null,
         isPlaceholder: item.isPlaceholder,
         isPublished: item.isPublished ?? true,
       },
     });
+    if (prev?.mediaUrl && prev.mediaUrl !== cleanMediaUrl) {
+      await deleteUploadedMediaIfManaged(prev.mediaUrl);
+    }
+    if (prev?.posterUrl && prev.posterUrl !== cleanPosterUrl) {
+      await deleteUploadedMediaIfManaged(prev.posterUrl);
+    }
     return {
       ...updated,
       programTaken: updated.programTaken ?? "",
@@ -329,8 +358,8 @@ export async function upsertTestimonialItem(
       programTaken: item.programTaken || null,
       quote: item.quote,
       mediaType: item.mediaType,
-      mediaUrl: item.mediaUrl ?? null,
-      posterUrl: item.posterUrl ?? null,
+      mediaUrl: cleanMediaUrl ?? null,
+      posterUrl: cleanPosterUrl ?? null,
       isPlaceholder: item.isPlaceholder,
       isPublished: item.isPublished ?? true,
     },
@@ -342,6 +371,25 @@ export async function upsertTestimonialItem(
     mediaUrl: created.mediaUrl ?? undefined,
     posterUrl: created.posterUrl ?? undefined,
   };
+}
+
+export async function deleteTestimonialItem(id: string): Promise<void> {
+  const dbReady = await isDatabaseAvailable();
+  if (!dbReady) {
+    const state = getPreviewState();
+    const existing = state.testimonials.find((t) => t.id === id);
+    state.testimonials = state.testimonials.filter((t) => t.id !== id);
+    await deleteUploadedMediaIfManaged(existing?.mediaUrl);
+    await deleteUploadedMediaIfManaged(existing?.posterUrl);
+    return;
+  }
+
+  const existing = await prisma.testimonial.findUnique({ where: { id } });
+  if (existing) {
+    await prisma.testimonial.delete({ where: { id } });
+    await deleteUploadedMediaIfManaged(existing.mediaUrl);
+    await deleteUploadedMediaIfManaged(existing.posterUrl);
+  }
 }
 
 export async function getYogaBatches(

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
@@ -9,18 +9,32 @@ import {
   Quote,
   ShieldCheck,
   Video,
+  X,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { FadeInUp } from "@/components/MotionWrapper";
-import { BotanicalLineSvg, MagneticButton } from "@/components/motion/MotionPrimitives";
+import {
+  BotanicalLineSvg,
+  MagneticButton,
+} from "@/components/motion/MotionPrimitives";
 import { ABOUT_CONTENT, type TestimonialItem } from "@/data/site-content";
 
 interface TestimonialsSectionProps {
   testimonials: TestimonialItem[];
   isHomeSection?: boolean;
   onWatchWelcome?: () => void;
+}
+
+const EMPTY_SUBSCRIBE = () => () => {};
+function useIsClient() {
+  return useSyncExternalStore(
+    EMPTY_SUBSCRIBE,
+    () => true,
+    () => false
+  );
 }
 
 export function TestimonialsSection({
@@ -30,7 +44,71 @@ export function TestimonialsSection({
 }: TestimonialsSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [inlinePlaying, setInlinePlaying] = useState(false);
+
+  // Full-screen video popup state
+  const [popupVideoUrl, setPopupVideoUrl] = useState<string | null>(null);
+  const [popupOriginOffset, setPopupOriginOffset] = useState({ x: 0, y: 0 });
+  const popupVideoRef = useRef<HTMLVideoElement>(null);
+
+  const isClient = useIsClient();
+  const prefersReduced = useReducedMotion();
   const HeadingTag = isHomeSection ? "h2" : "h1";
+
+  const closePopup = useCallback(() => {
+    if (popupVideoRef.current) {
+      popupVideoRef.current.pause();
+      popupVideoRef.current.currentTime = 0;
+    }
+    setPopupVideoUrl(null);
+  }, []);
+
+  const openPopupFromThumb = useCallback(
+    (videoUrl: string, triggerEl: HTMLElement | null) => {
+      if (triggerEl && typeof window !== "undefined") {
+        const rect = triggerEl.getBoundingClientRect();
+        const thumbCenterX = rect.left + rect.width / 2;
+        const thumbCenterY = rect.top + rect.height / 2;
+        setPopupOriginOffset({
+          x: Math.round(thumbCenterX - window.innerWidth / 2),
+          y: Math.round(thumbCenterY - window.innerHeight / 2),
+        });
+      } else {
+        setPopupOriginOffset({ x: 0, y: 0 });
+      }
+      setPopupVideoUrl(videoUrl);
+    },
+    []
+  );
+
+  // Lock page scrolling and bind Escape key while video popup is open
+  useEffect(() => {
+    if (!popupVideoUrl) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closePopup();
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    // Trigger playback programmatically once modal opens (unmuted user-initiated click)
+    const raf = window.requestAnimationFrame(() => {
+      const vid = popupVideoRef.current;
+      if (vid) {
+        vid.muted = false;
+        void vid.play().catch(() => {});
+      }
+    });
+
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("keydown", onKeyDown);
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+    };
+  }, [popupVideoUrl, closePopup]);
 
   if (testimonials.length === 0) {
     return (
@@ -175,6 +253,7 @@ export function TestimonialsSection({
   const total = testimonials.length;
   const safeIndex = activeIndex % total;
   const current = testimonials[safeIndex] ?? testimonials[0];
+  const hasVideo = current.mediaType === "video" && Boolean(current.mediaUrl);
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + total) % total);
@@ -191,7 +270,7 @@ export function TestimonialsSection({
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeInUp className="mx-auto max-w-2xl text-center">
-          <div className="flex justify-center mb-2">
+          <div className="mb-2 flex justify-center">
             <BotanicalLineSvg variant="lotus" />
           </div>
           <span className="inline-block rounded-full border border-[#82927A]/30 bg-[#F8F6F0] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B6D56]">
@@ -216,63 +295,113 @@ export function TestimonialsSection({
                 transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-col gap-6"
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#82927A]/15 text-[#263B32]">
-                    {current.mediaType === "video" ? (
-                      <Video className="h-5 w-5" />
-                    ) : (
-                      <Quote className="h-5 w-5" />
-                    )}
+                <div
+                  className={
+                    hasVideo
+                      ? "flex flex-col gap-7 md:flex-row md:items-center md:justify-between md:gap-10"
+                      : "w-full space-y-6"
+                  }
+                >
+                  {/* Left Side (or Full Width when no video): Text & Quote */}
+                  <div className="min-w-0 flex-1 space-y-5">
+                    <div className="flex items-center justify-between">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#82927A]/15 text-[#263B32]">
+                        {hasVideo ? (
+                          <Video className="h-5 w-5" />
+                        ) : (
+                          <Quote className="h-5 w-5" />
+                        )}
+                      </div>
+                    </div>
+
+                    {!hasVideo &&
+                      current.mediaType === "image" &&
+                      current.mediaUrl && (
+                        <div className="relative h-64 w-full overflow-hidden rounded-2xl border border-[#82927A]/20">
+                          <Image
+                            src={current.mediaUrl}
+                            alt={current.clientName}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 768px"
+                            className="object-cover"
+                          />
+                        </div>
+                      )}
+
+                    <blockquote className="font-display text-2xl font-normal leading-relaxed text-[#1D2722] sm:text-[1.75rem]">
+                      &ldquo;{current.quote}&rdquo;
+                    </blockquote>
+
+                    <div>
+                      <p className="text-base font-semibold text-[#263B32]">
+                        {current.clientName}
+                      </p>
+                      <p className="text-xs text-[#4A5750]">
+                        {current.location} • {current.programTaken}
+                      </p>
+                    </div>
                   </div>
-                  {total > 1 && (
-                    <span className="text-xs font-medium tracking-widest text-[#4A5750]">
-                      0{safeIndex + 1} / 0{total}
-                    </span>
+
+                  {/* Right Side (Mobile below text): 9:16 Vertical Video Thumbnail */}
+                  {hasVideo && current.mediaUrl && (
+                    <div className="mx-auto w-full max-w-[240px] shrink-0 md:mx-0">
+                      <button
+                        type="button"
+                        onClick={(e) =>
+                          openPopupFromThumb(current.mediaUrl!, e.currentTarget)
+                        }
+                        aria-label={`Play video testimonial from ${current.clientName}`}
+                        className="group relative block aspect-[9/16] w-full overflow-hidden rounded-[1.5rem] border border-[#82927A]/25 bg-[#1B2B24] shadow-[0_18px_45px_-18px_rgba(38,59,50,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B69B65] md:h-[427px] md:w-[240px]"
+                      >
+                        {current.posterUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={current.posterUrl}
+                            alt={`${current.clientName} testimonial video thumbnail`}
+                            loading="lazy"
+                            decoding="async"
+                            className="block h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                          />
+                        ) : (
+                          <video
+                            src={`${current.mediaUrl}#t=0.1`}
+                            preload="metadata"
+                            muted
+                            playsInline
+                            className="pointer-events-none block h-full w-full object-cover"
+                          />
+                        )}
+
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-black/15 transition-colors duration-300 group-hover:bg-black/25"
+                        />
+
+                        {/* Centered Round Play Button with Soft Hover Scale & Glow */}
+                        <span className="absolute inset-0 flex items-center justify-center">
+                          <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/75 bg-[#263B32]/85 text-[#F8F6F0] shadow-[0_0_24px_rgba(182,155,101,0.42)] backdrop-blur-sm transition-all duration-300 ease-out group-hover:scale-110 group-hover:bg-[#263B32] group-hover:shadow-[0_0_40px_rgba(182,155,101,0.75)]">
+                            <Play className="ml-0.5 h-5 w-5 fill-current text-[#B69B65]" />
+                          </span>
+                        </span>
+                      </button>
+                    </div>
                   )}
                 </div>
 
-                {current.mediaType === "video" && current.mediaUrl && (
-                  <div className="aspect-video overflow-hidden rounded-2xl border border-[#82927A]/20 bg-black">
-                    <video
-                      controls
-                      playsInline
-                      poster={current.posterUrl}
-                      className="h-full w-full object-contain"
-                    >
-                      <source src={current.mediaUrl} />
-                    </video>
-                  </div>
-                )}
+                {/* Carousel Counter, Dots & Navigation Arrows */}
+                {total > 1 && (
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#82927A]/18 pt-5">
+                    <span className="text-xs font-medium tracking-widest text-[#4A5750]">
+                      {String(safeIndex + 1).padStart(2, "0")} /{" "}
+                      {String(total).padStart(2, "0")}
+                    </span>
 
-                {current.mediaType === "image" && current.mediaUrl && (
-                  <div className="relative h-64 w-full overflow-hidden rounded-2xl border border-[#82927A]/20">
-                    <Image
-                      src={current.mediaUrl}
-                      alt={current.clientName}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 768px"
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-
-                <blockquote className="font-display text-2xl font-normal leading-relaxed text-[#1D2722] sm:text-[1.75rem]">
-                  &ldquo;{current.quote}&rdquo;
-                </blockquote>
-
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#82927A]/18 pt-5">
-                  <div>
-                    <p className="text-base font-semibold text-[#263B32]">
-                      {current.clientName}
-                    </p>
-                    <p className="text-xs text-[#4A5750]">
-                      {current.location} • {current.programTaken}
-                    </p>
-                  </div>
-
-                  {total > 1 && (
                     <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-1.5" role="tablist" aria-label="Select testimonial slide">
+                      <div
+                        className="flex items-center gap-1.5"
+                        role="tablist"
+                        aria-label="Select testimonial slide"
+                      >
                         {testimonials.map((t, idx) => (
                           <button
                             key={t.id}
@@ -306,13 +435,78 @@ export function TestimonialsSection({
                         </button>
                       </div>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
       </div>
+
+      {/* Full-Screen Video-Only Pop-Up Portal */}
+      {isClient &&
+        createPortal(
+          <AnimatePresence>
+            {popupVideoUrl && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label="Client testimonial video"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
+                onClick={closePopup}
+                className="fixed inset-0 z-[100] m-0 flex items-center justify-center bg-black/82 p-0 backdrop-blur-md"
+              >
+                <motion.div
+                  initial={
+                    prefersReduced
+                      ? { opacity: 0 }
+                      : {
+                          opacity: 0,
+                          x: popupOriginOffset.x * 0.45,
+                          y: popupOriginOffset.y * 0.45,
+                          scale: 0.72,
+                        }
+                  }
+                  animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                  exit={
+                    prefersReduced
+                      ? { opacity: 0 }
+                      : {
+                          opacity: 0,
+                          x: popupOriginOffset.x * 0.45,
+                          y: popupOriginOffset.y * 0.45,
+                          scale: 0.72,
+                        }
+                  }
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative m-0 overflow-hidden rounded-2xl bg-black p-0 shadow-2xl"
+                >
+                  <button
+                    type="button"
+                    onClick={closePopup}
+                    aria-label="Close video"
+                    className="absolute top-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/80"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                  <video
+                    ref={popupVideoRef}
+                    src={popupVideoUrl}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="m-0 block h-auto max-h-[94dvh] w-auto max-w-[94vw] object-contain p-0"
+                  />
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 }
