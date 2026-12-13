@@ -6,11 +6,16 @@ import {
   useCallback,
   useContext,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { BookingModal } from "@/components/booking/BookingModal";
 import { DiscoveryCallModal } from "@/components/booking/DiscoveryCallModal";
 import { TrialBookingModal } from "@/components/booking/TrialBookingModal";
 import { ConsentBanner } from "@/components/ConsentBanner";
+import {
+  PageTransition,
+  SmoothScrollProvider,
+} from "@/components/motion/MotionPrimitives";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import {
@@ -42,6 +47,9 @@ export function useSiteModals() {
   return useContext(SiteModalContext);
 }
 
+const EMPTY_SUBSCRIBE = () => () => {};
+const getServerMarket = (): MarketCountryCode => "USA";
+
 export function SiteShell({
   children,
   initialPricingCatalog = DEFAULT_PRICING_CATALOG,
@@ -49,9 +57,18 @@ export function SiteShell({
   children: ReactNode;
   initialPricingCatalog?: PricingCatalogConfig;
 }) {
-  const [selectedMarket, setSelectedMarket] = useState<MarketCountryCode>(() =>
-    detectMarketCountryFromLocale()
+  const detectedMarket = useSyncExternalStore(
+    EMPTY_SUBSCRIBE,
+    detectMarketCountryFromLocale,
+    getServerMarket
   );
+  const [manualMarket, setManualMarket] = useState<MarketCountryCode | null>(
+    null
+  );
+  const selectedMarket = manualMarket ?? detectedMarket;
+  const setSelectedMarket = useCallback((code: MarketCountryCode) => {
+    setManualMarket(code);
+  }, []);
 
   const [trialOpen, setTrialOpen] = useState(false);
   const [trialMarket, setTrialMarket] = useState<MarketCountryCode | null>(
@@ -100,14 +117,18 @@ export function SiteShell({
         openDiscoveryCall,
       }}
     >
-      <SiteHeader
-        selectedMarket={selectedMarket}
-        onMarketChange={setSelectedMarket}
-        onOpenTrialBooking={() => openTrialBooking()}
-      />
-      <main className="flex-1 pt-[4.5rem] sm:pt-[4.75rem]">{children}</main>
-      <SiteFooter />
-      <ConsentBanner />
+      <SmoothScrollProvider>
+        <SiteHeader
+          selectedMarket={selectedMarket}
+          onMarketChange={setSelectedMarket}
+          onOpenTrialBooking={() => openTrialBooking()}
+        />
+        <main className="flex-1 pt-[4.5rem] sm:pt-[4.75rem]">
+          <PageTransition>{children}</PageTransition>
+        </main>
+        <SiteFooter />
+        <ConsentBanner />
+      </SmoothScrollProvider>
 
       {trialOpen && (
         <TrialBookingModal

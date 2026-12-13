@@ -4,9 +4,9 @@ export const metadata: Metadata = { title: "Wellness & Medical Disclaimer" };
 
 export default function WellnessDisclaimerPage() {
   return (
-    <div className="bg-[#FCF8F0] py-16 sm:py-24">
-      <article className="mx-auto max-w-3xl px-4 sm:px-6 space-y-5 text-sm leading-relaxed text-[#4D594B]">
-        <h1 className="font-display text-4xl font-semibold text-[#1F291E]">
+    <div className="bg-[#F8F6F0] py-16 sm:py-24">
+      <article className="mx-auto max-w-3xl px-4 sm:px-6 space-y-5 text-sm leading-relaxed text-[#4A5750]">
+        <h1 className="font-display text-4xl font-semibold text-[#1D2722]">
           Wellness &amp; Medical Disclaimer
         </h1>
         <p>

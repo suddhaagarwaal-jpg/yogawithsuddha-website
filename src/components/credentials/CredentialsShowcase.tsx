@@ -45,13 +45,13 @@ export function CredentialsShowcase({
   const renderCard = (item: CredentialItem) => (
     <article
       key={item.id}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] shadow-[0_12px_30px_-20px_rgba(46,82,40,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#547C50]/40"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] shadow-[0_12px_30px_-20px_rgba(46,82,40,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#82927A]/40"
     >
       {item.imageUrl ? (
         <button
           type="button"
           onClick={() => setEnlarged(item)}
-          className="relative aspect-[4/3] w-full overflow-hidden bg-[#F6EFE2] text-left focus:outline-none"
+          className="relative aspect-[4/3] w-full overflow-hidden bg-[#EDE8DD] text-left focus:outline-none"
           aria-label={`Enlarge ${item.title}`}
         >
           <Image
@@ -61,24 +61,24 @@ export function CredentialsShowcase({
             sizes="(max-width: 768px) 100vw, 33vw"
             className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]"
           />
-          <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-[#1E3B1A]/85 px-3 py-1 text-[11px] font-semibold text-[#FCF8F0] shadow">
+          <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-[#1B2B24]/85 px-3 py-1 text-[11px] font-semibold text-[#F8F6F0] shadow">
             <Expand className="h-3 w-3" />
             <span>Enlarge</span>
           </span>
           {item.isEventPhoto && (
-            <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#FCF8F0]/95 px-2.5 py-1 text-[11px] font-semibold text-[#2E5228] border border-[#547C50]/20">
-              <Camera className="h-3 w-3 text-[#547C50]" />
+            <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#F8F6F0]/95 px-2.5 py-1 text-[11px] font-semibold text-[#263B32] border border-[#82927A]/20">
+              <Camera className="h-3 w-3 text-[#5B6D56]" />
               <span>Journey Photo</span>
             </span>
           )}
         </button>
       ) : (
-        <div className="flex aspect-[4/2.2] items-center justify-center bg-gradient-to-br from-[#F6EFE2] to-[#EFE4D1] p-6">
+        <div className="flex aspect-[4/2.2] items-center justify-center bg-gradient-to-br from-[#EDE8DD] to-[#E4DDD0] p-6">
           <div className="flex flex-col items-center text-center gap-2">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#547C50]/15 text-[#2E5228]">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#82927A]/15 text-[#263B32]">
               <Award className="h-6 w-6" />
             </span>
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-[#547C50]">
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-[#5B6D56]">
               Personal Practice &amp; Spiritual Learning
             </span>
           </div>
@@ -86,28 +86,28 @@ export function CredentialsShowcase({
       )}
 
       <div className="flex flex-1 flex-col p-6">
-        <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#547C50]">
+        <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#5B6D56]">
           <span>{CREDENTIAL_CATEGORIES[item.category].title}</span>
         </div>
-        <h3 className="font-display mt-2 text-2xl font-semibold leading-snug text-[#1F291E]">
+        <h3 className="font-display mt-2 text-2xl font-semibold leading-snug text-[#1D2722]">
           {item.title}
         </h3>
-        <p className="mt-1.5 text-xs font-semibold text-[#2E5228]">
+        <p className="mt-1.5 text-xs font-semibold text-[#263B32]">
           {item.issuer}
         </p>
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#4D594B]">
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#4A5750]">
           <span className="inline-flex items-center gap-1">
-            <Calendar className="h-3.5 w-3.5 text-[#547C50]" />
+            <Calendar className="h-3.5 w-3.5 text-[#5B6D56]" />
             {item.dateLabel}
           </span>
           {item.certificateNo && (
             <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#547C50]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#5B6D56]" />
               {item.certificateNo}
             </span>
           )}
         </div>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-[#4D594B]">
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-[#4A5750]">
           {item.description}
         </p>
 
@@ -115,7 +115,7 @@ export function CredentialsShowcase({
           <button
             type="button"
             onClick={() => setEnlarged(item)}
-            className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E5228] hover:text-[#547C50]"
+            className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#263B32] hover:text-[#5B6D56]"
           >
             <Expand className="h-3.5 w-3.5" />
             <span>View Full Certificate Image</span>
@@ -134,8 +134,8 @@ export function CredentialsShowcase({
             onClick={() => setActiveCategory("ALL")}
             className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
               activeCategory === "ALL"
-                ? "bg-[#547C50] text-[#FCF8F0]"
-                : "border border-[#547C50]/25 bg-[#FFFDF8] text-[#2E5228] hover:bg-[#F6EFE2]"
+                ? "bg-[#263B32] text-[#F8F6F0]"
+                : "border border-[#82927A]/25 bg-[#FFFEFA] text-[#263B32] hover:bg-[#EDE8DD]"
             }`}
           >
             All Categories ({credentials.length})
@@ -147,8 +147,8 @@ export function CredentialsShowcase({
               onClick={() => setActiveCategory(cat)}
               className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                 activeCategory === cat
-                  ? "bg-[#547C50] text-[#FCF8F0]"
-                  : "border border-[#547C50]/25 bg-[#FFFDF8] text-[#2E5228] hover:bg-[#F6EFE2]"
+                  ? "bg-[#263B32] text-[#F8F6F0]"
+                  : "border border-[#82927A]/25 bg-[#FFFEFA] text-[#263B32] hover:bg-[#EDE8DD]"
               }`}
             >
               {CREDENTIAL_CATEGORIES[cat].title}
@@ -170,18 +170,18 @@ export function CredentialsShowcase({
 
             return (
               <section key={cat} aria-labelledby={`heading-${cat}`}>
-                <div className="mb-6 border-b border-[#547C50]/18 pb-4">
+                <div className="mb-6 border-b border-[#82927A]/18 pb-4">
                   <h2
                     id={`heading-${cat}`}
-                    className="font-display text-3xl font-semibold text-[#1F291E]"
+                    className="font-display text-3xl font-semibold text-[#1D2722]"
                   >
                     {catMeta.title}
                   </h2>
-                  <p className="mt-1.5 text-sm text-[#4D594B]">
+                  <p className="mt-1.5 text-sm text-[#4A5750]">
                     {catMeta.subtitle}
                   </p>
                   {catMeta.note && (
-                    <p className="mt-2 inline-block rounded-xl border border-[#C8A870]/50 bg-[#FFFDF8] px-3.5 py-2 text-xs font-medium text-[#7A5E2A]">
+                    <p className="mt-2 inline-block rounded-xl border border-[#B69B65]/50 bg-[#FFFEFA] px-3.5 py-2 text-xs font-medium text-[#7A5E2A]">
                       {catMeta.note}
                     </p>
                   )}
@@ -205,15 +205,15 @@ export function CredentialsShowcase({
           onClick={() => setEnlarged(null)}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#547C50]/30 bg-[#FCF8F0] p-4 shadow-2xl sm:p-6"
+            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#82927A]/30 bg-[#F8F6F0] p-4 shadow-2xl sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-start justify-between gap-4">
               <div>
-                <h3 className="font-display text-2xl font-semibold text-[#1F291E]">
+                <h3 className="font-display text-2xl font-semibold text-[#1D2722]">
                   {enlarged.title}
                 </h3>
-                <p className="text-xs text-[#4D594B]">
+                <p className="text-xs text-[#4A5750]">
                   {enlarged.issuer} • {enlarged.dateLabel}
                 </p>
               </div>
@@ -221,12 +221,12 @@ export function CredentialsShowcase({
                 type="button"
                 onClick={() => setEnlarged(null)}
                 aria-label="Close certificate preview"
-                className="rounded-full p-2 text-[#4D594B] hover:bg-[#F6EFE2]"
+                className="rounded-full p-2 text-[#4A5750] hover:bg-[#EDE8DD]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="relative h-[68vh] w-full overflow-hidden rounded-2xl bg-white border border-[#547C50]/15">
+            <div className="relative h-[68vh] w-full overflow-hidden rounded-2xl bg-white border border-[#82927A]/15">
               <Image
                 src={enlarged.imageUrl}
                 alt={enlarged.title}

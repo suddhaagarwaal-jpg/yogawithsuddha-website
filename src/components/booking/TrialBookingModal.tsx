@@ -222,7 +222,7 @@ export function TrialBookingModal({
               email: email.trim(),
               contact: `${whatsappCode}${whatsappNumber.replace(/\D/g, "")}`,
             },
-            theme: { color: "#547C50" },
+            theme: { color: "#82927A" },
             handler: async (resp) => {
               await verifyTrialPayment({
                 trialBookingId: data.trialBookingId,
@@ -293,21 +293,21 @@ export function TrialBookingModal({
         role="dialog"
         aria-modal="true"
         aria-label="Book a 60-Minute Introductory Session"
-        className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E3B1A]/65 p-3 backdrop-blur-sm sm:p-6"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-[#1B2B24]/65 p-3 backdrop-blur-sm sm:p-6"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 12 }}
-          className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-[2rem] border border-[#547C50]/25 bg-[#FCF8F0] shadow-2xl"
+          className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-[2rem] border border-[#82927A]/25 bg-[#F8F6F0] shadow-2xl"
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-[#547C50]/15 bg-[#F6EFE2] px-6 py-4">
+          <div className="flex items-center justify-between border-b border-[#82927A]/15 bg-[#EDE8DD] px-6 py-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#547C50]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5B6D56]">
                 Step {step} of 4 • 60-Minute Introductory Session
               </p>
-              <h3 className="font-display text-2xl font-semibold text-[#1F291E]">
+              <h3 className="font-display text-2xl font-semibold text-[#1D2722]">
                 {step === 1 && "Select Country, Date & Time"}
                 {step === 2 && "Your Details & Booking Terms"}
                 {step === 3 && "Complete Secure Payment"}
@@ -318,7 +318,7 @@ export function TrialBookingModal({
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="rounded-full p-2 text-[#4D594B] hover:bg-[#FCF8F0]"
+              className="rounded-full p-2 text-[#4A5750] hover:bg-[#F8F6F0]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -335,12 +335,12 @@ export function TrialBookingModal({
             {/* STEP 1: Country, Date & Available Time Slots */}
             {step === 1 && (
               <div className="space-y-5">
-                <div className="rounded-2xl border border-[#547C50]/18 bg-[#FFFDF8] p-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="rounded-2xl border border-[#82927A]/18 bg-[#FFFEFA] p-4 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="text-sm font-semibold text-[#1F291E]">
+                    <p className="text-sm font-semibold text-[#1D2722]">
                       {trialConfig.title}
                     </p>
-                    <p className="text-xs text-[#4D594B] mt-0.5">
+                    <p className="text-xs text-[#4A5750] mt-0.5">
                       60 minutes • Private 1-to-1 online session •{" "}
                       {trialConfig.creditPolicyEnabled
                         ? `100% credited if enrolling within ${trialConfig.creditWindowDays} days`
@@ -348,17 +348,17 @@ export function TrialBookingModal({
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="font-display text-3xl font-semibold text-[#2E5228]">
+                    <p className="font-display text-3xl font-semibold text-[#263B32]">
                       {trialPriceFormatted}
                     </p>
-                    <p className="text-[11px] text-[#4D594B]">
+                    <p className="text-[11px] text-[#4A5750]">
                       {market.currency}
                     </p>
                   </div>
                 </div>
 
                 {/* Country & Timezone */}
-                <p className="rounded-xl border border-[#547C50]/20 bg-[#F6EFE2] px-3.5 py-2.5 text-xs text-[#2E5228]">
+                <p className="rounded-xl border border-[#82927A]/20 bg-[#EDE8DD] px-3.5 py-2.5 text-xs text-[#263B32]">
                   Introductory 60-minute trial sessions are exclusively for{" "}
                   <strong>USA, UK, Australia &amp; UAE / Dubai</strong>{" "}
                   clients. Slots automatically exclude Sudha&apos;s 7:00–8:00 AM
@@ -368,7 +368,7 @@ export function TrialBookingModal({
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1.5">
                       1. Select Country (USA, UK, Australia, UAE)
                     </label>
                     <select
@@ -376,7 +376,7 @@ export function TrialBookingModal({
                       onChange={(e) =>
                         handleMarketChange(e.target.value as MarketCountryCode)
                       }
-                      className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-3.5 py-2.5 text-sm font-medium text-[#1F291E]"
+                      className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-3.5 py-2.5 text-sm font-medium text-[#1D2722]"
                     >
                       {trialCountries.map((m) => (
                         <option key={m.code} value={m.code}>
@@ -387,16 +387,16 @@ export function TrialBookingModal({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1.5">
                       Your Local Timezone (DST-Aware)
                     </label>
                     <div className="relative flex items-center">
-                      <Globe className="absolute left-3 h-4 w-4 text-[#547C50]" />
+                      <Globe className="absolute left-3 h-4 w-4 text-[#5B6D56]" />
                       <input
                         type="text"
                         value={clientTimezone}
                         onChange={(e) => setClientTimezone(e.target.value)}
-                        className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] pl-9 pr-3 py-2.5 text-sm"
+                        className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] pl-9 pr-3 py-2.5 text-sm"
                       />
                     </div>
                   </div>
@@ -404,16 +404,16 @@ export function TrialBookingModal({
 
                 {/* Calendar Dates */}
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-2">
                     2. Select an Available Date
                   </label>
                   {loadingSlots ? (
-                    <p className="text-xs text-[#4D594B] flex items-center gap-2">
+                    <p className="text-xs text-[#4A5750] flex items-center gap-2">
                       <Loader2 className="h-4 w-4 animate-spin" />
                       Loading real-time availability...
                     </p>
                   ) : availableDates.length === 0 ? (
-                    <p className="text-sm text-[#4D594B]">
+                    <p className="text-sm text-[#4A5750]">
                       No available trial dates in the next 3 weeks. Please check
                       back shortly or contact Sudha.
                     </p>
@@ -432,8 +432,8 @@ export function TrialBookingModal({
                             }}
                             className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-all ${
                               active
-                                ? "border-[#547C50] bg-[#547C50] text-[#FCF8F0]"
-                                : "border-[#547C50]/20 bg-[#FFFDF8] text-[#2E5228] hover:bg-[#F6EFE2]"
+                                ? "border-[#82927A] bg-[#263B32] text-[#F8F6F0]"
+                                : "border-[#82927A]/20 bg-[#FFFEFA] text-[#263B32] hover:bg-[#EDE8DD]"
                             }`}
                           >
                             {label}
@@ -447,7 +447,7 @@ export function TrialBookingModal({
                 {/* Available Slots */}
                 {selectedDateIst && slotsByDate[selectedDateIst] && (
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-2">
                       3. Select an Available 60-Minute Slot
                     </label>
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -461,15 +461,15 @@ export function TrialBookingModal({
                             onClick={() => setSelectedSlot(slot)}
                             className={`rounded-2xl border p-3 text-left transition-all ${
                               active
-                                ? "border-[#547C50] bg-[#FFFDF8] ring-2 ring-[#547C50]/25"
-                                : "border-[#547C50]/18 bg-[#FFFDF8] hover:border-[#547C50]/45"
+                                ? "border-[#82927A] bg-[#FFFEFA] ring-2 ring-[#82927A]/25"
+                                : "border-[#82927A]/18 bg-[#FFFEFA] hover:border-[#82927A]/45"
                             }`}
                           >
-                            <p className="flex items-center gap-1.5 text-sm font-semibold text-[#1F291E]">
-                              <Clock className="h-3.5 w-3.5 text-[#547C50]" />
+                            <p className="flex items-center gap-1.5 text-sm font-semibold text-[#1D2722]">
+                              <Clock className="h-3.5 w-3.5 text-[#5B6D56]" />
                               <span>{slot.clientTimeDisplay}</span>
                             </p>
-                            <p className="mt-1 text-[11px] text-[#4D594B]">
+                            <p className="mt-1 text-[11px] text-[#4A5750]">
                               IST: {slot.istDisplay}
                             </p>
                           </button>
@@ -484,22 +484,22 @@ export function TrialBookingModal({
             {/* STEP 2: Customer Details & Terms */}
             {step === 2 && selectedSlot && (
               <div className="space-y-4">
-                <div className="rounded-2xl border border-[#547C50]/18 bg-[#F6EFE2] p-4 text-xs space-y-1">
-                  <p className="font-semibold text-[#2E5228]">
+                <div className="rounded-2xl border border-[#82927A]/18 bg-[#EDE8DD] p-4 text-xs space-y-1">
+                  <p className="font-semibold text-[#263B32]">
                     Selected Appointment ({trialPriceFormatted} {market.currency})
                   </p>
-                  <p className="text-[#1F291E]">
+                  <p className="text-[#1D2722]">
                     Your Local Time: <strong>{selectedSlot.clientDateDisplay}</strong>,{" "}
                     {selectedSlot.clientTimeDisplay} ({selectedSlot.clientTimezone})
                   </p>
-                  <p className="text-[#4D594B]">
+                  <p className="text-[#4A5750]">
                     Indian Standard Time: {selectedSlot.istDisplay}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                    <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                       Full Name *
                     </label>
                     <input
@@ -507,11 +507,11 @@ export function TrialBookingModal({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm"
+                      className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                    <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                       Email Address *
                     </label>
                     <input
@@ -520,35 +520,35 @@ export function TrialBookingModal({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm"
+                      className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                    <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                       WhatsApp / Mobile *
                     </label>
                     <div className="flex gap-2">
                       <input
                         value={whatsappCode}
                         onChange={(e) => setWhatsappCode(e.target.value)}
-                        className="w-20 rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-3 py-2.5 text-sm"
+                        className="w-20 rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-3 py-2.5 text-sm"
                       />
                       <input
                         value={whatsappNumber}
                         onChange={(e) => setWhatsappNumber(e.target.value)}
                         placeholder="Number"
-                        className="flex-1 rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm"
+                        className="flex-1 rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm"
                       />
                     </div>
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                    <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                       Main Wellness or Coaching Goal *
                     </label>
                     <select
                       value={goal}
                       onChange={(e) => setGoal(e.target.value)}
-                      className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm"
+                      className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm"
                     >
                       {GOALS.map((g) => (
                         <option key={g} value={g}>
@@ -558,7 +558,7 @@ export function TrialBookingModal({
                     </select>
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                    <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                       Optional Additional Information (non-clinical)
                     </label>
                     <textarea
@@ -566,17 +566,17 @@ export function TrialBookingModal({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Share your general routine or questions (please omit sensitive medical records)..."
-                      className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm"
+                      className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm"
                     />
                   </div>
                 </div>
 
-                <label className="flex items-start gap-2.5 rounded-2xl border border-[#547C50]/20 bg-[#FFFDF8] p-3.5 text-xs text-[#4D594B] cursor-pointer">
+                <label className="flex items-start gap-2.5 rounded-2xl border border-[#82927A]/20 bg-[#FFFEFA] p-3.5 text-xs text-[#4A5750] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={acceptedTerms}
                     onChange={(e) => setAcceptedTerms(e.target.checked)}
-                    className="mt-0.5 accent-[#547C50]"
+                    className="mt-0.5 accent-[#82927A]"
                   />
                   <span>
                     I understand this is a 60-minute non-clinical wellness
@@ -584,7 +584,7 @@ export function TrialBookingModal({
                     <Link
                       href="/refund-policy"
                       target="_blank"
-                      className="underline text-[#2E5228]"
+                      className="underline text-[#263B32]"
                     >
                       Cancellation &amp; Refund Policy
                     </Link>{" "}
@@ -592,7 +592,7 @@ export function TrialBookingModal({
                     <Link
                       href="/wellness-disclaimer"
                       target="_blank"
-                      className="underline text-[#2E5228]"
+                      className="underline text-[#263B32]"
                     >
                       Wellness Disclaimer
                     </Link>
@@ -609,11 +609,11 @@ export function TrialBookingModal({
               <div className="space-y-4">
                 {orderState.mode === "live" ? (
                   <div className="text-center py-4 space-y-3">
-                    <ShieldCheck className="mx-auto h-10 w-10 text-[#547C50]" />
-                    <p className="font-display text-2xl font-semibold text-[#1F291E]">
+                    <ShieldCheck className="mx-auto h-10 w-10 text-[#5B6D56]" />
+                    <p className="font-display text-2xl font-semibold text-[#1D2722]">
                       Complete Payment via Razorpay
                     </p>
-                    <p className="text-xs text-[#4D594B]">
+                    <p className="text-xs text-[#4A5750]">
                       Reference: <strong>{orderState.bookingReference}</strong> •{" "}
                       {formatFixedPrice(
                         orderState.amountMinor,
@@ -625,17 +625,17 @@ export function TrialBookingModal({
                       type="button"
                       disabled={submitting}
                       onClick={handleCreateTrialOrder}
-                      className="rounded-full bg-[#547C50] px-6 py-3 text-sm font-semibold text-[#FCF8F0]"
+                      className="rounded-full bg-[#263B32] px-6 py-3 text-sm font-semibold text-[#F8F6F0]"
                     >
                       Re-open Checkout
                     </button>
                   </div>
                 ) : (
-                  <div className="rounded-2xl border border-[#C8A870]/60 bg-[#FFFDF8] p-6 space-y-4">
+                  <div className="rounded-2xl border border-[#B69B65]/60 bg-[#FFFEFA] p-6 space-y-4">
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#7A5E2A]">
                       Preview Checkout Mode
                     </p>
-                    <p className="text-sm text-[#4D594B]">
+                    <p className="text-sm text-[#4A5750]">
                       Trial order <code>{orderState.razorpayOrderId}</code>{" "}
                       ready for{" "}
                       <strong>
@@ -655,7 +655,7 @@ export function TrialBookingModal({
                           previewMode: true,
                         })
                       }
-                      className="rounded-full bg-[#547C50] px-6 py-3 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228]"
+                      className="rounded-full bg-[#263B32] px-6 py-3 text-sm font-semibold text-[#F8F6F0] hover:bg-[#263B32]"
                     >
                       {submitting
                         ? "Verifying..."
@@ -669,38 +669,38 @@ export function TrialBookingModal({
             {/* STEP 4: Confirmed */}
             {step === 4 && confirmed && selectedSlot && (
               <div className="py-4 text-center space-y-4">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#547C50]/15 text-[#2E5228]">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#82927A]/15 text-[#263B32]">
                   <CheckCircle2 className="h-9 w-9" />
                 </div>
-                <h4 className="font-display text-3xl font-semibold text-[#2E5228]">
+                <h4 className="font-display text-3xl font-semibold text-[#263B32]">
                   60-Minute Introductory Session Confirmed!
                 </h4>
-                <p className="text-sm text-[#4D594B] max-w-md mx-auto">
+                <p className="text-sm text-[#4A5750] max-w-md mx-auto">
                   Your slot has been reserved and payment verified. Your{" "}
                   <strong>{trialPriceFormatted}</strong> trial fee will be
                   credited automatically if you enrol in the 20-Hour Programme
                   within {trialConfig.creditWindowDays} calendar days.
                 </p>
-                <div className="rounded-2xl border border-[#547C50]/20 bg-[#FFFDF8] p-4 text-left text-xs space-y-2">
+                <div className="rounded-2xl border border-[#82927A]/20 bg-[#FFFEFA] p-4 text-left text-xs space-y-2">
                   <p className="flex justify-between">
-                    <span className="text-[#4D594B]">Booking Reference</span>
-                    <strong className="text-[#2E5228]">
+                    <span className="text-[#4A5750]">Booking Reference</span>
+                    <strong className="text-[#263B32]">
                       {confirmed.bookingReference}
                     </strong>
                   </p>
                   <p className="flex justify-between">
-                    <span className="text-[#4D594B]">Payment ID</span>
+                    <span className="text-[#4A5750]">Payment ID</span>
                     <code>{confirmed.razorpayPaymentId}</code>
                   </p>
                   <p className="flex justify-between">
-                    <span className="text-[#4D594B]">Your Time</span>
+                    <span className="text-[#4A5750]">Your Time</span>
                     <span>
                       {selectedSlot.clientDateDisplay},{" "}
                       {selectedSlot.clientTimeDisplay}
                     </span>
                   </p>
                   <p className="flex justify-between">
-                    <span className="text-[#4D594B]">IST Time</span>
+                    <span className="text-[#4A5750]">IST Time</span>
                     <span>{selectedSlot.istDisplay}</span>
                   </p>
                 </div>
@@ -709,19 +709,19 @@ export function TrialBookingModal({
           </div>
 
           {/* Footer Controls */}
-          <div className="flex items-center justify-between border-t border-[#547C50]/15 bg-[#F6EFE2] px-6 py-4">
+          <div className="flex items-center justify-between border-t border-[#82927A]/15 bg-[#EDE8DD] px-6 py-4">
             {step === 2 ? (
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#547C50]/30 px-4 py-2 text-xs font-semibold text-[#2E5228]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#82927A]/30 px-4 py-2 text-xs font-semibold text-[#263B32]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Change Slot</span>
               </button>
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-xs text-[#4D594B]">
-                <Sparkles className="h-3.5 w-3.5 text-[#547C50]" />
+              <span className="inline-flex items-center gap-1.5 text-xs text-[#4A5750]">
+                <Sparkles className="h-3.5 w-3.5 text-[#5B6D56]" />
                 <span>Razorpay Verified Booking</span>
               </span>
             )}
@@ -734,7 +734,7 @@ export function TrialBookingModal({
                   setErrorMsg(null);
                   setStep(2);
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-6 py-2.5 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228] disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full bg-[#263B32] px-6 py-2.5 text-sm font-semibold text-[#F8F6F0] hover:bg-[#263B32] disabled:opacity-50"
               >
                 <span>Continue</span>
                 <ArrowRight className="h-4 w-4" />
@@ -746,7 +746,7 @@ export function TrialBookingModal({
                 type="button"
                 disabled={submitting}
                 onClick={handleCreateTrialOrder}
-                className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-6 py-2.5 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228] disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full bg-[#263B32] px-6 py-2.5 text-sm font-semibold text-[#F8F6F0] hover:bg-[#263B32] disabled:opacity-50"
               >
                 {submitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -761,7 +761,7 @@ export function TrialBookingModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full bg-[#547C50] px-7 py-2.5 text-sm font-semibold text-[#FCF8F0]"
+                className="rounded-full bg-[#263B32] px-7 py-2.5 text-sm font-semibold text-[#F8F6F0]"
               >
                 Done
               </button>

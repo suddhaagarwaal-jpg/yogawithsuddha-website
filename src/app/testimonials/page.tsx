@@ -15,7 +15,7 @@ export default async function TestimonialsPage() {
   const verifiedOnly = testimonials.filter((t) => !t.isPlaceholder);
 
   return (
-    <div className="bg-[#FCF8F0]">
+    <div className="bg-[#F8F6F0]">
       <TestimonialsSection testimonials={verifiedOnly} />
     </div>
   );

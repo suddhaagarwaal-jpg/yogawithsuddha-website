@@ -21,7 +21,7 @@ const CENTER_NAV = [
   { label: "My Approach", href: "/approach" },
   { label: "Wellness Coaching", href: "/wellness-coaching" },
   { label: "Training & Workshops", href: "/training-workshops" },
-  { label: "India Yoga Classes", href: "/india-yoga-classes" },
+  { label: "Online Programs", href: "/#programs" },
   { label: "Credentials", href: "/credentials" },
 ];
 
@@ -50,17 +50,17 @@ export function SiteHeader({
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#FCF8F0]/95 backdrop-blur-md shadow-[0_6px_28px_-12px_rgba(30,59,26,0.16)] border-b border-[#547C50]/12 py-2"
-          : "bg-[#FCF8F0]/90 backdrop-blur-sm py-2.5"
+          ? "bg-[#F8F6F0]/95 backdrop-blur-md shadow-[0_6px_28px_-12px_rgba(38,59,50,0.16)] border-b border-[#82927A]/18 py-2"
+          : "bg-[#F8F6F0]/90 backdrop-blur-sm py-2.5"
       }`}
     >
       <div className="mx-auto flex w-full max-w-[90rem] items-center justify-between gap-4 px-4 sm:px-6 xl:grid xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-4 xl:px-5 min-[1400px]:gap-6 min-[1400px]:px-8">
         {/* LEFT SECTION: Compact Logo & Brand Name */}
         <Link
           href="/"
-          className="group flex shrink-0 items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#547C50]"
+          className="group flex shrink-0 items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#82927A]"
         >
-          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] p-0.5 shadow-sm transition-transform duration-300 group-hover:scale-105 2xl:h-12 2xl:w-12">
+          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#82927A]/30 bg-[#F8F6F0] p-0.5 shadow-sm transition-transform duration-300 group-hover:scale-105 2xl:h-12 2xl:w-12">
             <Image
               src="/images/logo.jpg"
               alt="Yoga with Suddha Logo"
@@ -70,7 +70,7 @@ export function SiteHeader({
               priority
             />
           </div>
-          <span className="font-display text-lg font-semibold tracking-wide whitespace-nowrap text-[#2E5228] min-[1400px]:text-xl">
+          <span className="font-display text-lg font-semibold tracking-wide whitespace-nowrap text-[#263B32] min-[1400px]:text-xl">
             Yoga with Suddha
           </span>
         </Link>
@@ -88,8 +88,8 @@ export function SiteHeader({
                 href={item.href}
                 className={`text-[13px] font-medium whitespace-nowrap transition-colors 2xl:text-sm ${
                   active
-                    ? "font-semibold text-[#2E5228] underline decoration-[#547C50] decoration-2 underline-offset-8"
-                    : "text-[#1F291E]/80 hover:text-[#547C50]"
+                    ? "font-semibold text-[#263B32] underline decoration-[#B69B65] decoration-2 underline-offset-8"
+                    : "text-[#1D2722]/80 hover:text-[#263B32]"
                 }`}
               >
                 {item.label}
@@ -111,7 +111,7 @@ export function SiteHeader({
           <button
             type="button"
             onClick={onOpenTrialBooking}
-            className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#547C50] px-4 py-2 text-xs font-semibold whitespace-nowrap text-[#FCF8F0] shadow-sm transition-colors hover:bg-[#2E5228] sm:px-5 sm:py-2.5"
+            className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#263B32] px-4 py-2 text-xs font-semibold whitespace-nowrap text-[#F8F6F0] shadow-sm transition-colors hover:bg-[#1B2B24] sm:px-5 sm:py-2.5"
           >
             Book Now
           </button>
@@ -121,7 +121,7 @@ export function SiteHeader({
             onClick={() => setMobileOpen((p) => !p)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#547C50]/25 bg-[#FCF8F0] text-[#2E5228] xl:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#82927A]/30 bg-[#F8F6F0] text-[#263B32] xl:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" />
@@ -140,7 +140,7 @@ export function SiteHeader({
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="max-h-[82vh] overflow-y-auto border-t border-[#547C50]/15 bg-[#FCF8F0] xl:hidden"
+            className="max-h-[82vh] overflow-y-auto border-t border-[#82927A]/18 bg-[#F8F6F0] xl:hidden"
           >
             <div className="px-4 pt-3.5 sm:hidden">
               <CountrySelector
@@ -161,8 +161,8 @@ export function SiteHeader({
                     onClick={() => setMobileOpen(false)}
                     className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                       active
-                        ? "bg-[#F6EFE2] font-semibold text-[#2E5228]"
-                        : "text-[#1F291E] hover:bg-[#F6EFE2]"
+                        ? "bg-[#EDE8DD] font-semibold text-[#263B32]"
+                        : "text-[#1D2722] hover:bg-[#EDE8DD]"
                     }`}
                   >
                     {item.label}

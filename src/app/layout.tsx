@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import { SiteShell } from "@/components/SiteShell";
 import { getPricingCatalog } from "@/lib/trial-booking-service";
 import "./globals.css";
@@ -11,8 +11,8 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
@@ -69,6 +69,48 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  icons: {
+    icon: [
+      {
+        url: "/favicon.ico?v=20261213",
+        sizes: "16x16 32x32 48x48",
+        type: "image/x-icon",
+      },
+      {
+        url: "/icons/favicon-16x16.png?v=20261213",
+        sizes: "16x16",
+        type: "image/png",
+      },
+      {
+        url: "/icons/favicon-32x32.png?v=20261213",
+        sizes: "32x32",
+        type: "image/png",
+      },
+      {
+        url: "/icons/favicon-48x48.png?v=20261213",
+        sizes: "48x48",
+        type: "image/png",
+      },
+      {
+        url: "/icons/icon-512x512.png?v=20261213",
+        sizes: "512x512",
+        type: "image/png",
+      },
+    ],
+    shortcut: [
+      {
+        url: "/favicon.ico?v=20261213",
+        type: "image/x-icon",
+      },
+    ],
+    apple: [
+      {
+        url: "/icons/apple-touch-icon.png?v=20261213",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
 };
 
 export default async function RootLayout({
@@ -81,9 +123,9 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} antialiased`}
+      className={`${cormorant.variable} ${inter.variable} antialiased`}
     >
-      <body className="min-h-screen flex flex-col bg-[#FCF8F0] text-[#1F291E]">
+      <body className="min-h-screen flex flex-col bg-[#F8F6F0] text-[#1D2722]">
         <SiteShell initialPricingCatalog={pricingCatalog}>{children}</SiteShell>
       </body>
     </html>

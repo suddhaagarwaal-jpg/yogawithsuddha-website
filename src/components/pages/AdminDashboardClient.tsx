@@ -85,7 +85,7 @@ const WEEKDAY_NAMES = [
 export function AdminDashboardClient() {
   const [authChecked, setAuthChecked] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
-  const [usingDefaultPw, setUsingDefaultPw] = useState(false);
+  const [authConfigured, setAuthConfigured] = useState(true);
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState<string | null>(null);
   const [snapshot, setSnapshot] = useState<SnapshotData | null>(null);
@@ -139,7 +139,7 @@ export function AdminDashboardClient() {
       .then((r) => r.json())
       .then((d) => {
         setAuthenticated(Boolean(d.authenticated));
-        setUsingDefaultPw(Boolean(d.usingDefaultPassword));
+        setAuthConfigured(d.configured !== false);
         setAuthChecked(true);
         if (d.authenticated) loadSnapshot();
       })
@@ -154,8 +154,9 @@ export function AdminDashboardClient() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ password }),
     });
+    const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      setAuthError("Incorrect password.");
+      setAuthError(data.error || "Incorrect password.");
       return;
     }
     setAuthenticated(true);
@@ -187,7 +188,7 @@ export function AdminDashboardClient() {
 
   if (!authChecked) {
     return (
-      <div className="py-24 text-center text-sm text-[#4D594B]">
+      <div className="py-24 text-center text-sm text-[#4A5750]">
         Checking admin session...
       </div>
     );
@@ -195,23 +196,23 @@ export function AdminDashboardClient() {
 
   if (!authenticated) {
     return (
-      <div className="bg-[#FCF8F0] py-20 px-4">
-        <div className="mx-auto max-w-md rounded-[2rem] border border-[#547C50]/25 bg-[#FFFDF8] p-8 shadow-xl">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#547C50]/12 text-[#2E5228]">
+      <div className="bg-[#F8F6F0] py-20 px-4">
+        <div className="mx-auto max-w-md rounded-[2rem] border border-[#82927A]/25 bg-[#FFFEFA] p-8 shadow-xl">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#82927A]/12 text-[#263B32]">
             <Lock className="h-6 w-6" />
           </div>
-          <h1 className="font-display mt-4 text-3xl font-semibold text-[#1F291E]">
+          <h1 className="font-display mt-4 text-3xl font-semibold text-[#1D2722]">
             Yoga with Suddha Admin
           </h1>
-          <p className="mt-2 text-xs leading-relaxed text-[#4D594B]">
+          <p className="mt-2 text-xs leading-relaxed text-[#4A5750]">
             Role-based dashboard for managing international pricing, trial
             availability calendar, bookings, credentials and content.
           </p>
-          {usingDefaultPw && (
-            <p className="mt-3 rounded-xl bg-[#F6EFE2] p-3 text-xs text-[#7A5E2A]">
-              Local dev password: <code>SuddhaAdmin@2026</code> (configure{" "}
-              <code>ADMIN_PASSWORD</code> &amp; <code>ADMIN_STAFF_PASSWORD</code>{" "}
-              in <code>.env</code>).
+          {!authConfigured && (
+            <p className="mt-3 rounded-xl border border-[#B69B65]/35 bg-[#EDE8DD] p-3 text-xs text-[#263B32]">
+              Admin login is waiting for server configuration. Set{" "}
+              <code>ADMIN_PASSWORD</code> in your environment variables before
+              signing in.
             </p>
           )}
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
@@ -221,14 +222,16 @@ export function AdminDashboardClient() {
             <input
               type="password"
               required
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter admin or staff password"
-              className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-3 text-sm"
+              placeholder="Enter administrator password"
+              className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-3 text-sm"
             />
             <button
               type="submit"
-              className="w-full rounded-full bg-[#547C50] py-3 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228]"
+              disabled={!authConfigured}
+              className="w-full rounded-full bg-[#263B32] py-3 text-sm font-semibold text-[#F8F6F0] transition-colors hover:bg-[#1A2A23] disabled:opacity-50"
             >
               Sign In
             </button>
@@ -239,19 +242,19 @@ export function AdminDashboardClient() {
   }
 
   return (
-    <div className="bg-[#FCF8F0] py-10 sm:py-14">
+    <div className="bg-[#F8F6F0] py-10 sm:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Top Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#547C50]/18 pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#82927A]/18 pb-6">
           <div>
-            <h1 className="font-display text-3xl font-semibold text-[#1F291E]">
+            <h1 className="font-display text-3xl font-semibold text-[#1D2722]">
               Admin Dashboard{" "}
-              <span className="ml-2 rounded-full bg-[#F6EFE2] px-3 py-1 font-sans text-xs font-semibold text-[#2E5228]">
+              <span className="ml-2 rounded-full bg-[#EDE8DD] px-3 py-1 font-sans text-xs font-semibold text-[#263B32]">
                 Role: {snapshot?.role ?? "SUPER_ADMIN"}
               </span>
             </h1>
-            <p className="mt-1 flex items-center gap-2 text-xs text-[#4D594B]">
-              <Database className="h-3.5 w-3.5 text-[#547C50]" />
+            <p className="mt-1 flex items-center gap-2 text-xs text-[#4A5750]">
+              <Database className="h-3.5 w-3.5 text-[#5B6D56]" />
               <span>
                 {snapshot?.databaseConnected
                   ? "Connected to MySQL via Prisma"
@@ -263,7 +266,7 @@ export function AdminDashboardClient() {
             <button
               type="button"
               onClick={loadSnapshot}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#547C50]/30 px-4 py-2 text-xs font-semibold text-[#2E5228]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#82927A]/30 px-4 py-2 text-xs font-semibold text-[#263B32]"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>Refresh</span>
@@ -271,7 +274,7 @@ export function AdminDashboardClient() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#1E3B1A] px-4 py-2 text-xs font-semibold text-[#FCF8F0]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#1B2B24] px-4 py-2 text-xs font-semibold text-[#F8F6F0]"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Sign Out</span>
@@ -280,7 +283,7 @@ export function AdminDashboardClient() {
         </div>
 
         {statusMessage && (
-          <div className="flex items-center gap-2 rounded-2xl border border-[#547C50]/30 bg-[#F6EFE2] px-4 py-3 text-sm font-medium text-[#2E5228]">
+          <div className="flex items-center gap-2 rounded-2xl border border-[#82927A]/30 bg-[#EDE8DD] px-4 py-3 text-sm font-medium text-[#263B32]">
             <CheckCircle2 className="h-4 w-4" />
             <span>{statusMessage}</span>
           </div>
@@ -304,8 +307,8 @@ export function AdminDashboardClient() {
                 onClick={() => setTab(t.id as AdminTab)}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                   tab === t.id
-                    ? "bg-[#547C50] text-[#FCF8F0]"
-                    : "border border-[#547C50]/25 bg-[#FFFDF8] text-[#2E5228] hover:bg-[#F6EFE2]"
+                    ? "bg-[#263B32] text-[#F8F6F0]"
+                    : "border border-[#82927A]/25 bg-[#FFFEFA] text-[#263B32] hover:bg-[#EDE8DD]"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -319,12 +322,12 @@ export function AdminDashboardClient() {
         {tab === "bookings" && snapshot && (
           <div className="space-y-8">
             {/* 60-Min Trial Bookings */}
-            <div className="rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] p-6">
-              <h2 className="font-display text-2xl font-semibold text-[#1F291E]">
+            <div className="rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6">
+              <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
                 60-Minute Paid Trial Bookings ({snapshot.trialBookings.length})
               </h2>
               {snapshot.trialBookings.length === 0 ? (
-                <p className="mt-3 text-xs text-[#4D594B]">
+                <p className="mt-3 text-xs text-[#4A5750]">
                   No trial appointments booked yet.
                 </p>
               ) : (
@@ -350,18 +353,18 @@ export function AdminDashboardClient() {
                     return (
                       <div
                         key={tb.id}
-                        className="rounded-2xl border border-[#547C50]/15 bg-[#FCF8F0] p-4 text-xs space-y-2"
+                        className="rounded-2xl border border-[#82927A]/15 bg-[#F8F6F0] p-4 text-xs space-y-2"
                       >
                         <div className="flex flex-wrap justify-between gap-2">
-                          <span className="font-semibold text-[#1F291E] text-sm">
+                          <span className="font-semibold text-[#1D2722] text-sm">
                             {tb.fullName} ({tb.bookingReference})
                           </span>
-                          <span className="rounded-full bg-[#F6EFE2] px-3 py-0.5 font-semibold text-[#2E5228]">
+                          <span className="rounded-full bg-[#EDE8DD] px-3 py-0.5 font-semibold text-[#263B32]">
                             {tb.status} • {tb.currency}{" "}
                             {(tb.amountMinor / 100).toFixed(0)}
                           </span>
                         </div>
-                        <p className="text-[#4D594B]">
+                        <p className="text-[#4A5750]">
                           {tb.email} • {tb.whatsappCode} {tb.whatsappNumber} •{" "}
                           {tb.country}
                         </p>
@@ -376,7 +379,7 @@ export function AdminDashboardClient() {
                         <p>
                           <strong>Goal:</strong> {tb.goal}{" "}
                           {tb.creditAppliedBookingId && (
-                            <span className="ml-2 font-semibold text-[#2E5228]">
+                            <span className="ml-2 font-semibold text-[#263B32]">
                               • Credit Applied to {tb.creditAppliedBookingId}
                             </span>
                           )}
@@ -394,7 +397,7 @@ export function AdminDashboardClient() {
                                   [tb.id]: e.target.value,
                                 }))
                               }
-                              className="flex-1 rounded-lg border border-[#547C50]/25 bg-white px-2.5 py-1.5"
+                              className="flex-1 rounded-lg border border-[#82927A]/25 bg-white px-2.5 py-1.5"
                             />
                             <button
                               type="button"
@@ -408,7 +411,7 @@ export function AdminDashboardClient() {
                                   "Saved meeting link."
                                 )
                               }
-                              className="rounded-lg bg-[#547C50] px-3 py-1.5 font-semibold text-white"
+                              className="rounded-lg bg-[#263B32] px-3 py-1.5 font-semibold text-white"
                             >
                               Save Link
                             </button>
@@ -424,7 +427,7 @@ export function AdminDashboardClient() {
                                   [tb.id]: { ...resch, dateIst: e.target.value },
                                 }))
                               }
-                              className="rounded-lg border border-[#547C50]/25 bg-white px-2 py-1"
+                              className="rounded-lg border border-[#82927A]/25 bg-white px-2 py-1"
                             />
                             <input
                               type="time"
@@ -435,7 +438,7 @@ export function AdminDashboardClient() {
                                   [tb.id]: { ...resch, timeIst: e.target.value },
                                 }))
                               }
-                              className="rounded-lg border border-[#547C50]/25 bg-white px-2 py-1"
+                              className="rounded-lg border border-[#82927A]/25 bg-white px-2 py-1"
                             />
                             <button
                               type="button"
@@ -450,7 +453,7 @@ export function AdminDashboardClient() {
                                   `Rescheduled ${tb.bookingReference}`
                                 )
                               }
-                              className="rounded-lg border border-[#547C50] px-2.5 py-1 font-semibold text-[#2E5228]"
+                              className="rounded-lg border border-[#82927A] px-2.5 py-1 font-semibold text-[#263B32]"
                             >
                               Reschedule
                             </button>
@@ -469,7 +472,7 @@ export function AdminDashboardClient() {
                                   "Updated repeat-trial approval."
                                 )
                               }
-                              className="rounded-lg border border-[#547C50]/35 px-2.5 py-1 font-semibold text-[#2E5228]"
+                              className="rounded-lg border border-[#82927A]/35 px-2.5 py-1 font-semibold text-[#263B32]"
                             >
                               {tb.adminOverrideRepeat
                                 ? "Repeat Trial Approved"
@@ -502,20 +505,20 @@ export function AdminDashboardClient() {
 
             {/* 20-Hour Private Coaching Bookings + Enquiries */}
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-              <div className="rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] p-6">
-                <h2 className="font-display text-2xl font-semibold text-[#1F291E]">
+              <div className="rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6">
+                <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
                   20-Hour Programme Enrolments ({snapshot.bookings.length})
                 </h2>
                 <div className="mt-4 space-y-3">
                   {snapshot.bookings.length === 0 ? (
-                    <p className="text-xs text-[#4D594B]">No enrolments yet.</p>
+                    <p className="text-xs text-[#4A5750]">No enrolments yet.</p>
                   ) : (
                     snapshot.bookings.map((b) => (
                       <div
                         key={b.id}
-                        className="rounded-2xl border border-[#547C50]/12 bg-[#FCF8F0] p-4 text-xs space-y-1"
+                        className="rounded-2xl border border-[#82927A]/12 bg-[#F8F6F0] p-4 text-xs space-y-1"
                       >
-                        <div className="flex justify-between font-semibold text-[#2E5228]">
+                        <div className="flex justify-between font-semibold text-[#263B32]">
                           <span>
                             {b.customerName} ({b.bookingReference})
                           </span>
@@ -524,7 +527,7 @@ export function AdminDashboardClient() {
                             {(b.amountMinor / 100).toFixed(0)}
                           </span>
                         </div>
-                        <p className="text-[#4D594B]">
+                        <p className="text-[#4A5750]">
                           {b.email} • {b.country} • {b.programName}
                         </p>
                       </div>
@@ -533,27 +536,27 @@ export function AdminDashboardClient() {
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] p-6">
-                <h2 className="font-display text-2xl font-semibold text-[#1F291E]">
+              <div className="rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6">
+                <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
                   Training &amp; General Enquiries ({snapshot.enquiries.length})
                 </h2>
                 <div className="mt-4 space-y-3">
                   {snapshot.enquiries.length === 0 ? (
-                    <p className="text-xs text-[#4D594B]">No enquiries yet.</p>
+                    <p className="text-xs text-[#4A5750]">No enquiries yet.</p>
                   ) : (
                     snapshot.enquiries.map((enq) => (
                       <div
                         key={enq.id}
-                        className="rounded-2xl border border-[#547C50]/12 bg-[#FCF8F0] p-4 text-xs space-y-1"
+                        className="rounded-2xl border border-[#82927A]/12 bg-[#F8F6F0] p-4 text-xs space-y-1"
                       >
-                        <div className="flex justify-between font-semibold text-[#2E5228]">
+                        <div className="flex justify-between font-semibold text-[#263B32]">
                           <span>
                             {enq.fullName} ({enq.enquiryType})
                           </span>
                           <span>{enq.status}</span>
                         </div>
                         <p>{enq.email}</p>
-                        <p className="text-[#4D594B]">{enq.message}</p>
+                        <p className="text-[#4A5750]">{enq.message}</p>
                       </div>
                     ))
                   )}
@@ -567,11 +570,11 @@ export function AdminDashboardClient() {
         {tab === "calendar" && snapshot && (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Weekly Schedule */}
-            <div className="rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] p-6 lg:col-span-7 space-y-4">
-              <h2 className="font-display text-2xl font-semibold text-[#1F291E]">
+            <div className="rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6 lg:col-span-7 space-y-4">
+              <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
                 Weekly Trial Availability (IST)
               </h2>
-              <p className="text-xs text-[#4D594B]">
+              <p className="text-xs text-[#4A5750]">
                 Set available weekdays, start/end IST hours, 60-minute session
                 duration and buffer between appointments.
               </p>
@@ -579,7 +582,7 @@ export function AdminDashboardClient() {
                 {snapshot.availability.rules.map((rule) => (
                   <div
                     key={rule.weekday}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#547C50]/15 bg-[#FCF8F0] p-3 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#82927A]/15 bg-[#F8F6F0] p-3 text-xs"
                   >
                     <label className="flex items-center gap-2 font-semibold w-28">
                       <input
@@ -595,7 +598,7 @@ export function AdminDashboardClient() {
                             `Updated ${WEEKDAY_NAMES[rule.weekday]} availability`
                           )
                         }
-                        className="accent-[#547C50]"
+                        className="accent-[#82927A]"
                       />
                       <span>{WEEKDAY_NAMES[rule.weekday]}</span>
                     </label>
@@ -612,7 +615,7 @@ export function AdminDashboardClient() {
                           `Updated ${WEEKDAY_NAMES[rule.weekday]} start time`
                         )
                       }
-                      className="rounded-lg border border-[#547C50]/25 bg-white px-2 py-1"
+                      className="rounded-lg border border-[#82927A]/25 bg-white px-2 py-1"
                     />
                     <span>to</span>
                     <input
@@ -628,9 +631,9 @@ export function AdminDashboardClient() {
                           `Updated ${WEEKDAY_NAMES[rule.weekday]} end time`
                         )
                       }
-                      className="rounded-lg border border-[#547C50]/25 bg-white px-2 py-1"
+                      className="rounded-lg border border-[#82927A]/25 bg-white px-2 py-1"
                     />
-                    <span className="text-[#4D594B]">
+                    <span className="text-[#4A5750]">
                       {rule.slotDurationMin}m + {rule.bufferMin}m buf
                     </span>
                   </div>
@@ -640,15 +643,15 @@ export function AdminDashboardClient() {
 
             {/* Blocked Dates / Holidays + Custom Slots */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] p-6 space-y-3">
-                <h3 className="font-display text-2xl font-semibold text-[#1F291E]">
+              <div className="rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6 space-y-3">
+                <h3 className="font-display text-2xl font-semibold text-[#1D2722]">
                   Block Dates, Holidays &amp; Hours
                 </h3>
                 <input
                   type="date"
                   value={blockDateStr}
                   onChange={(e) => setBlockDateStr(e.target.value)}
-                  className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
                 />
                 <div className="grid grid-cols-2 gap-2">
                   <input
@@ -656,28 +659,28 @@ export function AdminDashboardClient() {
                     value={blockStartIst}
                     onChange={(e) => setBlockStartIst(e.target.value)}
                     placeholder="Start IST (optional)"
-                    className="rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-xs"
+                    className="rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-xs"
                   />
                   <input
                     type="time"
                     value={blockEndIst}
                     onChange={(e) => setBlockEndIst(e.target.value)}
                     placeholder="End IST (optional)"
-                    className="rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-xs"
+                    className="rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-xs"
                   />
                 </div>
                 <input
                   value={blockReason}
                   onChange={(e) => setBlockReason(e.target.value)}
                   placeholder="Holiday / Personal block reason"
-                  className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
                 />
                 <label className="flex items-center gap-2 text-xs">
                   <input
                     type="checkbox"
                     checked={blockHoliday}
                     onChange={(e) => setBlockHoliday(e.target.checked)}
-                    className="accent-[#547C50]"
+                    className="accent-[#82927A]"
                   />
                   <span>Mark as Holiday</span>
                 </label>
@@ -697,7 +700,7 @@ export function AdminDashboardClient() {
                       `Blocked ${blockDateStr}`
                     );
                   }}
-                  className="rounded-full bg-[#547C50] px-5 py-2 text-xs font-semibold text-[#FCF8F0]"
+                  className="rounded-full bg-[#263B32] px-5 py-2 text-xs font-semibold text-[#F8F6F0]"
                 >
                   Block Date / Hours
                 </button>
@@ -706,7 +709,7 @@ export function AdminDashboardClient() {
                   {snapshot.availability.blockedDates.map((b) => (
                     <div
                       key={b.id}
-                      className="flex items-center justify-between rounded-xl bg-[#FCF8F0] px-3 py-2 text-xs"
+                      className="flex items-center justify-between rounded-xl bg-[#F8F6F0] px-3 py-2 text-xs"
                     >
                       <span>
                         {b.dateStr}{" "}
@@ -732,8 +735,8 @@ export function AdminDashboardClient() {
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] p-6 space-y-3">
-                <h3 className="font-display text-2xl font-semibold text-[#1F291E]">
+              <div className="rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6 space-y-3">
+                <h3 className="font-display text-2xl font-semibold text-[#1D2722]">
                   Add Custom One-Off Slot (IST)
                 </h3>
                 <div className="flex gap-2">
@@ -741,13 +744,13 @@ export function AdminDashboardClient() {
                     type="date"
                     value={customSlotDate}
                     onChange={(e) => setCustomSlotDate(e.target.value)}
-                    className="flex-1 rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-xs"
+                    className="flex-1 rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-xs"
                   />
                   <input
                     type="time"
                     value={customSlotTime}
                     onChange={(e) => setCustomSlotTime(e.target.value)}
-                    className="rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-xs"
+                    className="rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-xs"
                   />
                   <button
                     type="button"
@@ -762,7 +765,7 @@ export function AdminDashboardClient() {
                         `Added custom slot ${customSlotDate} ${customSlotTime} IST`
                       );
                     }}
-                    className="rounded-xl bg-[#547C50] px-4 py-2 text-xs font-semibold text-[#FCF8F0]"
+                    className="rounded-xl bg-[#263B32] px-4 py-2 text-xs font-semibold text-[#F8F6F0]"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -774,13 +777,13 @@ export function AdminDashboardClient() {
 
         {/* TAB 3: PRICING & POLICIES */}
         {tab === "pricing" && catalogDraft && (
-          <div className="space-y-6 rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] p-7">
-            <h2 className="font-display text-2xl font-semibold text-[#1F291E]">
+          <div className="space-y-6 rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-7">
+            <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
               International &amp; Trial Pricing Controls
             </h2>
 
             {/* 20-Hour Programme Settings */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-4 border-b border-[#547C50]/12 pb-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-4 border-b border-[#82927A]/12 pb-6">
               <div>
                 <label className="block text-xs font-semibold mb-1">
                   Weeks Duration
@@ -797,7 +800,7 @@ export function AdminDashboardClient() {
                       },
                     })
                   }
-                  className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -816,7 +819,7 @@ export function AdminDashboardClient() {
                       },
                     })
                   }
-                  className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -835,7 +838,7 @@ export function AdminDashboardClient() {
                       },
                     })
                   }
-                  className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -854,7 +857,7 @@ export function AdminDashboardClient() {
                       },
                     })
                   }
-                  className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -862,7 +865,7 @@ export function AdminDashboardClient() {
             {/* Country Prices: 20-Hr, Trial, Intl Group */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               <div className="space-y-2">
-                <p className="text-xs font-semibold uppercase text-[#547C50]">
+                <p className="text-xs font-semibold uppercase text-[#5B6D56]">
                   20-Hour Coaching Prices (Major Units)
                 </p>
                 {(["USA", "UK", "AUSTRALIA", "UAE", "INDIA"] as const).map(
@@ -886,7 +889,7 @@ export function AdminDashboardClient() {
                             },
                           })
                         }
-                        className="w-28 rounded-lg border border-[#547C50]/25 bg-[#FCF8F0] px-2.5 py-1.5"
+                        className="w-28 rounded-lg border border-[#82927A]/25 bg-[#F8F6F0] px-2.5 py-1.5"
                       />
                     </div>
                   )
@@ -894,7 +897,7 @@ export function AdminDashboardClient() {
               </div>
 
               <div className="space-y-2">
-                <p className="text-xs font-semibold uppercase text-[#547C50]">
+                <p className="text-xs font-semibold uppercase text-[#5B6D56]">
                   60-Min Trial Prices &amp; Credit Policy
                 </p>
                 {(["USA", "UK", "AUSTRALIA", "UAE", "INDIA"] as const).map(
@@ -918,7 +921,7 @@ export function AdminDashboardClient() {
                             },
                           })
                         }
-                        className="w-28 rounded-lg border border-[#547C50]/25 bg-[#FCF8F0] px-2.5 py-1.5"
+                        className="w-28 rounded-lg border border-[#82927A]/25 bg-[#F8F6F0] px-2.5 py-1.5"
                       />
                     </div>
                   )
@@ -936,7 +939,7 @@ export function AdminDashboardClient() {
                         },
                       })
                     }
-                    className="accent-[#547C50]"
+                    className="accent-[#82927A]"
                   />
                   <span>Enable 7-Day Trial Fee Credit</span>
                 </label>
@@ -953,14 +956,14 @@ export function AdminDashboardClient() {
                         },
                       })
                     }
-                    className="accent-[#547C50]"
+                    className="accent-[#82927A]"
                   />
                   <span>Limit 1 Trial Per New Client</span>
                 </label>
               </div>
 
               <div className="space-y-2">
-                <p className="text-xs font-semibold uppercase text-[#547C50]">
+                <p className="text-xs font-semibold uppercase text-[#5B6D56]">
                   International Group (1M / 3M)
                 </p>
                 {(["USA", "UK", "AUSTRALIA", "UAE"] as const).map((code) => (
@@ -987,7 +990,7 @@ export function AdminDashboardClient() {
                             },
                           })
                         }
-                        className="w-16 rounded-lg border border-[#547C50]/25 bg-[#FCF8F0] px-2 py-1"
+                        className="w-16 rounded-lg border border-[#82927A]/25 bg-[#F8F6F0] px-2 py-1"
                       />
                       <input
                         type="number"
@@ -1009,7 +1012,7 @@ export function AdminDashboardClient() {
                             },
                           })
                         }
-                        className="w-16 rounded-lg border border-[#547C50]/25 bg-[#FCF8F0] px-2 py-1"
+                        className="w-16 rounded-lg border border-[#82927A]/25 bg-[#F8F6F0] px-2 py-1"
                       />
                     </div>
                   </div>
@@ -1053,7 +1056,7 @@ export function AdminDashboardClient() {
                   "Saved updated pricing & policies."
                 )
               }
-              className="rounded-full bg-[#547C50] px-7 py-3 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228]"
+              className="rounded-full bg-[#263B32] px-7 py-3 text-sm font-semibold text-[#F8F6F0] hover:bg-[#263B32]"
             >
               Save All Pricing &amp; Policy Changes
             </button>
@@ -1063,17 +1066,17 @@ export function AdminDashboardClient() {
         {/* TAB 4: GROUP YOGA & ATTENDANCE */}
         {tab === "india" && snapshot && catalogDraft && (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <div className="rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] p-6 space-y-4">
-              <h2 className="font-display text-2xl font-semibold text-[#1F291E]">
+            <div className="rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6 space-y-4">
+              <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
                 India Batch Availability &amp; Fees
               </h2>
               {catalogDraft.indiaGroupBatches.map(
                 (batch: IndiaGroupBatchConfig, idx: number) => (
                   <div
                     key={batch.id}
-                    className="rounded-2xl border border-[#547C50]/15 bg-[#FCF8F0] p-4 text-xs space-y-2"
+                    className="rounded-2xl border border-[#82927A]/15 bg-[#F8F6F0] p-4 text-xs space-y-2"
                   >
-                    <div className="flex justify-between font-semibold text-[#2E5228]">
+                    <div className="flex justify-between font-semibold text-[#263B32]">
                       <span>
                         {batch.timeIst} ({batch.genderRestriction})
                       </span>
@@ -1199,36 +1202,36 @@ export function AdminDashboardClient() {
                     "Saved India group batch availability & pricing."
                   )
                 }
-                className="rounded-full bg-[#547C50] px-6 py-2.5 text-xs font-semibold text-[#FCF8F0]"
+                className="rounded-full bg-[#263B32] px-6 py-2.5 text-xs font-semibold text-[#F8F6F0]"
               >
                 Save India Batch Updates
               </button>
             </div>
 
-            <div className="rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] p-6 space-y-3">
-              <h2 className="font-display text-2xl font-semibold text-[#1F291E]">
+            <div className="rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6 space-y-3">
+              <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
                 Group Yoga Memberships ({snapshot.classRegistrations.length})
               </h2>
               {snapshot.classRegistrations.length === 0 ? (
-                <p className="text-xs text-[#4D594B]">
+                <p className="text-xs text-[#4A5750]">
                   No group yoga memberships recorded yet.
                 </p>
               ) : (
                 snapshot.classRegistrations.map((reg) => (
                   <div
                     key={reg.id}
-                    className="flex items-center justify-between gap-2 rounded-2xl border border-[#547C50]/15 bg-[#FCF8F0] p-3.5 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-2xl border border-[#82927A]/15 bg-[#F8F6F0] p-3.5 text-xs"
                   >
                     <div>
-                      <p className="font-semibold text-[#1F291E]">
+                      <p className="font-semibold text-[#1D2722]">
                         {reg.fullName} ({reg.registrationRef})
                       </p>
-                      <p className="text-[#4D594B]">
+                      <p className="text-[#4A5750]">
                         {reg.batchTitle || reg.planName} •{" "}
                         {formatFixedPrice(reg.amountInrMinor, "INR")} •{" "}
                         {reg.paymentStatus}
                       </p>
-                      <p className="font-semibold text-[#2E5228]">
+                      <p className="font-semibold text-[#263B32]">
                         Attended: {reg.attendanceCount}
                       </p>
                     </div>
@@ -1243,7 +1246,7 @@ export function AdminDashboardClient() {
                           `Marked attendance for ${reg.fullName}`
                         )
                       }
-                      className="rounded-full bg-[#547C50] px-3 py-1.5 font-semibold text-[#FCF8F0]"
+                      className="rounded-full bg-[#263B32] px-3 py-1.5 font-semibold text-[#F8F6F0]"
                     >
                       +1 Attendance
                     </button>
@@ -1257,22 +1260,22 @@ export function AdminDashboardClient() {
         {/* TAB 5: CREDENTIALS */}
         {tab === "credentials" && snapshot && (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-5 rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] p-6 space-y-3">
-              <h2 className="font-display text-2xl font-semibold text-[#1F291E]">
+            <div className="lg:col-span-5 rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6 space-y-3">
+              <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
                 Add Certificate
               </h2>
               <input
                 placeholder="Certificate Title"
                 value={credTitle}
                 onChange={(e) => setCredTitle(e.target.value)}
-                className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
               />
               <select
                 value={credCategory}
                 onChange={(e) =>
                   setCredCategory(e.target.value as CredentialCategoryKey)
                 }
-                className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
               >
                 <option value="YOGA_WELLNESS">Yoga &amp; Wellness Education</option>
                 <option value="LEADERSHIP_TRAINING">
@@ -1289,20 +1292,20 @@ export function AdminDashboardClient() {
                 placeholder="Issuing Organisation"
                 value={credIssuer}
                 onChange={(e) => setCredIssuer(e.target.value)}
-                className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
               />
               <input
                 placeholder="Completion Date"
                 value={credDate}
                 onChange={(e) => setCredDate(e.target.value)}
-                className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
               />
               <textarea
                 rows={3}
                 placeholder="Factual description"
                 value={credDesc}
                 onChange={(e) => setCredDesc(e.target.value)}
-                className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
               />
               <button
                 type="button"
@@ -1325,24 +1328,24 @@ export function AdminDashboardClient() {
                   setCredDate("");
                   setCredDesc("");
                 }}
-                className="rounded-full bg-[#547C50] px-6 py-2.5 text-xs font-semibold text-[#FCF8F0]"
+                className="rounded-full bg-[#263B32] px-6 py-2.5 text-xs font-semibold text-[#F8F6F0]"
               >
                 Add Credential
               </button>
             </div>
 
-            <div className="lg:col-span-7 rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] p-6 space-y-2.5">
-              <h2 className="font-display text-2xl font-semibold text-[#1F291E]">
+            <div className="lg:col-span-7 rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6 space-y-2.5">
+              <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
                 Credentials ({snapshot.credentials.length})
               </h2>
               {snapshot.credentials.map((c) => (
                 <div
                   key={c.id}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-[#547C50]/12 bg-[#FCF8F0] p-3 text-xs"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-[#82927A]/12 bg-[#F8F6F0] p-3 text-xs"
                 >
                   <div>
-                    <p className="font-semibold text-[#1F291E]">{c.title}</p>
-                    <p className="text-[#4D594B]">
+                    <p className="font-semibold text-[#1D2722]">{c.title}</p>
+                    <p className="text-[#4A5750]">
                       {c.issuer} • {c.dateLabel}
                     </p>
                   </div>
@@ -1358,7 +1361,7 @@ export function AdminDashboardClient() {
                         `Updated visibility for "${c.title}"`
                       )
                     }
-                    className="rounded-full border border-[#547C50]/35 px-3 py-1 font-semibold text-[#2E5228]"
+                    className="rounded-full border border-[#82927A]/35 px-3 py-1 font-semibold text-[#263B32]"
                   >
                     {c.isPublished ? "Published" : "Hidden"}
                   </button>
@@ -1371,34 +1374,34 @@ export function AdminDashboardClient() {
         {/* TAB 6: TESTIMONIALS */}
         {tab === "testimonials" && snapshot && (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-5 rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] p-6 space-y-3">
-              <h2 className="font-display text-2xl font-semibold text-[#1F291E]">
+            <div className="lg:col-span-5 rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6 space-y-3">
+              <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
                 Publish Verified Testimonial
               </h2>
               <input
                 placeholder="Client Name"
                 value={testName}
                 onChange={(e) => setTestName(e.target.value)}
-                className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
               />
               <input
                 placeholder="City / Country"
                 value={testLoc}
                 onChange={(e) => setTestLoc(e.target.value)}
-                className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
               />
               <input
                 placeholder="Programme / Workshop"
                 value={testProgram}
                 onChange={(e) => setTestProgram(e.target.value)}
-                className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
               />
               <textarea
                 rows={4}
                 placeholder="Client reflection"
                 value={testQuote}
                 onChange={(e) => setTestQuote(e.target.value)}
-                className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-3 py-2 text-sm"
               />
               <button
                 type="button"
@@ -1422,26 +1425,26 @@ export function AdminDashboardClient() {
                   setTestProgram("");
                   setTestQuote("");
                 }}
-                className="rounded-full bg-[#547C50] px-6 py-2.5 text-xs font-semibold text-[#FCF8F0]"
+                className="rounded-full bg-[#263B32] px-6 py-2.5 text-xs font-semibold text-[#F8F6F0]"
               >
                 Publish
               </button>
             </div>
 
-            <div className="lg:col-span-7 rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] p-6 space-y-2.5">
-              <h2 className="font-display text-2xl font-semibold text-[#1F291E]">
+            <div className="lg:col-span-7 rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6 space-y-2.5">
+              <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
                 Published Testimonials ({snapshot.testimonials.length})
               </h2>
               {snapshot.testimonials.map((t) => (
                 <div
                   key={t.id}
-                  className="flex items-start justify-between gap-3 rounded-2xl border border-[#547C50]/12 bg-[#FCF8F0] p-3.5 text-xs"
+                  className="flex items-start justify-between gap-3 rounded-2xl border border-[#82927A]/12 bg-[#F8F6F0] p-3.5 text-xs"
                 >
                   <div>
-                    <p className="font-semibold text-[#1F291E]">
+                    <p className="font-semibold text-[#1D2722]">
                       {t.clientName} ({t.location})
                     </p>
-                    <p className="mt-1 text-[#4D594B]">{t.quote}</p>
+                    <p className="mt-1 text-[#4A5750]">{t.quote}</p>
                   </div>
                   <button
                     type="button"
@@ -1455,7 +1458,7 @@ export function AdminDashboardClient() {
                         "Updated visibility"
                       )
                     }
-                    className="rounded-full border border-[#547C50]/35 px-3 py-1 font-semibold text-[#2E5228]"
+                    className="rounded-full border border-[#82927A]/35 px-3 py-1 font-semibold text-[#263B32]"
                   >
                     {t.isPublished === false ? "Hidden" : "Visible"}
                   </button>

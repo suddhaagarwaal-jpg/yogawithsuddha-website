@@ -56,17 +56,17 @@ export function EmotionalWellbeingClient() {
   const { openDiscoveryCall } = useSiteModals();
 
   return (
-    <div className="bg-[#FCF8F0] py-16 sm:py-24">
+    <div className="bg-[#F8F6F0] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#547C50]/25 bg-[#F6EFE2] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#547C50]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#82927A]/25 bg-[#EDE8DD] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B6D56]">
             <Heart className="h-3.5 w-3.5" />
             <span>Division 02 • Non-Clinical Mind-Body Support</span>
           </span>
-          <h1 className="font-display mt-4 text-4xl font-semibold text-[#1F291E] sm:text-5xl">
+          <h1 className="font-display mt-4 text-4xl font-semibold text-[#1D2722] sm:text-5xl">
             Emotional Wellbeing &amp; Mind-Body Support
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#4D594B] sm:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-[#4A5750] sm:text-lg">
             Alongside 15 years in wellness and personal development, Sudha
             supports clients navigating everyday stress, low energy and
             emotional overwhelm through gentle, structured lifestyle, yoga and
@@ -75,11 +75,11 @@ export function EmotionalWellbeingClient() {
         </div>
 
         {/* Mandatory Visible Non-Clinical Disclaimer */}
-        <div className="mt-8 rounded-3xl border-2 border-[#C8A870] bg-[#FFFDF8] p-6 shadow-sm">
+        <div className="mt-8 rounded-3xl border-2 border-[#B69B65] bg-[#FFFEFA] p-6 shadow-sm">
           <div className="flex items-start gap-3">
             <ShieldAlert className="mt-0.5 h-6 w-6 shrink-0 text-[#8F6F35]" />
-            <div className="space-y-2 text-sm leading-relaxed text-[#4D594B]">
-              <p className="font-semibold text-[#1F291E]">
+            <div className="space-y-2 text-sm leading-relaxed text-[#4A5750]">
+              <p className="font-semibold text-[#1D2722]">
                 Important Wellness &amp; Non-Clinical Scope Notice
               </p>
               <p>
@@ -106,13 +106,13 @@ export function EmotionalWellbeingClient() {
           {SUPPORT_PILLARS.map((item) => (
             <div
               key={item.title}
-              className="rounded-3xl border border-[#547C50]/18 bg-[#FFFDF8] p-6 shadow-sm"
+              className="rounded-3xl border border-[#82927A]/18 bg-[#FFFEFA] p-6 shadow-sm"
             >
-              <CheckCircle2 className="h-5 w-5 text-[#547C50]" />
-              <h2 className="font-display mt-3 text-2xl font-semibold text-[#1F291E]">
+              <CheckCircle2 className="h-5 w-5 text-[#5B6D56]" />
+              <h2 className="font-display mt-3 text-2xl font-semibold text-[#1D2722]">
                 {item.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#4D594B]">
+              <p className="mt-2 text-sm leading-relaxed text-[#4A5750]">
                 {item.detail}
               </p>
             </div>
@@ -121,11 +121,11 @@ export function EmotionalWellbeingClient() {
 
         {/* Careful Intake + Crisis & Professional Mental-Health Route */}
         <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="rounded-3xl border border-[#547C50]/20 bg-[#F6EFE2] p-7 lg:col-span-6">
-            <h2 className="font-display text-3xl font-semibold text-[#1F291E]">
+          <div className="rounded-3xl border border-[#82927A]/20 bg-[#EDE8DD] p-7 lg:col-span-6">
+            <h2 className="font-display text-3xl font-semibold text-[#1D2722]">
               Begin with a Gentle Conversation
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#4D594B]">
+            <p className="mt-3 text-sm leading-relaxed text-[#4A5750]">
               If you are already under the care of a healthcare professional and
               would like complementary yoga, breathwork and routine support, or
               if you are seeking steadier everyday lifestyle habits, request a
@@ -137,14 +137,14 @@ export function EmotionalWellbeingClient() {
                 onClick={() =>
                   openDiscoveryCall("Emotional Wellbeing & Mind-Body Support")
                 }
-                className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-6 py-3 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#263B32] px-6 py-3 text-sm font-semibold text-[#F8F6F0] hover:bg-[#263B32]"
               >
                 <Calendar className="h-4 w-4" />
                 <span>Book a Discovery Call</span>
               </button>
               <Link
                 href="/contact?type=EMOTIONAL_SUPPORT"
-                className="inline-flex items-center rounded-full border border-[#547C50]/35 bg-[#FFFDF8] px-6 py-3 text-sm font-semibold text-[#2E5228] hover:bg-[#FCF8F0]"
+                className="inline-flex items-center rounded-full border border-[#82927A]/35 bg-[#FFFEFA] px-6 py-3 text-sm font-semibold text-[#263B32] hover:bg-[#F8F6F0]"
               >
                 Send a Private Enquiry
               </Link>

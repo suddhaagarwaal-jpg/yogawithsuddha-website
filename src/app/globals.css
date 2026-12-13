@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  /* Extracted directly from Yoga with Suddha logo & brand portraits */
-  --bg-ivory: #fcf8f0;
-  --bg-cream: #f6efe2;
-  --bg-sand: #efe4d1;
-  --surface-card: #fffdf8;
-  --brand-sage: #547c50;
-  --brand-sage-soft: #6f946b;
-  --brand-forest: #2e5228;
-  --brand-deep: #1e3b1a;
-  --brand-gold: #c8a870;
-  --brand-gold-soft: #ead9ba;
-  --ink-primary: #1f291e;
-  --ink-secondary: #4d594b;
-  --border-subtle: rgba(84, 124, 80, 0.16);
+  /* Yoga with Suddha Luxury Holistic Brand Palette */
+  --bg-ivory: #f8f6f0;
+  --bg-cream: #ede8dd;
+  --bg-sand: #e4ddd0;
+  --surface-card: #fffefa;
+  --brand-sage: #82927a;
+  --brand-sage-deep: #5b6d56;
+  --brand-forest: #263b32;
+  --brand-deep: #1b2b24;
+  --brand-gold: #b69b65;
+  --brand-gold-soft: #e2d4b7;
+  --ink-primary: #1d2722;
+  --ink-secondary: #4a5750;
+  --border-subtle: rgba(130, 146, 122, 0.22);
 }
 
 @theme inline {
@@ -23,7 +23,7 @@
   --color-sand: var(--bg-sand);
   --color-card: var(--surface-card);
   --color-sage: var(--brand-sage);
-  --color-sage-soft: var(--brand-sage-soft);
+  --color-sage-deep: var(--brand-sage-deep);
   --color-forest: var(--brand-forest);
   --color-deep: var(--brand-deep);
   --color-gold: var(--brand-gold);
@@ -31,17 +31,52 @@
   --color-ink: var(--ink-primary);
   --color-muted: var(--ink-secondary);
   --font-serif: var(--font-cormorant);
-  --font-sans: var(--font-jakarta);
+  --font-sans: var(--font-inter);
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+  overflow-x: clip;
+}
+
+@keyframes gradientAura {
+  0%,
+  100% {
+    background-position: 0% 50%;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    background-position: 100% 50%;
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.04);
+  }
+}
+
+.animate-gradient-aura {
+  background-size: 200% 200%;
+  animation: gradientAura 16s ease-in-out infinite;
+}
+
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-subtle-float {
+  animation: subtleFloat 5.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-gradient-aura,
+  .animate-subtle-float {
+    animation: none !important;
   }
   *,
   *::before,
@@ -55,8 +90,8 @@ html {
 body {
   background-color: var(--bg-ivory);
   color: var(--ink-primary);
-  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  overflow-x: hidden;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
 }
 
 .font-display {
@@ -65,6 +100,6 @@ body {
 
 /* Soft botanical selection highlight */
 ::selection {
-  background-color: rgba(84, 124, 80, 0.2);
+  background-color: rgba(130, 146, 122, 0.24);
   color: var(--brand-deep);
 }

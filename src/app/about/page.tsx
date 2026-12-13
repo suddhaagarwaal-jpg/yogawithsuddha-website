@@ -12,13 +12,13 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#FCF8F0]">
+    <div className="bg-[#F8F6F0]">
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <div className="mx-auto max-w-md lg:max-w-none">
-                <div className="relative aspect-square overflow-hidden rounded-full border border-[#547C50]/20 bg-[#FFFDF8] p-2.5 shadow-xl">
+                <div className="relative aspect-square overflow-hidden rounded-full border border-[#82927A]/20 bg-[#FFFEFA] p-2.5 shadow-xl">
                   <div className="relative h-full w-full overflow-hidden rounded-full">
                     <Image
                       src={ABOUT_CONTENT.portraitImage}
@@ -34,7 +34,7 @@ export default function AboutPage() {
                   {ABOUT_CONTENT.practiceGallery.map((photo) => (
                     <div
                       key={photo.src}
-                      className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#547C50]/15 bg-[#F6EFE2]"
+                      className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#82927A]/15 bg-[#EDE8DD]"
                     >
                       <Image
                         src={photo.src}
@@ -50,18 +50,18 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#547C50]/25 bg-[#F6EFE2] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#547C50]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#82927A]/25 bg-[#EDE8DD] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B6D56]">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Founder • Yoga with Suddha</span>
               </span>
-              <h1 className="font-display mt-4 text-4xl font-semibold text-[#1F291E] sm:text-5xl">
+              <h1 className="font-display mt-4 text-4xl font-semibold text-[#1D2722] sm:text-5xl">
                 {ABOUT_CONTENT.heading}
               </h1>
-              <p className="mt-2 text-sm font-semibold text-[#547C50] sm:text-base">
+              <p className="mt-2 text-sm font-semibold text-[#5B6D56] sm:text-base">
                 {BRAND_CONTACT.tagline}
               </p>
 
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-[#4D594B]">
+              <div className="mt-6 space-y-4 text-base leading-relaxed text-[#4A5750]">
                 {ABOUT_CONTENT.paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
@@ -71,17 +71,17 @@ export default function AboutPage() {
                 {ABOUT_CONTENT.highlights.map((h) => (
                   <div
                     key={h}
-                    className="flex items-center gap-3 rounded-2xl border border-[#547C50]/15 bg-[#FFFDF8] px-4 py-3.5 text-sm font-semibold text-[#1F291E]"
+                    className="flex items-center gap-3 rounded-2xl border border-[#82927A]/15 bg-[#FFFEFA] px-4 py-3.5 text-sm font-semibold text-[#1D2722]"
                   >
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[#547C50]" />
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[#5B6D56]" />
                     <span>{h}</span>
                   </div>
                 ))}
               </div>
 
               {/* Short text qualifications summary (certificate images live exclusively on /credentials) */}
-              <div className="mt-8 rounded-2xl border border-[#547C50]/18 bg-[#F6EFE2] p-5 text-sm text-[#4D594B]">
-                <p className="font-semibold text-[#1F291E]">
+              <div className="mt-8 rounded-2xl border border-[#82927A]/18 bg-[#EDE8DD] p-5 text-sm text-[#4A5750]">
+                <p className="font-semibold text-[#1D2722]">
                   Verified Background Summary
                 </p>
                 <p className="mt-1.5 leading-relaxed">
@@ -94,7 +94,7 @@ export default function AboutPage() {
                 </p>
                 <Link
                   href="/credentials"
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E5228] underline underline-offset-4 hover:text-[#547C50]"
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#263B32] underline underline-offset-4 hover:text-[#5B6D56]"
                 >
                   <Award className="h-3.5 w-3.5" />
                   <span>Inspect All Individual Certificates &rarr;</span>

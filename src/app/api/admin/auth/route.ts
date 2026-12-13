@@ -4,7 +4,7 @@ import {
   authenticateAdminRole,
   createAdminSessionToken,
   getAdminSession,
-  isUsingDefaultAdminPassword,
+  isAdminPasswordConfigured,
   SESSION_MAX_AGE_SECONDS,
 } from "@/lib/admin-auth";
 
@@ -13,12 +13,22 @@ export async function GET() {
   return NextResponse.json({
     authenticated: session.authenticated,
     role: session.role,
-    usingDefaultPassword: isUsingDefaultAdminPassword(),
+    configured: isAdminPasswordConfigured(),
   });
 }
 
 export async function POST(request: Request) {
   try {
+    if (!isAdminPasswordConfigured()) {
+      return NextResponse.json(
+        {
+          error:
+            "Administrator password is not configured on the server. Set ADMIN_PASSWORD in your environment variables.",
+        },
+        { status: 503 }
+      );
+    }
+
     const body = (await request.json()) as { password?: string };
     const role = body.password ? authenticateAdminRole(body.password) : null;
     if (!role) {

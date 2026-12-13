@@ -42,13 +42,13 @@ function YoutubeIcon({ className }: { className?: string }) {
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[#1E3B1A] text-[#FCF8F0]/85 border-t border-[#547C50]/30">
+    <footer className="bg-[#263B32] text-[#F8F6F0]/88 border-t border-[#82927A]/25">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand */}
           <div className="md:col-span-4">
             <Link href="/" className="inline-flex items-center gap-3">
-              <div className="relative h-11 w-11 overflow-hidden rounded-full border border-[#EAD9BA]/40 bg-[#FCF8F0]">
+              <div className="relative h-11 w-11 overflow-hidden rounded-full border border-[#B69B65]/55 bg-[#F8F6F0]">
                 <Image
                   src="/images/logo.jpg"
                   alt="Yoga with Suddha Logo"
@@ -58,15 +58,15 @@ export function SiteFooter() {
                 />
               </div>
               <div>
-                <span className="font-display block text-2xl font-semibold text-[#FCF8F0]">
+                <span className="font-display block text-2xl font-semibold text-[#F8F6F0]">
                   Yoga with Suddha
                 </span>
-                <span className="text-[11px] text-[#EAD9BA]">
+                <span className="text-[11px] text-[#E2D4B7]">
                   Founded by Sudha Agarwaal
                 </span>
               </div>
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#FCF8F0]/75">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#F8F6F0]/78">
               15 years of experience in yoga, holistic wellness, mindset
               development and professional training—supporting international and
               Indian clients with warmth, integrity and personal guidance.
@@ -75,32 +75,32 @@ export function SiteFooter() {
 
           {/* Navigation Links */}
           <div className="md:col-span-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#EAD9BA]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B69B65]">
               Explore
             </p>
             <ul className="mt-4 space-y-2 text-sm">
               <li>
-                <Link href="/" className="hover:text-[#FCF8F0]">
+                <Link href="/" className="hover:text-[#E2D4B7] transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-[#FCF8F0]">
+                <Link href="/about" className="hover:text-[#E2D4B7] transition-colors">
                   About Sudha
                 </Link>
               </li>
               <li>
-                <Link href="/approach" className="hover:text-[#FCF8F0]">
+                <Link href="/approach" className="hover:text-[#E2D4B7] transition-colors">
                   My Approach
                 </Link>
               </li>
               <li>
-                <Link href="/credentials" className="hover:text-[#FCF8F0]">
+                <Link href="/credentials" className="hover:text-[#E2D4B7] transition-colors">
                   Credentials
                 </Link>
               </li>
               <li>
-                <Link href="/testimonials" className="hover:text-[#FCF8F0]">
+                <Link href="/testimonials" className="hover:text-[#E2D4B7] transition-colors">
                   Testimonials
                 </Link>
               </li>
@@ -109,42 +109,42 @@ export function SiteFooter() {
 
           {/* Service Divisions */}
           <div className="md:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#EAD9BA]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B69B65]">
               Services &amp; Divisions
             </p>
             <ul className="mt-4 space-y-2 text-sm">
               <li>
-                <Link href="/wellness-coaching" className="hover:text-[#FCF8F0]">
+                <Link href="/wellness-coaching" className="hover:text-[#E2D4B7] transition-colors">
                   Wellness Coaching
                 </Link>
               </li>
               <li>
                 <Link
                   href="/emotional-wellbeing"
-                  className="hover:text-[#FCF8F0]"
+                  className="hover:text-[#E2D4B7] transition-colors"
                 >
                   Emotional Wellbeing Support
                 </Link>
               </li>
               <li>
-                <Link href="/personal-growth" className="hover:text-[#FCF8F0]">
+                <Link href="/personal-growth" className="hover:text-[#E2D4B7] transition-colors">
                   Personal Growth
                 </Link>
               </li>
               <li>
                 <Link
                   href="/training-workshops"
-                  className="hover:text-[#FCF8F0]"
+                  className="hover:text-[#E2D4B7] transition-colors"
                 >
                   Training &amp; Workshops
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/india-yoga-classes"
-                  className="hover:text-[#FCF8F0]"
+                  href="/#programs"
+                  className="hover:text-[#E2D4B7] transition-colors"
                 >
-                  India Yoga Classes
+                  Online Programs
                 </Link>
               </li>
             </ul>
@@ -152,29 +152,29 @@ export function SiteFooter() {
 
           {/* Contact & Socials */}
           <div className="md:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#EAD9BA]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B69B65]">
               Connect
             </p>
             <div className="mt-4 space-y-2.5 text-sm">
               <a
                 href={`mailto:${BRAND_CONTACT.email}`}
-                className="flex items-center gap-2 text-[#FCF8F0]/85 hover:text-[#FCF8F0]"
+                className="flex items-center gap-2 text-[#F8F6F0]/88 hover:text-[#E2D4B7]"
               >
-                <Mail className="h-4 w-4 text-[#EAD9BA]" />
+                <Mail className="h-4 w-4 text-[#B69B65]" />
                 <span>{BRAND_CONTACT.email}</span>
               </a>
               <a
                 href={`mailto:${BRAND_CONTACT.secondaryEmail}`}
-                className="flex items-center gap-2 text-xs text-[#FCF8F0]/75 hover:text-[#FCF8F0]"
+                className="flex items-center gap-2 text-xs text-[#F8F6F0]/78 hover:text-[#E2D4B7]"
               >
-                <Mail className="h-3.5 w-3.5 text-[#EAD9BA]" />
+                <Mail className="h-3.5 w-3.5 text-[#B69B65]" />
                 <span>{BRAND_CONTACT.secondaryEmail}</span>
               </a>
               <a
                 href={BRAND_CONTACT.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-xs font-medium text-[#EAD9BA] hover:text-[#FCF8F0]"
+                className="block text-xs font-medium text-[#E2D4B7] hover:text-[#F8F6F0]"
               >
                 WhatsApp: {BRAND_CONTACT.whatsappDisplay}
               </a>
@@ -183,33 +183,33 @@ export function SiteFooter() {
                   href={BRAND_CONTACT.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#FCF8F0]/20 px-3.5 py-1.5 text-xs font-medium hover:border-[#EAD9BA]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#F8F6F0]/20 px-3.5 py-1.5 text-xs font-medium hover:border-[#B69B65]"
                 >
-                  <InstagramIcon className="h-3.5 w-3.5 text-[#EAD9BA]" />
+                  <InstagramIcon className="h-3.5 w-3.5 text-[#B69B65]" />
                   <span>Instagram</span>
                 </a>
                 <a
                   href={BRAND_CONTACT.youtubeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#FCF8F0]/20 px-3.5 py-1.5 text-xs font-medium hover:border-[#EAD9BA]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#F8F6F0]/20 px-3.5 py-1.5 text-xs font-medium hover:border-[#B69B65]"
                 >
-                  <YoutubeIcon className="h-3.5 w-3.5 text-[#EAD9BA]" />
+                  <YoutubeIcon className="h-3.5 w-3.5 text-[#B69B65]" />
                   <span>YouTube</span>
                 </a>
               </div>
               <div className="pt-2 flex flex-wrap gap-3 text-xs">
                 <Link
                   href="/contact"
-                  className="text-[#EAD9BA] underline underline-offset-4 hover:text-[#FCF8F0]"
+                  className="text-[#E2D4B7] underline underline-offset-4 hover:text-[#F8F6F0]"
                 >
                   Contact &amp; Discovery Call
                 </Link>
                 <Link
-                  href="/admin"
-                  className="text-[#FCF8F0]/60 hover:text-[#FCF8F0]"
+                  href="/india-yoga-classes"
+                  className="text-[#F8F6F0]/70 underline underline-offset-4 hover:text-[#E2D4B7]"
                 >
-                  Admin
+                  India Yoga Classes
                 </Link>
               </div>
             </div>
@@ -217,19 +217,19 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Legal & Disclaimer Row */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#FCF8F0]/15 pt-6 text-xs text-[#FCF8F0]/65 md:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#F8F6F0]/15 pt-6 text-xs text-[#F8F6F0]/68 md:flex-row">
           <p>&copy; 2026 Yoga with Suddha. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-5">
-            <Link href="/privacy-policy" className="hover:text-[#FCF8F0]">
+            <Link href="/privacy-policy" className="hover:text-[#F8F6F0]">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-[#FCF8F0]">
+            <Link href="/terms" className="hover:text-[#F8F6F0]">
               Terms &amp; Conditions
             </Link>
-            <Link href="/refund-policy" className="hover:text-[#FCF8F0]">
+            <Link href="/refund-policy" className="hover:text-[#F8F6F0]">
               Cancellation &amp; Refund Policy
             </Link>
-            <Link href="/wellness-disclaimer" className="hover:text-[#FCF8F0]">
+            <Link href="/wellness-disclaimer" className="hover:text-[#F8F6F0]">
               Wellness &amp; Medical Disclaimer
             </Link>
           </div>

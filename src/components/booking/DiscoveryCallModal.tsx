@@ -143,21 +143,21 @@ export function DiscoveryCallModal({
         role="dialog"
         aria-modal="true"
         aria-label="Book a Free Discovery Call"
-        className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E3B1A]/65 p-3 backdrop-blur-sm sm:p-6"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-[#1B2B24]/65 p-3 backdrop-blur-sm sm:p-6"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 12 }}
           transition={{ duration: 0.25 }}
-          className="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-[2rem] border border-[#547C50]/25 bg-[#FCF8F0] shadow-2xl"
+          className="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-[2rem] border border-[#82927A]/25 bg-[#F8F6F0] shadow-2xl"
         >
-          <div className="flex items-center justify-between border-b border-[#547C50]/15 bg-[#F6EFE2] px-6 py-4">
+          <div className="flex items-center justify-between border-b border-[#82927A]/15 bg-[#EDE8DD] px-6 py-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#547C50]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5B6D56]">
                 Complimentary 1-to-1 Consultation
               </p>
-              <h3 className="font-display text-2xl font-semibold text-[#1F291E]">
+              <h3 className="font-display text-2xl font-semibold text-[#1D2722]">
                 Book a Free Discovery Call
               </h3>
             </div>
@@ -165,7 +165,7 @@ export function DiscoveryCallModal({
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="rounded-full p-2 text-[#4D594B] hover:bg-[#FCF8F0]"
+              className="rounded-full p-2 text-[#4A5750] hover:bg-[#F8F6F0]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -174,15 +174,15 @@ export function DiscoveryCallModal({
           <div className="flex-1 overflow-y-auto p-6">
             {confirmedRef ? (
               <div className="py-4 text-center space-y-4">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#547C50]/15 text-[#2E5228]">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#82927A]/15 text-[#263B32]">
                   <CheckCircle2 className="h-9 w-9" />
                 </div>
-                <h4 className="font-display text-3xl font-semibold text-[#2E5228]">
+                <h4 className="font-display text-3xl font-semibold text-[#263B32]">
                   Discovery Call Requested
                 </h4>
-                <p className="text-sm text-[#4D594B] max-w-md mx-auto">
+                <p className="text-sm text-[#4A5750] max-w-md mx-auto">
                   Thank you, {fullName}. Your request (Reference{" "}
-                  <strong className="text-[#2E5228]">{confirmedRef}</strong>)
+                  <strong className="text-[#263B32]">{confirmedRef}</strong>)
                   has been recorded for timezone <strong>{timezone}</strong>.
                   Sudha&apos;s team will confirm your video call link via email
                   and WhatsApp.
@@ -190,7 +190,7 @@ export function DiscoveryCallModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-full bg-[#547C50] px-8 py-3 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228]"
+                  className="rounded-full bg-[#263B32] px-8 py-3 text-sm font-semibold text-[#F8F6F0] hover:bg-[#263B32]"
                 >
                   Close
                 </button>
@@ -206,7 +206,7 @@ export function DiscoveryCallModal({
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                       Full Name *
                     </label>
                     <input
@@ -215,12 +215,12 @@ export function DiscoveryCallModal({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm text-[#1F291E] focus:border-[#547C50] focus:outline-none"
+                      className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm text-[#1D2722] focus:border-[#82927A] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                       Email Address *
                     </label>
                     <input
@@ -229,18 +229,18 @@ export function DiscoveryCallModal({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm text-[#1F291E] focus:border-[#547C50] focus:outline-none"
+                      className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm text-[#1D2722] focus:border-[#82927A] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                       Country *
                     </label>
                     <select
                       value={country}
                       onChange={(e) => handleCountryChange(e.target.value)}
-                      className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm text-[#1F291E] focus:border-[#547C50] focus:outline-none"
+                      className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm text-[#1D2722] focus:border-[#82927A] focus:outline-none"
                     >
                       {COUNTRY_OPTIONS.map((c) => (
                         <option key={c.name} value={c.name}>
@@ -251,7 +251,7 @@ export function DiscoveryCallModal({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                       WhatsApp Number *
                     </label>
                     <div className="flex gap-2">
@@ -260,7 +260,7 @@ export function DiscoveryCallModal({
                         type="text"
                         value={whatsappCode}
                         onChange={(e) => setWhatsappCode(e.target.value)}
-                        className="w-20 rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-3 py-2.5 text-sm text-[#1F291E] focus:border-[#547C50] focus:outline-none"
+                        className="w-20 rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-3 py-2.5 text-sm text-[#1D2722] focus:border-[#82927A] focus:outline-none"
                       />
                       <input
                         required
@@ -268,34 +268,34 @@ export function DiscoveryCallModal({
                         value={whatsappNumber}
                         onChange={(e) => setWhatsappNumber(e.target.value)}
                         placeholder="Phone number"
-                        className="flex-1 rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm text-[#1F291E] focus:border-[#547C50] focus:outline-none"
+                        className="flex-1 rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm text-[#1D2722] focus:border-[#82927A] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                       Your Timezone
                     </label>
                     <div className="relative flex items-center">
-                      <Globe className="absolute left-3 h-4 w-4 text-[#547C50]" />
+                      <Globe className="absolute left-3 h-4 w-4 text-[#5B6D56]" />
                       <input
                         type="text"
                         value={timezone}
                         onChange={(e) => setTimezone(e.target.value)}
-                        className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] pl-9 pr-3 py-2.5 text-sm text-[#1F291E] focus:border-[#547C50] focus:outline-none"
+                        className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] pl-9 pr-3 py-2.5 text-sm text-[#1D2722] focus:border-[#82927A] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                       Preferred Time ({timezone})
                     </label>
                     <select
                       value={preferredSlot}
                       onChange={(e) => setPreferredSlot(e.target.value)}
-                      className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm text-[#1F291E] focus:border-[#547C50] focus:outline-none"
+                      className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm text-[#1D2722] focus:border-[#82927A] focus:outline-none"
                     >
                       {CALL_SLOTS.map((slot) => (
                         <option key={slot} value={slot}>
@@ -306,28 +306,28 @@ export function DiscoveryCallModal({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                       Preferred Date (Optional)
                     </label>
                     <div className="relative flex items-center">
-                      <Calendar className="absolute left-3 h-4 w-4 text-[#547C50] pointer-events-none" />
+                      <Calendar className="absolute left-3 h-4 w-4 text-[#5B6D56] pointer-events-none" />
                       <input
                         type="date"
                         value={preferredDate}
                         onChange={(e) => setPreferredDate(e.target.value)}
-                        className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] pl-9 pr-3 py-2.5 text-sm text-[#1F291E] focus:border-[#547C50] focus:outline-none"
+                        className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] pl-9 pr-3 py-2.5 text-sm text-[#1D2722] focus:border-[#82927A] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                       Area of Interest
                     </label>
                     <select
                       value={serviceInterest}
                       onChange={(e) => setServiceInterest(e.target.value)}
-                      className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm text-[#1F291E] focus:border-[#547C50] focus:outline-none"
+                      className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm text-[#1D2722] focus:border-[#82927A] focus:outline-none"
                     >
                       {SERVICE_INTERESTS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -338,7 +338,7 @@ export function DiscoveryCallModal({
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                       What would you like support with? (Optional)
                     </label>
                     <textarea
@@ -346,7 +346,7 @@ export function DiscoveryCallModal({
                       value={goals}
                       onChange={(e) => setGoals(e.target.value)}
                       placeholder="Share your goals, lifestyle challenges, or questions..."
-                      className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm text-[#1F291E] focus:border-[#547C50] focus:outline-none"
+                      className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm text-[#1D2722] focus:border-[#82927A] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -354,7 +354,7 @@ export function DiscoveryCallModal({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#547C50] px-6 py-3.5 text-sm font-semibold text-[#FCF8F0] shadow-md transition-colors hover:bg-[#2E5228] disabled:opacity-60"
+                  className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#263B32] px-6 py-3.5 text-sm font-semibold text-[#F8F6F0] shadow-md transition-colors hover:bg-[#263B32] disabled:opacity-60"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>Confirm Discovery Call Request</span>

@@ -149,7 +149,7 @@ export function WellnessCoachingClient({
               email: groupEmail.trim(),
               contact: groupPhone.trim(),
             },
-            theme: { color: "#547C50" },
+            theme: { color: "#82927A" },
             handler: async (resp) => {
               await verifyGroupOrder({
                 registrationId: data.registrationId,
@@ -200,17 +200,17 @@ export function WellnessCoachingClient({
   };
 
   return (
-    <div className="bg-[#FCF8F0]">
+    <div className="bg-[#F8F6F0]">
       {/* 1. Private 20-Hour Coaching & Trial Section */}
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#547C50]/15 pb-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#82927A]/15 pb-6">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#547C50]/25 bg-[#F6EFE2] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#547C50]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#82927A]/25 bg-[#EDE8DD] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B6D56]">
                 <Globe2 className="h-3.5 w-3.5" />
                 <span>Private 1-to-1 Coaching &amp; Introductory Trial</span>
               </span>
-              <h1 className="font-display mt-3 text-4xl font-semibold text-[#1F291E] sm:text-5xl">
+              <h1 className="font-display mt-3 text-4xl font-semibold text-[#1D2722] sm:text-5xl">
                 {privateConfig.title}
               </h1>
             </div>
@@ -222,20 +222,20 @@ export function WellnessCoachingClient({
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Flagship 20-Hour Programme Card */}
-            <div className="rounded-[2rem] border border-[#547C50]/25 bg-[#FFFDF8] p-7 shadow-lg lg:col-span-7 sm:p-9">
+            <div className="rounded-[2rem] border border-[#82927A]/25 bg-[#FFFEFA] p-7 shadow-lg lg:col-span-7 sm:p-9">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#547C50]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#5B6D56]">
                     Introductory Launch Price ({market.label})
                   </p>
-                  <p className="font-display mt-2 text-5xl font-semibold text-[#2E5228]">
+                  <p className="font-display mt-2 text-5xl font-semibold text-[#263B32]">
                     {formatFixedPrice(privatePrice, market.currency)}{" "}
-                    <span className="text-sm font-sans font-normal text-[#4D594B]">
+                    <span className="text-sm font-sans font-normal text-[#4A5750]">
                       {market.currency}
                     </span>
                   </p>
                 </div>
-                <div className="rounded-2xl bg-[#F6EFE2] px-4 py-2.5 text-xs font-semibold text-[#2E5228]">
+                <div className="rounded-2xl bg-[#EDE8DD] px-4 py-2.5 text-xs font-semibold text-[#263B32]">
                   <p>{privateConfig.weeksDuration} Weeks • Mon–Fri</p>
                   <p>
                     {privateConfig.totalSessions} Sessions ×{" "}
@@ -244,20 +244,20 @@ export function WellnessCoachingClient({
                 </div>
               </div>
 
-              <p className="mt-5 text-base leading-relaxed text-[#4D594B]">
+              <p className="mt-5 text-base leading-relaxed text-[#4A5750]">
                 {privateConfig.subtitle}
               </p>
 
               {/* 5-Pillar Badges */}
               <div className="mt-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#2E5228] mb-2.5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#263B32] mb-2.5">
                   Built on the Suddha 5-Pillar Wellness Method
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {FIVE_PILLARS.map((p) => (
                     <span
                       key={p.number}
-                      className="rounded-full border border-[#547C50]/20 bg-[#FCF8F0] px-3.5 py-1.5 text-xs font-semibold text-[#2E5228]"
+                      className="rounded-full border border-[#82927A]/20 bg-[#F8F6F0] px-3.5 py-1.5 text-xs font-semibold text-[#263B32]"
                     >
                       {p.number}. {p.title}
                     </span>
@@ -265,13 +265,13 @@ export function WellnessCoachingClient({
                 </div>
               </div>
 
-              <ul className="mt-6 space-y-2.5 border-t border-[#547C50]/12 pt-5">
+              <ul className="mt-6 space-y-2.5 border-t border-[#82927A]/12 pt-5">
                 {privateConfig.features.map((feat) => (
                   <li
                     key={feat}
-                    className="flex items-start gap-2.5 text-sm text-[#1F291E]"
+                    className="flex items-start gap-2.5 text-sm text-[#1D2722]"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#547C50]" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#5B6D56]" />
                     <span>{feat}</span>
                   </li>
                 ))}
@@ -281,7 +281,7 @@ export function WellnessCoachingClient({
                 <button
                   type="button"
                   onClick={() => openPrivateBooking(selectedMarket)}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-7 py-3.5 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#263B32] px-7 py-3.5 text-sm font-semibold text-[#F8F6F0] hover:bg-[#263B32]"
                 >
                   <span>Enrol in 20-Hour Programme</span>
                 </button>
@@ -289,7 +289,7 @@ export function WellnessCoachingClient({
                   <button
                     type="button"
                     onClick={() => openTrialBooking(selectedMarket)}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#547C50] px-6 py-3.5 text-sm font-semibold text-[#2E5228] hover:bg-[#F6EFE2]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#82927A] px-6 py-3.5 text-sm font-semibold text-[#263B32] hover:bg-[#EDE8DD]"
                   >
                     <Calendar className="h-4 w-4" />
                     <span>Start with 60-Min Trial</span>
@@ -297,7 +297,7 @@ export function WellnessCoachingClient({
                 ) : (
                   <Link
                     href="/india-yoga-classes"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#547C50] px-6 py-3.5 text-sm font-semibold text-[#2E5228] hover:bg-[#F6EFE2]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#82927A] px-6 py-3.5 text-sm font-semibold text-[#263B32] hover:bg-[#EDE8DD]"
                   >
                     <span>Explore India Group Yoga</span>
                   </Link>
@@ -307,9 +307,9 @@ export function WellnessCoachingClient({
 
             {/* Paid 60-Minute Introductory Session Card (USA, UK, AU, UAE only) */}
             {selectedMarket !== "INDIA" ? (
-              <div className="flex flex-col justify-between rounded-[2rem] border border-[#547C50]/25 bg-[#2E5228] p-7 text-[#FCF8F0] shadow-xl lg:col-span-5 sm:p-9">
+              <div className="flex flex-col justify-between rounded-[2rem] border border-[#82927A]/25 bg-[#263B32] p-7 text-[#F8F6F0] shadow-xl lg:col-span-5 sm:p-9">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD9BA]/35 bg-[#FCF8F0]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#EAD9BA]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2D4B7]/35 bg-[#F8F6F0]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#E2D4B7]">
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>One-Time 60-Min Private Session (USA, UK, AU, UAE)</span>
                   </span>
@@ -317,21 +317,21 @@ export function WellnessCoachingClient({
                     {trialConfig.title}
                   </h2>
                   <div className="mt-4 flex items-baseline gap-2">
-                    <span className="font-display text-5xl font-semibold text-[#EAD9BA]">
+                    <span className="font-display text-5xl font-semibold text-[#E2D4B7]">
                       {formatFixedPrice(trialPrice, market.currency)}
                     </span>
-                    <span className="text-xs uppercase text-[#FCF8F0]/80">
+                    <span className="text-xs uppercase text-[#F8F6F0]/80">
                       {market.currency} • {trialConfig.durationMin} Minutes
                     </span>
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[#FCF8F0]/90">
+                  <p className="mt-4 text-sm leading-relaxed text-[#F8F6F0]/90">
                     {trialConfig.description}
                   </p>
 
                   {trialConfig.creditPolicyEnabled && (
-                    <div className="mt-6 rounded-2xl border border-[#EAD9BA]/30 bg-[#FCF8F0]/10 p-4 text-xs leading-relaxed text-[#FCF8F0]/90">
-                      <p className="font-semibold text-[#EAD9BA]">
+                    <div className="mt-6 rounded-2xl border border-[#E2D4B7]/30 bg-[#F8F6F0]/10 p-4 text-xs leading-relaxed text-[#F8F6F0]/90">
+                      <p className="font-semibold text-[#E2D4B7]">
                         {trialConfig.creditWindowDays}-Day Trial Fee Credit Policy
                       </p>
                       <p className="mt-1">
@@ -351,23 +351,23 @@ export function WellnessCoachingClient({
                 <button
                   type="button"
                   onClick={() => openTrialBooking(selectedMarket)}
-                  className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FCF8F0] px-6 py-4 text-sm font-semibold text-[#2E5228] hover:bg-[#EAD9BA]"
+                  className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F8F6F0] px-6 py-4 text-sm font-semibold text-[#263B32] hover:bg-[#E2D4B7]"
                 >
                   <Calendar className="h-4 w-4" />
                   <span>Book a Trial Session</span>
                 </button>
               </div>
             ) : (
-              <div className="flex flex-col justify-between rounded-[2rem] border border-[#547C50]/25 bg-[#2E5228] p-7 text-[#FCF8F0] shadow-xl lg:col-span-5 sm:p-9">
+              <div className="flex flex-col justify-between rounded-[2rem] border border-[#82927A]/25 bg-[#263B32] p-7 text-[#F8F6F0] shadow-xl lg:col-span-5 sm:p-9">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD9BA]/35 bg-[#FCF8F0]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#EAD9BA]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2D4B7]/35 bg-[#F8F6F0]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#E2D4B7]">
                     <Users className="h-3.5 w-3.5" />
                     <span>India Classes &amp; Enquiries</span>
                   </span>
                   <h2 className="font-display mt-4 text-3xl font-semibold">
                     Looking to Join from India?
                   </h2>
-                  <p className="mt-4 text-sm leading-relaxed text-[#FCF8F0]/90">
+                  <p className="mt-4 text-sm leading-relaxed text-[#F8F6F0]/90">
                     The 60-minute paid introductory trial session is reserved
                     exclusively for USA, UK, Australia, and UAE / Dubai
                     residents. For Indian clients, join our daily India Group
@@ -377,13 +377,13 @@ export function WellnessCoachingClient({
                 <div className="mt-8 flex flex-col gap-3">
                   <Link
                     href="/india-yoga-classes"
-                    className="inline-flex w-full items-center justify-center rounded-full bg-[#FCF8F0] px-6 py-3.5 text-sm font-semibold text-[#2E5228] hover:bg-[#EAD9BA]"
+                    className="inline-flex w-full items-center justify-center rounded-full bg-[#F8F6F0] px-6 py-3.5 text-sm font-semibold text-[#263B32] hover:bg-[#E2D4B7]"
                   >
                     View India Group Yoga (₹800 / ₹1,800)
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex w-full items-center justify-center rounded-full border border-[#EAD9BA]/45 px-6 py-3 text-sm font-semibold text-[#EAD9BA]"
+                    className="inline-flex w-full items-center justify-center rounded-full border border-[#E2D4B7]/45 px-6 py-3 text-sm font-semibold text-[#E2D4B7]"
                   >
                     Send Coaching Enquiry
                   </Link>
@@ -392,8 +392,8 @@ export function WellnessCoachingClient({
             )}
           </div>
 
-          <div className="mt-8 flex items-start gap-3 rounded-2xl border border-[#547C50]/20 bg-[#F6EFE2] p-4 text-xs leading-relaxed text-[#4D594B]">
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#547C50]" />
+          <div className="mt-8 flex items-start gap-3 rounded-2xl border border-[#82927A]/20 bg-[#EDE8DD] p-4 text-xs leading-relaxed text-[#4A5750]">
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#5B6D56]" />
             <p>
               <strong>Wellness Coaching Scope:</strong> Personalised yoga,
               mindset, lifestyle, nutrition guidance and breathwork coaching is
@@ -402,7 +402,7 @@ export function WellnessCoachingClient({
               emotional stress support, visit{" "}
               <Link
                 href="/emotional-wellbeing"
-                className="font-semibold text-[#2E5228] underline"
+                className="font-semibold text-[#263B32] underline"
               >
                 Emotional Wellbeing Support
               </Link>
@@ -413,25 +413,25 @@ export function WellnessCoachingClient({
       </section>
 
       {/* 2. International Live Online Group Yoga */}
-      <section className="bg-[#F6EFE2] py-16 sm:py-20 border-t border-[#547C50]/12">
+      <section className="bg-[#EDE8DD] py-16 sm:py-20 border-t border-[#82927A]/12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#547C50]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B6D56]">
                 <Users className="h-3.5 w-3.5" />
                 <span>Live Interactive Online Group Classes</span>
               </span>
-              <h2 className="font-display mt-3 text-3xl font-semibold text-[#1F291E] sm:text-4xl">
+              <h2 className="font-display mt-3 text-3xl font-semibold text-[#1D2722] sm:text-4xl">
                 {intlGroup.title}
               </h2>
-              <p className="mt-2 text-sm text-[#4D594B] sm:text-base">
+              <p className="mt-2 text-sm text-[#4A5750] sm:text-base">
                 {intlGroup.subtitle}
               </p>
             </div>
             {selectedMarket === "INDIA" && (
               <Link
                 href="/india-yoga-classes"
-                className="rounded-full bg-[#547C50] px-5 py-2.5 text-xs font-semibold text-[#FCF8F0]"
+                className="rounded-full bg-[#263B32] px-5 py-2.5 text-xs font-semibold text-[#F8F6F0]"
               >
                 Switch to India Group Yoga (₹800 / ₹1,800) &rarr;
               </Link>
@@ -441,8 +441,8 @@ export function WellnessCoachingClient({
           <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Fixed IST Timings + Local Time Equivalent */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="rounded-3xl border border-[#547C50]/20 bg-[#FFFDF8] p-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#547C50]">
+              <div className="rounded-3xl border border-[#82927A]/20 bg-[#FFFEFA] p-6">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#5B6D56]">
                   Fixed Live Online Batches ({intlGroup.sessionDurationMin} Min)
                 </p>
                 <div className="mt-4 space-y-3">
@@ -455,17 +455,17 @@ export function WellnessCoachingClient({
                         onClick={() => setGroupSlotId(slot.id)}
                         className={`w-full rounded-2xl border p-4 text-left transition-all ${
                           active
-                            ? "border-[#547C50] bg-[#FCF8F0] ring-2 ring-[#547C50]/25"
-                            : "border-[#547C50]/18 hover:border-[#547C50]/45"
+                            ? "border-[#82927A] bg-[#F8F6F0] ring-2 ring-[#82927A]/25"
+                            : "border-[#82927A]/18 hover:border-[#82927A]/45"
                         }`}
                       >
-                        <p className="flex items-center gap-2 text-sm font-semibold text-[#1F291E]">
-                          <Clock className="h-4 w-4 text-[#547C50]" />
+                        <p className="flex items-center gap-2 text-sm font-semibold text-[#1D2722]">
+                          <Clock className="h-4 w-4 text-[#5B6D56]" />
                           <span>{slot.label}</span>
                         </p>
-                        <p className="mt-1 text-xs text-[#4D594B]">
+                        <p className="mt-1 text-xs text-[#4A5750]">
                           Your local time ({visitorTz}):{" "}
-                          <strong className="text-[#2E5228]">
+                          <strong className="text-[#263B32]">
                             {getLocalEquivalent(slot.startIst, slot.endIst)}
                           </strong>
                         </p>
@@ -482,17 +482,17 @@ export function WellnessCoachingClient({
                   onClick={() => setGroupDuration(1)}
                   className={`rounded-3xl border p-5 text-left transition-all ${
                     groupDuration === 1
-                      ? "border-[#547C50] bg-[#FFFDF8] ring-2 ring-[#547C50]/25"
-                      : "border-[#547C50]/18 bg-[#FFFDF8]"
+                      ? "border-[#82927A] bg-[#FFFEFA] ring-2 ring-[#82927A]/25"
+                      : "border-[#82927A]/18 bg-[#FFFEFA]"
                   }`}
                 >
-                  <p className="text-xs font-semibold uppercase text-[#547C50]">
+                  <p className="text-xs font-semibold uppercase text-[#5B6D56]">
                     1 Month
                   </p>
-                  <p className="font-display mt-2 text-3xl font-semibold text-[#2E5228]">
+                  <p className="font-display mt-2 text-3xl font-semibold text-[#263B32]">
                     {formatFixedPrice(group1m, intlMarket.currency)}
                   </p>
-                  <p className="mt-1 text-[11px] text-[#4D594B]">
+                  <p className="mt-1 text-[11px] text-[#4A5750]">
                     {intlMarket.label} • {intlMarket.currency}
                   </p>
                 </button>
@@ -502,17 +502,17 @@ export function WellnessCoachingClient({
                   onClick={() => setGroupDuration(3)}
                   className={`rounded-3xl border p-5 text-left transition-all ${
                     groupDuration === 3
-                      ? "border-[#547C50] bg-[#FFFDF8] ring-2 ring-[#547C50]/25"
-                      : "border-[#547C50]/18 bg-[#FFFDF8]"
+                      ? "border-[#82927A] bg-[#FFFEFA] ring-2 ring-[#82927A]/25"
+                      : "border-[#82927A]/18 bg-[#FFFEFA]"
                   }`}
                 >
-                  <p className="text-xs font-semibold uppercase text-[#547C50]">
+                  <p className="text-xs font-semibold uppercase text-[#5B6D56]">
                     3 Months
                   </p>
-                  <p className="font-display mt-2 text-3xl font-semibold text-[#2E5228]">
+                  <p className="font-display mt-2 text-3xl font-semibold text-[#263B32]">
                     {formatFixedPrice(group3m, intlMarket.currency)}
                   </p>
-                  <p className="mt-1 text-[11px] text-[#4D594B]">
+                  <p className="mt-1 text-[11px] text-[#4A5750]">
                     {intlMarket.label} • {intlMarket.currency}
                   </p>
                 </button>
@@ -520,8 +520,8 @@ export function WellnessCoachingClient({
             </div>
 
             {/* International Group Registration Form */}
-            <div className="rounded-3xl border border-[#547C50]/20 bg-[#FFFDF8] p-7 lg:col-span-7">
-              <h3 className="font-display text-2xl font-semibold text-[#1F291E]">
+            <div className="rounded-3xl border border-[#82927A]/20 bg-[#FFFEFA] p-7 lg:col-span-7">
+              <h3 className="font-display text-2xl font-semibold text-[#1D2722]">
                 Join International Live Online Group Yoga (
                 {formatFixedPrice(
                   groupDuration === 1 ? group1m : group3m,
@@ -529,24 +529,24 @@ export function WellnessCoachingClient({
                 )}{" "}
                 {intlMarket.currency})
               </h3>
-              <p className="mt-1 text-xs text-[#4D594B]">
+              <p className="mt-1 text-xs text-[#4A5750]">
                 Live online classes follow the fixed IST schedule selected on
                 the left.
               </p>
 
               {groupConfirmed ? (
-                <div className="mt-6 rounded-2xl border border-[#547C50]/25 bg-[#F6EFE2] p-6 text-center space-y-2">
-                  <CheckCircle2 className="mx-auto h-10 w-10 text-[#2E5228]" />
-                  <p className="font-display text-2xl font-semibold text-[#2E5228]">
+                <div className="mt-6 rounded-2xl border border-[#82927A]/25 bg-[#EDE8DD] p-6 text-center space-y-2">
+                  <CheckCircle2 className="mx-auto h-10 w-10 text-[#263B32]" />
+                  <p className="font-display text-2xl font-semibold text-[#263B32]">
                     Group Yoga Membership Confirmed!
                   </p>
-                  <p className="text-xs text-[#4D594B]">
+                  <p className="text-xs text-[#4A5750]">
                     Ref: <strong>{groupConfirmed.registrationRef}</strong> •
                     Payment ID: <code>{groupConfirmed.paymentId}</code>
                   </p>
                 </div>
               ) : groupOrder && groupOrder.mode === "preview" ? (
-                <div className="mt-6 space-y-3 rounded-2xl border border-[#C8A870] bg-[#FCF8F0] p-5">
+                <div className="mt-6 space-y-3 rounded-2xl border border-[#B69B65] bg-[#F8F6F0] p-5">
                   <p className="text-xs font-semibold text-[#7A5E2A]">
                     Preview Checkout Mode
                   </p>
@@ -562,7 +562,7 @@ export function WellnessCoachingClient({
                         previewMode: true,
                       })
                     }
-                    className="rounded-full bg-[#547C50] px-6 py-2.5 text-sm font-semibold text-[#FCF8F0]"
+                    className="rounded-full bg-[#263B32] px-6 py-2.5 text-sm font-semibold text-[#F8F6F0]"
                   >
                     Simulate Verified Group Payment
                   </button>
@@ -581,7 +581,7 @@ export function WellnessCoachingClient({
                       placeholder="Full Name *"
                       value={groupName}
                       onChange={(e) => setGroupName(e.target.value)}
-                      className="rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                      className="rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                     />
                     <input
                       required
@@ -589,7 +589,7 @@ export function WellnessCoachingClient({
                       placeholder="Email Address *"
                       value={groupEmail}
                       onChange={(e) => setGroupEmail(e.target.value)}
-                      className="rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                      className="rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                     />
                     <input
                       required
@@ -597,19 +597,19 @@ export function WellnessCoachingClient({
                       placeholder={`WhatsApp (${intlMarket.dialCode} ...)`}
                       value={groupPhone}
                       onChange={(e) => setGroupPhone(e.target.value)}
-                      className="rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                      className="rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                     />
                     <input
                       placeholder={`City (${intlMarket.countryName})`}
                       value={groupCity}
                       onChange={(e) => setGroupCity(e.target.value)}
-                      className="rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                      className="rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={groupBusy}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-7 py-3 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#263B32] px-7 py-3 text-sm font-semibold text-[#F8F6F0] hover:bg-[#263B32]"
                   >
                     {groupBusy && <Loader2 className="h-4 w-4 animate-spin" />}
                     <span>

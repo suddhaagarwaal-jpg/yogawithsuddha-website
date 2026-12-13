@@ -152,7 +152,7 @@ export function IndiaYogaClassesClient({
               email: email.trim(),
               contact: phone.trim(),
             },
-            theme: { color: "#547C50" },
+            theme: { color: "#82927A" },
             handler: async (resp) => {
               await verifyPayment({
                 registrationId: data.registrationId,
@@ -203,17 +203,17 @@ export function IndiaYogaClassesClient({
   };
 
   return (
-    <div className="bg-[#FCF8F0] py-16 sm:py-20">
+    <div className="bg-[#F8F6F0] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#547C50]/25 bg-[#F6EFE2] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#547C50]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#82927A]/25 bg-[#EDE8DD] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B6D56]">
             <Sparkles className="h-3.5 w-3.5" />
             <span>India Group Yoga • INR Pricing</span>
           </span>
-          <h1 className="font-display mt-4 text-4xl font-semibold text-[#1F291E] sm:text-5xl">
+          <h1 className="font-display mt-4 text-4xl font-semibold text-[#1D2722] sm:text-5xl">
             India Online &amp; Studio Group Yoga Classes
           </h1>
-          <p className="mt-3 text-base text-[#4D594B] sm:text-lg">
+          <p className="mt-3 text-base text-[#4A5750] sm:text-lg">
             Daily 60-minute guided yoga and pranayama batches in Indian Standard
             Time—with clear unisex and women-only batch options.
           </p>
@@ -229,20 +229,20 @@ export function IndiaYogaClassesClient({
                 onClick={() => setSelectedBatchId(batch.id)}
                 className={`cursor-pointer rounded-[2rem] border p-7 transition-all ${
                   active
-                    ? "border-[#547C50] bg-[#FFFDF8] ring-2 ring-[#547C50]/25 shadow-lg"
-                    : "border-[#547C50]/18 bg-[#FFFDF8] hover:border-[#547C50]/45"
+                    ? "border-[#82927A] bg-[#FFFEFA] ring-2 ring-[#82927A]/25 shadow-lg"
+                    : "border-[#82927A]/18 bg-[#FFFEFA] hover:border-[#82927A]/45"
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F6EFE2] px-3.5 py-1 text-xs font-semibold text-[#2E5228]">
-                    <Clock className="h-3.5 w-3.5 text-[#547C50]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EDE8DD] px-3.5 py-1 text-xs font-semibold text-[#263B32]">
+                    <Clock className="h-3.5 w-3.5 text-[#5B6D56]" />
                     <span>{batch.timeIst}</span>
                   </span>
                   <span
                     className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
                       batch.genderRestriction === "FEMALE_ONLY"
-                        ? "bg-[#EAD9BA]/55 text-[#5E4416]"
-                        : "bg-[#547C50]/12 text-[#2E5228]"
+                        ? "bg-[#E2D4B7]/55 text-[#5E4416]"
+                        : "bg-[#82927A]/12 text-[#263B32]"
                     }`}
                   >
                     <Users className="h-3.5 w-3.5" />
@@ -254,38 +254,38 @@ export function IndiaYogaClassesClient({
                   </span>
                 </div>
 
-                <h2 className="font-display mt-4 text-2xl font-semibold text-[#1F291E]">
+                <h2 className="font-display mt-4 text-2xl font-semibold text-[#1D2722]">
                   {batch.title}
                 </h2>
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-[#4D594B]">
-                  <MapPin className="h-3.5 w-3.5 text-[#547C50]" />
+                <p className="mt-1 flex items-center gap-1.5 text-xs text-[#4A5750]">
+                  <MapPin className="h-3.5 w-3.5 text-[#5B6D56]" />
                   <span>{batch.locationLabel}</span>
                 </p>
 
                 <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-[#547C50]/15 bg-[#FCF8F0] p-4">
-                    <p className="text-xs font-semibold uppercase text-[#547C50]">
+                  <div className="rounded-2xl border border-[#82927A]/15 bg-[#F8F6F0] p-4">
+                    <p className="text-xs font-semibold uppercase text-[#5B6D56]">
                       Offline Studio
                     </p>
-                    <p className="mt-2 text-sm text-[#1F291E]">
+                    <p className="mt-2 text-sm text-[#1D2722]">
                       1 Month:{" "}
-                      <strong className="text-[#2E5228]">
+                      <strong className="text-[#263B32]">
                         {formatFixedPrice(batch.offlineOneMonthInrMinor, "INR")}
                       </strong>
                     </p>
-                    <p className="mt-1 text-sm text-[#1F291E]">
+                    <p className="mt-1 text-sm text-[#1D2722]">
                       3 Months:{" "}
-                      <strong className="text-[#2E5228]">
+                      <strong className="text-[#263B32]">
                         {formatFixedPrice(batch.offlineThreeMonthsInrMinor, "INR")}
                       </strong>
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-[#547C50]/15 bg-[#FCF8F0] p-4">
-                    <p className="text-xs font-semibold uppercase text-[#547C50]">
+                  <div className="rounded-2xl border border-[#82927A]/15 bg-[#F8F6F0] p-4">
+                    <p className="text-xs font-semibold uppercase text-[#5B6D56]">
                       Online Live Zoom
                     </p>
-                    <p className="mt-2 text-xs text-[#4D594B]">
+                    <p className="mt-2 text-xs text-[#4A5750]">
                       {batch.onlineOneMonthAvailable
                         ? `1 Month: ${formatFixedPrice(
                             batch.onlineOneMonthInrMinor ?? 0,
@@ -293,9 +293,9 @@ export function IndiaYogaClassesClient({
                           )}`
                         : "1 Month: Not available online"}
                     </p>
-                    <p className="mt-1 text-sm text-[#1F291E]">
+                    <p className="mt-1 text-sm text-[#1D2722]">
                       3 Months:{" "}
-                      <strong className="text-[#2E5228]">
+                      <strong className="text-[#263B32]">
                         {formatFixedPrice(batch.onlineThreeMonthsInrMinor, "INR")}
                       </strong>
                     </p>
@@ -307,28 +307,28 @@ export function IndiaYogaClassesClient({
         </div>
 
         {/* Registration & Enrolment Form */}
-        <section className="mt-12 rounded-[2rem] border border-[#547C50]/25 bg-[#FFFDF8] p-7 shadow-xl sm:p-10">
-          <h2 className="font-display text-3xl font-semibold text-[#1F291E]">
+        <section className="mt-12 rounded-[2rem] border border-[#82927A]/25 bg-[#FFFEFA] p-7 shadow-xl sm:p-10">
+          <h2 className="font-display text-3xl font-semibold text-[#1D2722]">
             Register for India Group Yoga
           </h2>
 
           {confirmed ? (
-            <div className="mt-6 rounded-2xl border border-[#547C50]/25 bg-[#F6EFE2] p-6 text-center space-y-2">
-              <CheckCircle2 className="mx-auto h-10 w-10 text-[#2E5228]" />
-              <p className="font-display text-2xl font-semibold text-[#2E5228]">
+            <div className="mt-6 rounded-2xl border border-[#82927A]/25 bg-[#EDE8DD] p-6 text-center space-y-2">
+              <CheckCircle2 className="mx-auto h-10 w-10 text-[#263B32]" />
+              <p className="font-display text-2xl font-semibold text-[#263B32]">
                 Registration Confirmed!
               </p>
-              <p className="text-sm text-[#4D594B]">
+              <p className="text-sm text-[#4A5750]">
                 Reference: <strong>{confirmed.registrationRef}</strong> •
                 Payment ID: <code>{confirmed.paymentId}</code>
               </p>
             </div>
           ) : orderState && orderState.mode === "preview" ? (
-            <div className="mt-6 space-y-3 rounded-2xl border border-[#C8A870] bg-[#FCF8F0] p-6">
+            <div className="mt-6 space-y-3 rounded-2xl border border-[#B69B65] bg-[#F8F6F0] p-6">
               <p className="text-xs font-semibold uppercase text-[#7A5E2A]">
                 Preview Checkout Mode
               </p>
-              <p className="text-sm text-[#4D594B]">
+              <p className="text-sm text-[#4A5750]">
                 Order <code>{orderState.razorpayOrderId}</code> ready for{" "}
                 <strong>
                   {formatFixedPrice(orderState.amountMinor, "INR")}
@@ -347,7 +347,7 @@ export function IndiaYogaClassesClient({
                     previewMode: true,
                   });
                 }}
-                className="rounded-full bg-[#547C50] px-6 py-3 text-sm font-semibold text-[#FCF8F0]"
+                className="rounded-full bg-[#263B32] px-6 py-3 text-sm font-semibold text-[#F8F6F0]"
               >
                 Simulate Verified INR Payment
               </button>
@@ -374,13 +374,13 @@ export function IndiaYogaClassesClient({
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     Batch Timing
                   </label>
                   <select
                     value={selectedBatchId}
                     onChange={(e) => setSelectedBatchId(e.target.value)}
-                    className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                   >
                     {activeBatches.map((b) => (
                       <option key={b.id} value={b.id}>
@@ -395,7 +395,7 @@ export function IndiaYogaClassesClient({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     Mode
                   </label>
                   <select
@@ -403,7 +403,7 @@ export function IndiaYogaClassesClient({
                     onChange={(e) =>
                       handleModeChange(e.target.value as "OFFLINE" | "ONLINE")
                     }
-                    className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                   >
                     <option value="OFFLINE">Offline Studio</option>
                     <option value="ONLINE">Online Live Zoom</option>
@@ -411,7 +411,7 @@ export function IndiaYogaClassesClient({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     Membership Duration
                   </label>
                   <select
@@ -419,7 +419,7 @@ export function IndiaYogaClassesClient({
                     onChange={(e) =>
                       setDurationMonths(Number(e.target.value) as 1 | 3)
                     }
-                    className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                   >
                     <option
                       value={1}
@@ -451,7 +451,7 @@ export function IndiaYogaClassesClient({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     Participant Gender *
                   </label>
                   <select
@@ -461,7 +461,7 @@ export function IndiaYogaClassesClient({
                         e.target.value as "FEMALE" | "MALE" | "OTHER"
                       )
                     }
-                    className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                   >
                     <option value="FEMALE">Female</option>
                     <option value="MALE">Male</option>
@@ -470,19 +470,19 @@ export function IndiaYogaClassesClient({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     Full Name *
                   </label>
                   <input
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     Email *
                   </label>
                   <input
@@ -490,12 +490,12 @@ export function IndiaYogaClassesClient({
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     WhatsApp / Mobile *
                   </label>
                   <input
@@ -504,29 +504,29 @@ export function IndiaYogaClassesClient({
                     placeholder="+91 ..."
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     City *
                   </label>
                   <input
                     required
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#547C50]/12 pt-5">
-                <div className="flex items-center gap-2 text-xs text-[#4D594B]">
-                  <ShieldCheck className="h-4 w-4 text-[#547C50]" />
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#82927A]/12 pt-5">
+                <div className="flex items-center gap-2 text-xs text-[#4A5750]">
+                  <ShieldCheck className="h-4 w-4 text-[#5B6D56]" />
                   <span>
                     Total:{" "}
-                    <strong className="text-base text-[#2E5228]">
+                    <strong className="text-base text-[#263B32]">
                       {formatFixedPrice(currentFeeInrMinor, "INR")}
                     </strong>
                   </span>
@@ -536,7 +536,7 @@ export function IndiaYogaClassesClient({
                   disabled={
                     submitting || isFemaleOnlyMismatch || isOnlineOneMonthBlocked
                   }
-                  className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-8 py-3.5 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228] disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#263B32] px-8 py-3.5 text-sm font-semibold text-[#F8F6F0] hover:bg-[#263B32] disabled:opacity-50"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>

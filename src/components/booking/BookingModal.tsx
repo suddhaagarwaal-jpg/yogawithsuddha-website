@@ -240,7 +240,7 @@ export function BookingModal({
             email: email.trim(),
             contact: `${whatsappCode}${whatsappNumber.replace(/\D/g, "")}`,
           },
-          theme: { color: "#547C50" },
+          theme: { color: "#82927A" },
           handler: async (resp) => {
             await verifyPaymentOnServer({
               bookingId: data.bookingId,
@@ -315,20 +315,20 @@ export function BookingModal({
         role="dialog"
         aria-modal="true"
         aria-label="Enrol in 20-Hour Personal Wellness Coaching"
-        className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E3B1A]/65 p-3 backdrop-blur-sm sm:p-6"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-[#1B2B24]/65 p-3 backdrop-blur-sm sm:p-6"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 12 }}
-          className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-[2rem] border border-[#547C50]/25 bg-[#FCF8F0] shadow-2xl"
+          className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-[2rem] border border-[#82927A]/25 bg-[#F8F6F0] shadow-2xl"
         >
-          <div className="flex items-center justify-between border-b border-[#547C50]/15 bg-[#F6EFE2] px-6 py-4">
+          <div className="flex items-center justify-between border-b border-[#82927A]/15 bg-[#EDE8DD] px-6 py-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#547C50]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5B6D56]">
                 Step {step} of 5 • {privateConfig.totalSessions} Private Sessions ({privateConfig.weeksDuration} Weeks)
               </p>
-              <h3 className="font-display text-2xl font-semibold text-[#1F291E]">
+              <h3 className="font-display text-2xl font-semibold text-[#1D2722]">
                 {step === 1 && "Select Your Country"}
                 {step === 2 && "Your Personal Details"}
                 {step === 3 && "Review Enrolment & Trial Credit"}
@@ -340,7 +340,7 @@ export function BookingModal({
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="rounded-full p-2 text-[#4D594B] hover:bg-[#FCF8F0]"
+              className="rounded-full p-2 text-[#4A5750] hover:bg-[#F8F6F0]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -356,18 +356,18 @@ export function BookingModal({
 
             {step === 1 && (
               <div className="space-y-4">
-                <div className="rounded-2xl border border-[#547C50]/18 bg-[#FFFDF8] p-5">
-                  <p className="font-semibold text-[#1F291E]">
+                <div className="rounded-2xl border border-[#82927A]/18 bg-[#FFFEFA] p-5">
+                  <p className="font-semibold text-[#1D2722]">
                     {privateConfig.title}
                   </p>
-                  <p className="mt-1 text-xs text-[#4D594B]">
+                  <p className="mt-1 text-xs text-[#4A5750]">
                     {privateConfig.scheduleSummary} • {privateConfig.totalSessions}{" "}
                     individual {privateConfig.sessionDurationMin}-minute online
                     sessions
                   </p>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-2">
                     Select Your Country (Fixed Introductory Launch Price)
                   </label>
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -381,19 +381,19 @@ export function BookingModal({
                           onClick={() => handleMarketChange(m.code)}
                           className={`flex items-center justify-between rounded-2xl border p-4 text-left ${
                             active
-                              ? "border-[#547C50] bg-[#FFFDF8] ring-2 ring-[#547C50]/25"
-                              : "border-[#547C50]/18 bg-[#FFFDF8]/70 hover:border-[#547C50]/45"
+                              ? "border-[#82927A] bg-[#FFFEFA] ring-2 ring-[#82927A]/25"
+                              : "border-[#82927A]/18 bg-[#FFFEFA]/70 hover:border-[#82927A]/45"
                           }`}
                         >
                           <div>
-                            <p className="font-semibold text-[#1F291E]">
+                            <p className="font-semibold text-[#1D2722]">
                               {m.label}
                             </p>
-                            <p className="text-[11px] text-[#4D594B]">
+                            <p className="text-[11px] text-[#4A5750]">
                               {m.currency}
                             </p>
                           </div>
-                          <p className="font-display text-2xl font-semibold text-[#2E5228]">
+                          <p className="font-display text-2xl font-semibold text-[#263B32]">
                             {formatFixedPrice(amt, m.currency)}
                           </p>
                         </button>
@@ -407,18 +407,18 @@ export function BookingModal({
             {step === 2 && (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     Full Name *
                   </label>
                   <input
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     Email Address * (Used to check 7-day Trial Fee Credit)
                   </label>
                   <input
@@ -427,11 +427,11 @@ export function BookingModal({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter the email used for your trial session, if applicable"
-                    className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm"
                   />
                   {creditInfo.eligibleForCredit && (
-                    <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#2E5228]">
-                      <Sparkles className="h-3.5 w-3.5 text-[#547C50]" />
+                    <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#263B32]">
+                      <Sparkles className="h-3.5 w-3.5 text-[#5B6D56]" />
                       <span>
                         Trial credit verified ({creditInfo.trialReference}):{" "}
                         {formatFixedPrice(
@@ -445,45 +445,45 @@ export function BookingModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     WhatsApp Number *
                   </label>
                   <div className="flex gap-2">
                     <input
                       value={whatsappCode}
                       onChange={(e) => setWhatsappCode(e.target.value)}
-                      className="w-20 rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-3 py-2.5 text-sm"
+                      className="w-20 rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-3 py-2.5 text-sm"
                     />
                     <input
                       value={whatsappNumber}
                       onChange={(e) => setWhatsappNumber(e.target.value)}
-                      className="flex-1 rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm"
+                      className="flex-1 rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     Your Timezone
                   </label>
                   <div className="relative flex items-center">
-                    <Globe className="absolute left-3 h-4 w-4 text-[#547C50]" />
+                    <Globe className="absolute left-3 h-4 w-4 text-[#5B6D56]" />
                     <input
                       value={clientTimezone}
                       onChange={(e) => setClientTimezone(e.target.value)}
-                      className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] pl-9 pr-3 py-2.5 text-sm"
+                      className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] pl-9 pr-3 py-2.5 text-sm"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     Preferred Session Window
                   </label>
                   <select
                     value={preferredTime}
                     onChange={(e) => setPreferredTime(e.target.value)}
-                    className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-3 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-3 py-2.5 text-sm"
                   >
                     {TIME_WINDOWS.map((t) => (
                       <option key={t} value={t}>
@@ -494,66 +494,66 @@ export function BookingModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     Preferred Start Date (Mon–Fri)
                   </label>
                   <div className="relative flex items-center">
-                    <Calendar className="absolute left-3 h-4 w-4 text-[#547C50] pointer-events-none" />
+                    <Calendar className="absolute left-3 h-4 w-4 text-[#5B6D56] pointer-events-none" />
                     <input
                       type="date"
                       value={preferredStartDate}
                       onChange={(e) => setPreferredStartDate(e.target.value)}
-                      className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] pl-9 pr-3 py-2.5 text-sm"
+                      className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] pl-9 pr-3 py-2.5 text-sm"
                     />
                   </div>
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold uppercase text-[#4D594B] mb-1">
+                  <label className="block text-xs font-semibold uppercase text-[#4A5750] mb-1">
                     Wellness Goals (Optional)
                   </label>
                   <textarea
                     rows={2}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full rounded-xl border border-[#547C50]/25 bg-[#FFFDF8] px-4 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-[#82927A]/25 bg-[#FFFEFA] px-4 py-2.5 text-sm"
                   />
                 </div>
               </div>
             )}
 
             {step === 3 && (
-              <div className="rounded-2xl border border-[#547C50]/20 bg-[#FFFDF8] p-5 text-sm space-y-2.5">
+              <div className="rounded-2xl border border-[#82927A]/20 bg-[#FFFEFA] p-5 text-sm space-y-2.5">
                 <div className="flex justify-between">
-                  <span className="text-[#4D594B]">Programme</span>
-                  <strong className="text-[#1F291E]">
+                  <span className="text-[#4A5750]">Programme</span>
+                  <strong className="text-[#1D2722]">
                     {privateConfig.title}
                   </strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#4D594B]">Structure</span>
+                  <span className="text-[#4A5750]">Structure</span>
                   <span>
                     {privateConfig.totalSessions} ×{" "}
                     {privateConfig.sessionDurationMin} min ({privateConfig.weeksDuration} weeks, Mon–Fri)
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#4D594B]">Launch Fee ({market.currency})</span>
+                  <span className="text-[#4A5750]">Launch Fee ({market.currency})</span>
                   <span>{formatFixedPrice(basePriceMinor, market.currency)}</span>
                 </div>
                 {appliedCreditMinor > 0 && (
-                  <div className="flex justify-between font-semibold text-[#2E5228]">
+                  <div className="flex justify-between font-semibold text-[#263B32]">
                     <span>7-Day Trial Fee Credit ({creditInfo.trialReference})</span>
                     <span>
                       -{formatFixedPrice(appliedCreditMinor, market.currency)}
                     </span>
                   </div>
                 )}
-                <div className="flex justify-between border-t border-[#547C50]/15 pt-3 items-baseline">
+                <div className="flex justify-between border-t border-[#82927A]/15 pt-3 items-baseline">
                   <strong>Net Payable</strong>
-                  <span className="font-display text-3xl font-semibold text-[#2E5228]">
+                  <span className="font-display text-3xl font-semibold text-[#263B32]">
                     {formatFixedPrice(finalPriceMinor, market.currency)}{" "}
-                    <span className="text-xs font-sans font-normal text-[#4D594B]">
+                    <span className="text-xs font-sans font-normal text-[#4A5750]">
                       {market.currency}
                     </span>
                   </span>
@@ -565,27 +565,27 @@ export function BookingModal({
               <div className="space-y-4">
                 {orderInfo.mode === "live" ? (
                   <div className="text-center py-4 space-y-3">
-                    <CreditCard className="mx-auto h-10 w-10 text-[#547C50]" />
+                    <CreditCard className="mx-auto h-10 w-10 text-[#5B6D56]" />
                     <p className="font-display text-2xl font-semibold">
                       Complete Payment via Razorpay
                     </p>
-                    <p className="text-xs text-[#4D594B]">
+                    <p className="text-xs text-[#4A5750]">
                       Booking Ref: {orderInfo.bookingReference}
                     </p>
                     <button
                       type="button"
                       onClick={handleCreateOrderAndProceed}
-                      className="rounded-full bg-[#547C50] px-6 py-3 text-sm font-semibold text-[#FCF8F0]"
+                      className="rounded-full bg-[#263B32] px-6 py-3 text-sm font-semibold text-[#F8F6F0]"
                     >
                       Re-open Razorpay Checkout
                     </button>
                   </div>
                 ) : (
-                  <div className="rounded-2xl border border-[#C8A870]/60 bg-[#FFFDF8] p-6 space-y-4">
+                  <div className="rounded-2xl border border-[#B69B65]/60 bg-[#FFFEFA] p-6 space-y-4">
                     <p className="text-xs font-semibold uppercase text-[#7A5E2A]">
                       Preview Checkout Mode
                     </p>
-                    <p className="text-sm text-[#4D594B]">
+                    <p className="text-sm text-[#4A5750]">
                       Order <code>{orderInfo.razorpayOrderId}</code> for{" "}
                       <strong>
                         {formatFixedPrice(
@@ -608,7 +608,7 @@ export function BookingModal({
                           previewMode: true,
                         })
                       }
-                      className="rounded-full bg-[#547C50] px-6 py-3 text-sm font-semibold text-[#FCF8F0]"
+                      className="rounded-full bg-[#263B32] px-6 py-3 text-sm font-semibold text-[#F8F6F0]"
                     >
                       {submitting
                         ? "Verifying..."
@@ -621,11 +621,11 @@ export function BookingModal({
 
             {step === 5 && confirmation && (
               <div className="py-4 text-center space-y-3">
-                <CheckCircle2 className="mx-auto h-12 w-12 text-[#2E5228]" />
-                <h4 className="font-display text-3xl font-semibold text-[#2E5228]">
+                <CheckCircle2 className="mx-auto h-12 w-12 text-[#263B32]" />
+                <h4 className="font-display text-3xl font-semibold text-[#263B32]">
                   Welcome to Your 20-Hour Programme!
                 </h4>
-                <p className="text-sm text-[#4D594B]">
+                <p className="text-sm text-[#4A5750]">
                   Reference: <strong>{confirmation.bookingReference}</strong> •
                   Payment ID: <code>{confirmation.razorpayPaymentId}</code>
                 </p>
@@ -633,19 +633,19 @@ export function BookingModal({
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-[#547C50]/15 bg-[#F6EFE2] px-6 py-4">
+          <div className="flex items-center justify-between border-t border-[#82927A]/15 bg-[#EDE8DD] px-6 py-4">
             {step > 1 && step < 4 ? (
               <button
                 type="button"
                 onClick={() => setStep((s) => (s - 1) as Step)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#547C50]/30 px-4 py-2 text-xs font-semibold text-[#2E5228]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#82927A]/30 px-4 py-2 text-xs font-semibold text-[#263B32]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back</span>
               </button>
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-xs text-[#4D594B]">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#547C50]" />
+              <span className="inline-flex items-center gap-1.5 text-xs text-[#4A5750]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#5B6D56]" />
                 <span>Server-Verified Payment</span>
               </span>
             )}
@@ -654,7 +654,7 @@ export function BookingModal({
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-6 py-2.5 text-sm font-semibold text-[#FCF8F0]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#263B32] px-6 py-2.5 text-sm font-semibold text-[#F8F6F0]"
               >
                 <span>Continue</span>
                 <ArrowRight className="h-4 w-4" />
@@ -677,7 +677,7 @@ export function BookingModal({
                   setErrorMsg(null);
                   setStep(3);
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-6 py-2.5 text-sm font-semibold text-[#FCF8F0]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#263B32] px-6 py-2.5 text-sm font-semibold text-[#F8F6F0]"
               >
                 <span>Review</span>
                 <ArrowRight className="h-4 w-4" />
@@ -688,7 +688,7 @@ export function BookingModal({
                 type="button"
                 disabled={submitting}
                 onClick={handleCreateOrderAndProceed}
-                className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-6 py-2.5 text-sm font-semibold text-[#FCF8F0]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#263B32] px-6 py-2.5 text-sm font-semibold text-[#F8F6F0]"
               >
                 {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>Proceed to Checkout</span>
@@ -698,7 +698,7 @@ export function BookingModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full bg-[#547C50] px-7 py-2.5 text-sm font-semibold text-[#FCF8F0]"
+                className="rounded-full bg-[#263B32] px-7 py-2.5 text-sm font-semibold text-[#F8F6F0]"
               >
                 Done
               </button>

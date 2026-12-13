@@ -14,16 +14,18 @@ function getSessionSecret(): string {
   );
 }
 
-export function getConfiguredAdminPassword(): string {
-  return process.env.ADMIN_PASSWORD || "SuddhaAdmin@2026";
+export function getConfiguredAdminPassword(): string | null {
+  const pw = process.env.ADMIN_PASSWORD?.trim();
+  return pw && pw.length > 0 ? pw : null;
 }
 
 export function getConfiguredStaffPassword(): string | null {
-  return process.env.ADMIN_STAFF_PASSWORD || null;
+  const pw = process.env.ADMIN_STAFF_PASSWORD?.trim();
+  return pw && pw.length > 0 ? pw : null;
 }
 
-export function isUsingDefaultAdminPassword(): boolean {
-  return !process.env.ADMIN_PASSWORD;
+export function isAdminPasswordConfigured(): boolean {
+  return Boolean(getConfiguredAdminPassword() || getConfiguredStaffPassword());
 }
 
 function safeEqual(aStr: string, bStr: string): boolean {
@@ -36,7 +38,8 @@ function safeEqual(aStr: string, bStr: string): boolean {
 export function authenticateAdminRole(
   candidate: string
 ): AdminSessionRole | null {
-  if (safeEqual(candidate, getConfiguredAdminPassword())) {
+  const adminPw = getConfiguredAdminPassword();
+  if (adminPw && safeEqual(candidate, adminPw)) {
     return "SUPER_ADMIN";
   }
   const staffPw = getConfiguredStaffPassword();

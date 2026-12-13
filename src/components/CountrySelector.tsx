@@ -20,11 +20,11 @@ export function CountrySelector({
 }: CountrySelectorProps) {
   return (
     <div
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#547C50]/25 bg-[#FFFDF8] ${
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#82927A]/30 bg-[#FFFEFA] ${
         compact ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm"
       }`}
     >
-      <Globe2 className="h-3.5 w-3.5 shrink-0 text-[#547C50]" />
+      <Globe2 className="h-3.5 w-3.5 shrink-0 text-[#82927A]" />
       <label htmlFor="market-country-select" className="sr-only">
         Select your country for pricing
       </label>
@@ -32,7 +32,7 @@ export function CountrySelector({
         id="market-country-select"
         value={value}
         onChange={(e) => onChange(e.target.value as MarketCountryCode)}
-        className="bg-transparent font-semibold text-[#2E5228] focus:outline-none cursor-pointer"
+        className="bg-transparent font-semibold text-[#263B32] focus:outline-none cursor-pointer"
       >
         {MARKET_COUNTRY_LIST.map((m) => (
           <option key={m.code} value={m.code}>
@@ -41,7 +41,7 @@ export function CountrySelector({
         ))}
       </select>
       {!compact && (
-        <span className="hidden text-xs text-[#4D594B] sm:inline">
+        <span className="hidden text-xs text-[#4A5750] sm:inline">
           • Showing {MARKET_COUNTRIES[value].currency} pricing
         </span>
       )}

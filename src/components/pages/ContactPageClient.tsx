@@ -62,53 +62,53 @@ export function ContactPageClient() {
   };
 
   return (
-    <div className="bg-[#FCF8F0] py-16 sm:py-24">
+    <div className="bg-[#F8F6F0] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-6">
-            <span className="inline-block rounded-full border border-[#547C50]/25 bg-[#F6EFE2] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#547C50]">
+            <span className="inline-block rounded-full border border-[#82927A]/25 bg-[#EDE8DD] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B6D56]">
               Connect Worldwide
             </span>
-            <h1 className="font-display text-4xl font-semibold text-[#1F291E] sm:text-5xl">
+            <h1 className="font-display text-4xl font-semibold text-[#1D2722] sm:text-5xl">
               Begin a Conversation with Sudha
             </h1>
-            <p className="text-base leading-relaxed text-[#4D594B]">
+            <p className="text-base leading-relaxed text-[#4A5750]">
               Whether you are in the USA, UK, Australia, UAE or India—book a
               timezone-aware Free Discovery Call or send an enquiry about
               coaching, workshops or yoga classes.
             </p>
 
-            <div className="rounded-3xl border border-[#547C50]/20 bg-[#F6EFE2] p-6 space-y-4">
-              <h2 className="font-display text-2xl font-semibold text-[#1F291E]">
+            <div className="rounded-3xl border border-[#82927A]/20 bg-[#EDE8DD] p-6 space-y-4">
+              <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
                 Prefer a Live Video Discovery Call?
               </h2>
-              <p className="text-sm text-[#4D594B]">
+              <p className="text-sm text-[#4A5750]">
                 Select a convenient time window in your local timezone.
               </p>
               <button
                 type="button"
                 onClick={() => openDiscoveryCall()}
-                className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-6 py-3 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#263B32] px-6 py-3 text-sm font-semibold text-[#F8F6F0] hover:bg-[#263B32]"
               >
                 <Calendar className="h-4 w-4" />
                 <span>Book a Discovery Call</span>
               </button>
             </div>
 
-            <div className="rounded-3xl border border-[#547C50]/15 bg-[#FFFDF8] p-6 text-sm text-[#4D594B] space-y-2">
-              <p className="flex items-center gap-2 font-semibold text-[#1F291E]">
-                <Mail className="h-4 w-4 text-[#547C50]" />
+            <div className="rounded-3xl border border-[#82927A]/15 bg-[#FFFEFA] p-6 text-sm text-[#4A5750] space-y-2">
+              <p className="flex items-center gap-2 font-semibold text-[#1D2722]">
+                <Mail className="h-4 w-4 text-[#5B6D56]" />
                 <a href={`mailto:${BRAND_CONTACT.email}`} className="hover:underline">
                   {BRAND_CONTACT.email}
                 </a>
               </p>
-              <p className="flex items-center gap-2 text-xs text-[#4D594B]">
-                <Mail className="h-3.5 w-3.5 text-[#547C50]" />
+              <p className="flex items-center gap-2 text-xs text-[#4A5750]">
+                <Mail className="h-3.5 w-3.5 text-[#5B6D56]" />
                 <a href={`mailto:${BRAND_CONTACT.secondaryEmail}`} className="hover:underline">
                   {BRAND_CONTACT.secondaryEmail}
                 </a>
               </p>
-              <p className="text-xs font-medium text-[#2E5228]">
+              <p className="text-xs font-medium text-[#263B32]">
                 WhatsApp:{" "}
                 <a
                   href={BRAND_CONTACT.whatsappHref}
@@ -125,7 +125,7 @@ export function ContactPageClient() {
                   href={BRAND_CONTACT.youtubeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#2E5228] underline"
+                  className="text-[#263B32] underline"
                 >
                   {BRAND_CONTACT.youtubeHandle}
                 </a>
@@ -134,18 +134,18 @@ export function ContactPageClient() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-[2rem] border border-[#547C50]/22 bg-[#FFFDF8] p-7 shadow-xl sm:p-9">
-              <h2 className="font-display text-3xl font-semibold text-[#1F291E]">
+            <div className="rounded-[2rem] border border-[#82927A]/22 bg-[#FFFEFA] p-7 shadow-xl sm:p-9">
+              <h2 className="font-display text-3xl font-semibold text-[#1D2722]">
                 Send an Enquiry
               </h2>
 
               {confirmedRef ? (
-                <div className="mt-6 rounded-2xl border border-[#547C50]/25 bg-[#F6EFE2] p-6 text-center space-y-3">
-                  <CheckCircle2 className="mx-auto h-10 w-10 text-[#2E5228]" />
-                  <h3 className="font-display text-2xl font-semibold text-[#2E5228]">
+                <div className="mt-6 rounded-2xl border border-[#82927A]/25 bg-[#EDE8DD] p-6 text-center space-y-3">
+                  <CheckCircle2 className="mx-auto h-10 w-10 text-[#263B32]" />
+                  <h3 className="font-display text-2xl font-semibold text-[#263B32]">
                     Message Received
                   </h3>
-                  <p className="text-sm text-[#4D594B]">
+                  <p className="text-sm text-[#4A5750]">
                     Thank you, {fullName}. Reference:{" "}
                     <strong>{confirmedRef}</strong>.
                   </p>
@@ -161,7 +161,7 @@ export function ContactPageClient() {
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="sm:col-span-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                         Enquiry Topic
                       </label>
                       <select
@@ -171,7 +171,7 @@ export function ContactPageClient() {
                             e.target.value as typeof enquiryType
                           )
                         }
-                        className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                        className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                       >
                         <option value="COACHING">
                           Holistic Wellness &amp; Lifestyle Coaching (1-to-1)
@@ -190,7 +190,7 @@ export function ContactPageClient() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                         Full Name *
                       </label>
                       <input
@@ -198,12 +198,12 @@ export function ContactPageClient() {
                         type="text"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                        className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                         Email *
                       </label>
                       <input
@@ -211,36 +211,36 @@ export function ContactPageClient() {
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                        className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                         WhatsApp / Phone
                       </label>
                       <input
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                        className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                         Country
                       </label>
                       <input
                         type="text"
                         value={country}
                         onChange={(e) => setCountry(e.target.value)}
-                        className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                        className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                       />
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D594B] mb-1">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A5750] mb-1">
                         Message *
                       </label>
                       <textarea
@@ -248,7 +248,7 @@ export function ContactPageClient() {
                         rows={4}
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        className="w-full rounded-xl border border-[#547C50]/25 bg-[#FCF8F0] px-4 py-2.5 text-sm"
+                        className="w-full rounded-xl border border-[#82927A]/25 bg-[#F8F6F0] px-4 py-2.5 text-sm"
                       />
                     </div>
                   </div>
@@ -256,7 +256,7 @@ export function ContactPageClient() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#547C50] px-8 py-3.5 text-sm font-semibold text-[#FCF8F0] hover:bg-[#2E5228]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#263B32] px-8 py-3.5 text-sm font-semibold text-[#F8F6F0] hover:bg-[#263B32]"
                   >
                     {submitting ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
