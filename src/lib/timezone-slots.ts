@@ -42,71 +42,26 @@ export interface ComputedTimeSlot {
   clientTimezone: string;
 }
 
+// Suddha confirmed 17 Dec 2026: trial sessions all days, 12:30-5:00 PM IST.
+// These are code defaults/fallback only; live AvailabilityRule rows in the
+// database (editable in admin) override them when present.
 export const DEFAULT_AVAILABILITY_RULES: AvailabilityRuleItem[] = [
-  {
-    id: "rule-sun",
-    weekday: 0,
-    startTimeIst: "08:00",
-    endTimeIst: "12:00",
-    slotDurationMin: 60,
-    bufferMin: 15,
-    isEnabled: false,
-  },
-  {
-    id: "rule-mon",
-    weekday: 1,
-    startTimeIst: "07:00",
-    endTimeIst: "20:00",
-    slotDurationMin: 60,
-    bufferMin: 15,
-    isEnabled: true,
-  },
-  {
-    id: "rule-tue",
-    weekday: 2,
-    startTimeIst: "07:00",
-    endTimeIst: "20:00",
-    slotDurationMin: 60,
-    bufferMin: 15,
-    isEnabled: true,
-  },
-  {
-    id: "rule-wed",
-    weekday: 3,
-    startTimeIst: "07:00",
-    endTimeIst: "20:00",
-    slotDurationMin: 60,
-    bufferMin: 15,
-    isEnabled: true,
-  },
-  {
-    id: "rule-thu",
-    weekday: 4,
-    startTimeIst: "07:00",
-    endTimeIst: "20:00",
-    slotDurationMin: 60,
-    bufferMin: 15,
-    isEnabled: true,
-  },
-  {
-    id: "rule-fri",
-    weekday: 5,
-    startTimeIst: "07:00",
-    endTimeIst: "20:00",
-    slotDurationMin: 60,
-    bufferMin: 15,
-    isEnabled: true,
-  },
-  {
-    id: "rule-sat",
-    weekday: 6,
-    startTimeIst: "08:00",
-    endTimeIst: "14:00",
-    slotDurationMin: 60,
-    bufferMin: 15,
-    isEnabled: true,
-  },
-];
+  "sun",
+  "mon",
+  "tue",
+  "wed",
+  "thu",
+  "fri",
+  "sat",
+].map((day, weekday) => ({
+  id: `rule-${day}`,
+  weekday,
+  startTimeIst: "12:30",
+  endTimeIst: "17:00",
+  slotDurationMin: 60,
+  bufferMin: 15,
+  isEnabled: true,
+}));
 
 function parseMinutes(hhmm: string): number {
   const [h, m] = hhmm.split(":").map(Number);
@@ -190,7 +145,7 @@ export function validateIanaTimezone(tz: string): string {
 }
 
 /**
- * Fixed daily Group Yoga windows (IST) during which Sudha is teaching live batches
+ * Fixed daily Group Yoga windows (IST) during which Suddha is teaching live batches
  * and cannot take 1-to-1 trial sessions: 7:00–8:00 AM IST & 11:00–12:00 PM IST.
  */
 export const FIXED_GROUP_CLASS_WINDOWS_IST = [

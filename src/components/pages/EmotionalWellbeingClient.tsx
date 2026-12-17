@@ -67,7 +67,7 @@ export function EmotionalWellbeingClient() {
             Emotional Wellbeing &amp; Mind-Body Support
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#4A5750] sm:text-lg">
-            Alongside 15 years in wellness and personal development, Sudha
+            Alongside 15 years in wellness and personal development, Suddha
             supports clients navigating everyday stress, low energy and
             emotional overwhelm through gentle, structured lifestyle, yoga and
             mindfulness practices.
@@ -85,7 +85,7 @@ export function EmotionalWellbeingClient() {
               <p>
                 Emotional Wellbeing &amp; Mind-Body Support offered by Yoga with
                 Suddha is a <strong>non-clinical lifestyle and wellness service</strong>.
-                Sudha Agarwaal is a yoga trainer, life coach and wellness
+                Suddha Agarwaal is a yoga trainer, life coach and wellness
                 professional—not a licensed psychologist, psychiatrist, clinical
                 counsellor or medical therapist.
               </p>

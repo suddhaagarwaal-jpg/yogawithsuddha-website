@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Cancellation & Refund Policy" };
+export const metadata: Metadata = { title: "Cancellation & Refund Policy", description: "Cancellation, rescheduling and refund terms for Yoga with Suddha sessions and programmes." };
 
 export default function RefundPolicyPage() {
   return (

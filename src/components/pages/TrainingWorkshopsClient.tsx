@@ -86,16 +86,17 @@ export function TrainingWorkshopsClient() {
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#82927A]/25 bg-[#EDE8DD] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B6D56]">
             <Award className="h-3.5 w-3.5" />
-            <span>Division 03 • JCI National Trainer of India</span>
+            <span>Soft-Skills Training • By Enquiry</span>
           </span>
           <h1 className="font-display mt-4 text-4xl font-semibold text-[#1D2722] sm:text-5xl">
-            Personal Growth, Leadership &amp; Professional Training
+            Soft-Skills Training &amp; Workshops
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#4A5750] sm:text-lg">
-            Awarded <strong>National Trainer of JCI India (2015)</strong>,
-            Sudha Agarwaal facilitates over 30 proposed training and personal
-            development modules tailored for individuals, educational
-            institutions and organisations—available online and on-site.
+            Alongside her yoga teaching, Suddha Agarwaal is a certified
+            national and international soft-skills trainer with 15 years of
+            experience, including recognition as a{" "}
+            <strong>National Trainer of JCI India (2015)</strong>. A small
+            number of workshops are offered by enquiry, online or on-site.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
@@ -112,7 +113,7 @@ export function TrainingWorkshopsClient() {
         <div className="mt-10 rounded-3xl border border-[#82927A]/18 bg-[#EDE8DD] p-6">
           <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5B6D56]">
             <Users className="h-4 w-4" />
-            <span>Who We Partner With</span>
+            <span>Who It Is For</span>
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {TRAINING_AUDIENCES.map((aud) => (
@@ -131,17 +132,17 @@ export function TrainingWorkshopsClient() {
           <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-3xl font-semibold text-[#1D2722]">
-                Proposed Training &amp; Workshop Modules
+                Four Workshop Themes
               </h2>
               <p className="mt-1 text-sm text-[#4A5750]">
-                Select any combination of modules below—workshops are
-                customised and priced per proposal based on audience size,
-                duration and delivery format.
+                Choose a theme below. Each workshop is tailored to your
+                audience and confirmed by proposal—no fixed catalogue, no
+                obligation.
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {TRAINING_CATEGORIES.map((cat) => (
               <div
                 key={cat.id}
@@ -194,7 +195,7 @@ export function TrainingWorkshopsClient() {
               <p className="text-sm text-[#4A5750]">
                 Thank you, {fullName}. Reference ID:{" "}
                 <strong className="text-[#263B32]">{confirmedRef}</strong>.
-                Sudha will review your workshop goals and follow up shortly.
+                Suddha will review your workshop goals and follow up shortly.
               </p>
               <button
                 type="button"

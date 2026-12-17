@@ -53,14 +53,14 @@ export async function POST(request: Request) {
     const slot1 = await handleImageSlot(
       formData.get("image1"),
       "meet-1",
-      "Meet Sudha Image 1"
+      "Meet Suddha Image 1"
     );
     if (slot1.errorResponse) return slot1.errorResponse;
 
     const slot2 = await handleImageSlot(
       formData.get("image2"),
       "meet-2",
-      "Meet Sudha Image 2"
+      "Meet Suddha Image 2"
     );
     if (slot2.errorResponse) return slot2.errorResponse;
 
@@ -77,9 +77,9 @@ export async function POST(request: Request) {
       image2Url: slot2.url,
     });
   } catch (error) {
-    console.error("Meet Sudha image upload error:", error);
+    console.error("Meet Suddha image upload error:", error);
     return NextResponse.json(
-      { error: "Failed to upload Meet Sudha images." },
+      { error: "Failed to upload Meet Suddha images." },
       { status: 500 }
     );
   }

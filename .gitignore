@@ -42,3 +42,9 @@ next-env.d.ts
 
 # uploaded testimonial videos & thumbnails
 /uploads/testimonials/
+
+# AI-flagged media removed at Suddha's request (originals only) — never commit
+/public/videos/testimonial-renuka-ben*.mp4
+/public/images/testimonial-renuka-ben*-poster.jpg
+/public/videos/meet-suddha-reel.mp4
+/public/images/meet-suddha-reel-poster.jpg

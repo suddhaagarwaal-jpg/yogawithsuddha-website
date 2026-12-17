@@ -37,7 +37,7 @@ function CollagePhoto({
 }
 
 /**
- * Responsive 4:5 two-image collage for the Homepage "Meet Sudha" section.
+ * Responsive 4:5 two-image collage for the Homepage "Meet Suddha" section.
  * Falls back cleanly to a full-width single portrait when Image 2 is empty.
  */
 export function MeetSuddhaCollage({
@@ -61,7 +61,7 @@ export function MeetSuddhaCollage({
         >
           <CollagePhoto
             src={image1Url}
-            alt="Sudha Agarwal teaching yoga"
+            alt="Suddha Agarwaal teaching yoga"
             sizes="(max-width: 1024px) 92vw, 42vw"
           />
 
@@ -91,7 +91,7 @@ export function MeetSuddhaCollage({
           >
             <CollagePhoto
               src={image2Url}
-              alt="Sudha Agarwal online yoga session"
+              alt="Suddha Agarwaal online yoga session"
               sizes="(max-width: 1024px) 42vw, 20vw"
             />
           </motion.div>

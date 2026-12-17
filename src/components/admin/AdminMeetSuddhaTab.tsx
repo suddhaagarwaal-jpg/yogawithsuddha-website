@@ -89,7 +89,7 @@ export function AdminMeetSuddhaTab({
     setError(null);
     const file = e.target.files?.[0];
     if (!file) return;
-    const msg = validateImageFile(file, "Meet Sudha Image 1");
+    const msg = validateImageFile(file, "Meet Suddha Image 1");
     if (msg) {
       setError(msg);
       e.target.value = "";
@@ -106,7 +106,7 @@ export function AdminMeetSuddhaTab({
     setError(null);
     const file = e.target.files?.[0];
     if (!file) return;
-    const msg = validateImageFile(file, "Meet Sudha Image 2");
+    const msg = validateImageFile(file, "Meet Suddha Image 2");
     if (msg) {
       setError(msg);
       e.target.value = "";
@@ -168,7 +168,7 @@ export function AdminMeetSuddhaTab({
         };
 
         if (!uploadRes.ok) {
-          setError(uploadData.error || "Failed to upload Meet Sudha images.");
+          setError(uploadData.error || "Failed to upload Meet Suddha images.");
           setSaving(false);
           return;
         }
@@ -192,7 +192,7 @@ export function AdminMeetSuddhaTab({
           image1Url: nextUrl1,
           image2Url: nextUrl2,
         },
-        "Saved Meet Sudha homepage images."
+        "Saved Meet Suddha homepage images."
       );
     } catch {
       setError("Network error while saving images. Please try again.");
@@ -209,7 +209,7 @@ export function AdminMeetSuddhaTab({
       >
         <div>
           <h2 className="font-display text-2xl font-semibold text-[#1D2722]">
-            Homepage &ldquo;Meet Sudha&rdquo; Photos
+            Homepage &ldquo;Meet Suddha&rdquo; Photos
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-[#4A5750]">
             Upload two vertical (4:5) portraits for the overlapping collage. If
@@ -217,7 +217,7 @@ export function AdminMeetSuddhaTab({
           </p>
         </div>
 
-        {/* Meet Sudha Image 1 */}
+        {/* Meet Suddha Image 1 */}
         <div className="space-y-3 rounded-2xl border border-[#82927A]/20 bg-[#F8F6F0] p-4">
           <div className="flex items-center justify-between gap-2">
             <label
@@ -225,7 +225,7 @@ export function AdminMeetSuddhaTab({
               className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#263B32]"
             >
               <ImageIcon className="h-3.5 w-3.5" />
-              <span>Meet Sudha Image 1</span>
+              <span>Meet Suddha Image 1</span>
             </label>
             <span className="text-[11px] text-[#4A5750]">
               Main 4:5 • Max 10 MB
@@ -247,7 +247,7 @@ export function AdminMeetSuddhaTab({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={activeUrl1}
-                alt="Meet Sudha Image 1 preview"
+                alt="Meet Suddha Image 1 preview"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -284,7 +284,7 @@ export function AdminMeetSuddhaTab({
           </div>
         </div>
 
-        {/* Meet Sudha Image 2 */}
+        {/* Meet Suddha Image 2 */}
         <div className="space-y-3 rounded-2xl border border-[#82927A]/20 bg-[#F8F6F0] p-4">
           <div className="flex items-center justify-between gap-2">
             <label
@@ -292,7 +292,7 @@ export function AdminMeetSuddhaTab({
               className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#263B32]"
             >
               <ImageIcon className="h-3.5 w-3.5" />
-              <span>Meet Sudha Image 2</span>
+              <span>Meet Suddha Image 2</span>
             </label>
             <span className="text-[11px] text-[#4A5750]">
               Optional Overlay • Max 10 MB
@@ -315,7 +315,7 @@ export function AdminMeetSuddhaTab({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={activeUrl2}
-                  alt="Meet Sudha Image 2 preview"
+                  alt="Meet Suddha Image 2 preview"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -391,7 +391,7 @@ export function AdminMeetSuddhaTab({
           className="inline-flex items-center gap-2 rounded-full bg-[#263B32] px-6 py-2.5 text-xs font-semibold text-[#F8F6F0] hover:bg-[#1B2B24] disabled:opacity-60"
         >
           {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-          <span>Save Meet Sudha Images</span>
+          <span>Save Meet Suddha Images</span>
         </button>
       </form>
 
@@ -403,8 +403,8 @@ export function AdminMeetSuddhaTab({
           </h2>
           <p className="mt-1 text-xs text-[#4A5750]">
             {activeUrl2
-              ? "Two-image overlapping portrait collage (click Save Meet Sudha Images to publish)."
-              : "Single full-size Image 1 layout (click Save Meet Sudha Images to publish)."}
+              ? "Two-image overlapping portrait collage (click Save Meet Suddha Images to publish)."
+              : "Single full-size Image 1 layout (click Save Meet Suddha Images to publish)."}
           </p>
         </div>
 

@@ -95,7 +95,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            "This time slot is already booked by another client. Because Sudha conducts all sessions personally, please select another available time slot.",
+            "This time slot is already booked by another client. Because Suddha conducts all sessions personally, please select another available time slot.",
         },
         { status: 409 }
       );
@@ -130,7 +130,7 @@ export async function POST(request: Request) {
         const detail = err instanceof Error ? err.message : "Currency unavailable";
         return NextResponse.json(
           {
-            error: `Razorpay cannot process ${currency} for this account (${detail}). Please check Razorpay international currency activation or contact Sudha for an approved payment link.`,
+            error: `Razorpay cannot process ${currency} for this account (${detail}). Please check Razorpay international currency activation or contact Suddha for an approved payment link.`,
           },
           { status: 422 }
         );

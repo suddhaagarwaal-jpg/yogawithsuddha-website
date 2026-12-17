@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = { title: "Privacy Policy", description: "How Yoga with Suddha collects, uses and protects your personal information." };
 
 export default function PrivacyPolicyPage() {
   return (

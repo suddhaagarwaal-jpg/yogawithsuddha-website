@@ -6,17 +6,12 @@ import { TRAINING_CATEGORIES } from "@/data/site-content";
 export const metadata: Metadata = {
   title: "Personal Growth & Mindset Coaching",
   description:
-    "Mindset development, confidence, communication and personal effectiveness coaching led by Sudha Agarwaal, JCI National Trainer of India.",
+    "Mindset development, confidence, communication and personal effectiveness coaching led by Suddha Agarwaal, JCI National Trainer of India.",
 };
 
 export default function PersonalGrowthPage() {
   const personalCategories = TRAINING_CATEGORIES.filter((c) =>
-    [
-      "personal-development",
-      "communication-skills",
-      "emotional-intelligence",
-      "leadership-development",
-    ].includes(c.id)
+    ["personal-development", "communication-skills"].includes(c.id)
   );
 
   return (
@@ -32,7 +27,7 @@ export default function PersonalGrowthPage() {
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#4A5750] sm:text-lg">
             With 15 years across personal development, JCI national trainer
-            education, Silva Mind Control training and holistic coaching, Sudha
+            education, Silva Mind Control training and holistic coaching, Suddha
             works with individuals seeking sharper focus, stronger self-belief,
             effective communication and calmer decision-making.
           </p>
@@ -70,11 +65,10 @@ export default function PersonalGrowthPage() {
               <span>Individual or Organisational Programmes</span>
             </p>
             <h2 className="font-display mt-2 text-3xl font-semibold text-[#1D2722]">
-              Explore Full Training Catalogue or Request a Workshop
+              Request a Workshop
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[#4A5750]">
-              View all 7 proposed training categories—including Student
-              Development and Corporate Wellness—or book a personal Discovery
+              See the four workshop themes, or book a personal Discovery
               Call to discuss individual coaching.
             </p>
           </div>

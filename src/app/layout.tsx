@@ -24,14 +24,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default:
-      "Yoga with Suddha | Wellness Coaching, Yoga & Personal Growth by Sudha Agarwaal",
+      "Yoga with Suddha | Live Online Yoga & Wellness Coaching by Suddha Agarwaal",
     template: "%s | Yoga with Suddha",
   },
   description:
-    "Yoga with Suddha, founded by Sudha Agarwaal (15 years experience, JCI National Trainer of India), offers personalised holistic wellness coaching, mind-body support, personal growth workshops and India yoga classes.",
+    "Live online yoga and personalised wellness coaching with Suddha Agarwaal for students in India, the USA, UK, Australia and UAE. Start with a trial session.",
   keywords: [
     "Yoga with Suddha",
-    "Sudha Agarwaal",
+    "Suddha Agarwaal",
     "Holistic Wellness Coaching",
     "Personalised Yoga Coaching",
     "JCI National Trainer of India",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     "Online Yoga Classes",
     "Mindset and Lifestyle Coaching",
   ],
-  authors: [{ name: "Sudha Agarwaal" }],
+  authors: [{ name: "Suddha Agarwaal" }],
   creator: "Yoga with Suddha",
   openGraph: {
     type: "website",
@@ -48,13 +48,13 @@ export const metadata: Metadata = {
     siteName: "Yoga with Suddha",
     title: "Yoga with Suddha | A Healthier You. A More Balanced Life. A Stronger You.",
     description:
-      "Personalised yoga, holistic wellness, lifestyle coaching, mindset development and professional learning with Sudha Agarwaal.",
+      "Personalised yoga, holistic wellness, lifestyle coaching, mindset development and professional learning with Suddha Agarwaal.",
     images: [
       {
-        url: "/images/suddha-side-angle.jpg",
+        url: "/images/suddha-dancer-original.jpg",
         width: 1200,
-        height: 896,
-        alt: "Sudha Agarwaal — Yoga with Suddha",
+        height: 1600,
+        alt: "Suddha Agarwaal — Yoga with Suddha",
       },
     ],
   },
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     title: "Yoga with Suddha | Wellness Coaching & Personal Growth",
     description:
       "15 years of experience in yoga, wellness, mindset development and leadership training.",
-    images: ["/images/suddha-side-angle.jpg"],
+    images: ["/images/suddha-dancer-original.jpg"],
   },
   robots: {
     index: true,

@@ -184,7 +184,7 @@ export function DiscoveryCallModal({
                   Thank you, {fullName}. Your request (Reference{" "}
                   <strong className="text-[#263B32]">{confirmedRef}</strong>)
                   has been recorded for timezone <strong>{timezone}</strong>.
-                  Sudha&apos;s team will confirm your video call link via email
+                  Suddha&apos;s team will confirm your video call link via email
                   and WhatsApp.
                 </p>
                 <button

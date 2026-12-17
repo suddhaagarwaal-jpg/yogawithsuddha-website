@@ -62,7 +62,7 @@ export function SiteFooter() {
                   Yoga with Suddha
                 </span>
                 <span className="text-[11px] text-[#E2D4B7]">
-                  Founded by Sudha Agarwaal
+                  Founded by Suddha Agarwaal
                 </span>
               </div>
             </Link>
@@ -86,7 +86,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/about" className="hover:text-[#E2D4B7] transition-colors">
-                  About Sudha
+                  About Suddha
                 </Link>
               </li>
               <li>
@@ -162,13 +162,6 @@ export function SiteFooter() {
               >
                 <Mail className="h-4 w-4 text-[#B69B65]" />
                 <span>{BRAND_CONTACT.email}</span>
-              </a>
-              <a
-                href={`mailto:${BRAND_CONTACT.secondaryEmail}`}
-                className="flex items-center gap-2 text-xs text-[#F8F6F0]/78 hover:text-[#E2D4B7]"
-              >
-                <Mail className="h-3.5 w-3.5 text-[#B69B65]" />
-                <span>{BRAND_CONTACT.secondaryEmail}</span>
               </a>
               <a
                 href={BRAND_CONTACT.whatsappHref}

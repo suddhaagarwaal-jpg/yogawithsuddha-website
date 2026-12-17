@@ -12,7 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { CountrySelector } from "@/components/CountrySelector";
 import { useSiteModals } from "@/components/SiteShell";
 import { FIVE_PILLARS } from "@/data/site-content";
@@ -41,18 +41,24 @@ export function WellnessCoachingClient({
   const trialConfig = catalog.trialSession;
   const intlGroup = catalog.internationalGroup;
 
-  // Visitor timezone for converting fixed IST group slots
-  const [visitorTz] = useState(() => {
-    if (typeof window === "undefined") return market.defaultTimezone;
-    try {
-      return (
-        Intl.DateTimeFormat().resolvedOptions().timeZone ||
-        market.defaultTimezone
-      );
-    } catch {
-      return market.defaultTimezone;
-    }
-  });
+  // Visitor timezone for converting fixed IST group slots. The server
+  // snapshot is the market default so the first client render matches the
+  // server HTML; after hydration React reads the visitor's real timezone
+  // (avoids hydration mismatch / React error #418).
+  const visitorTz = useSyncExternalStore(
+    () => () => {},
+    () => {
+      try {
+        return (
+          Intl.DateTimeFormat().resolvedOptions().timeZone ||
+          market.defaultTimezone
+        );
+      } catch {
+        return market.defaultTimezone;
+      }
+    },
+    () => market.defaultTimezone
+  );
 
   // International Group Yoga Quick Enrolment State
   const [groupSlotId, setGroupSlotId] = useState(intlGroup.istSlots[0]?.id ?? "ist-7am");
@@ -229,10 +235,7 @@ export function WellnessCoachingClient({
                     Introductory Launch Price ({market.label})
                   </p>
                   <p className="font-display mt-2 text-5xl font-semibold text-[#263B32]">
-                    {formatFixedPrice(privatePrice, market.currency)}{" "}
-                    <span className="text-sm font-sans font-normal text-[#4A5750]">
-                      {market.currency}
-                    </span>
+                    {formatFixedPrice(privatePrice, market.currency)}
                   </p>
                 </div>
                 <div className="rounded-2xl bg-[#EDE8DD] px-4 py-2.5 text-xs font-semibold text-[#263B32]">
@@ -321,7 +324,7 @@ export function WellnessCoachingClient({
                       {formatFixedPrice(trialPrice, market.currency)}
                     </span>
                     <span className="text-xs uppercase text-[#F8F6F0]/80">
-                      {market.currency} • {trialConfig.durationMin} Minutes
+                      {trialConfig.durationMin}-Minute Private Session
                     </span>
                   </div>
 

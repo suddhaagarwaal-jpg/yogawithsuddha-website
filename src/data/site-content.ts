@@ -4,7 +4,7 @@ import type { SupportedCurrency } from "@/lib/currencies";
  * ============================================================================
  * YOGA WITH SUDDHA — CENTRAL PLATFORM CONTENT & EDITABLE DEFAULTS
  * ============================================================================
- * Founder: Sudha Agarwaal | Brand: Yoga with Suddha
+ * Founder: Suddha Agarwaal | Brand: Yoga with Suddha
  * All editable pricing, batches, credentials, and testimonials can also be
  * managed live via the /admin dashboard when MySQL (or preview store) is active.
  */
@@ -112,13 +112,13 @@ export type MeetSuddhaImagesConfig = {
 };
 
 export const DEFAULT_MEET_SUDDHA_IMAGES: MeetSuddhaImagesConfig = {
-  image1Url: "/images/suddha-meet-1.jpg",
-  image2Url: "/images/suddha-meet-2.jpg",
+  image1Url: "/images/suddha-intro-frame.jpg",
+  image2Url: "/images/suddha-online-teaching-frame.jpg",
 };
 
 export const BRAND_CONTACT = {
   brandName: "Yoga with Suddha",
-  founderName: "Sudha Agarwaal",
+  founderName: "Suddha Agarwaal",
   tagline:
     "Yoga Trainer | Life Coach | Wellness & Personal Development Professional | JCI National Trainer of India",
   experienceYears: "15 Years",
@@ -132,6 +132,12 @@ export const BRAND_CONTACT = {
   instagramHandle: "@yogawithsuddha",
   youtubeUrl: "https://www.youtube.com/@YogaWithSuddhaOfficial",
   youtubeHandle: "@YogaWithSuddhaOfficial",
+  // Verified 17 Dec 2026: Google Business Profile "Yoga with Suddha"
+  // (ISCON Platinum, Bopal, Ahmedabad) showed 4.9 stars from 77 reviews.
+  // "75+" stays honest as the count grows; re-check the rating periodically.
+  googleReviewsUrl: "https://share.google/dcgVa4ePJX3ytMFJq",
+  googleRating: "4.9",
+  googleReviewCountLabel: "75+",
   socialsArePlaceholder: false,
 };
 
@@ -142,9 +148,9 @@ export const HERO_CONTENT = {
   primaryCta: "Book a Discovery Call",
   secondaryCta: "Explore Programmes",
   tertiaryCta: "Enquire About Training",
-  heroImage: "/images/suddha-side-angle.jpg",
+  heroImage: "/images/suddha-dancer-original.jpg",
   heroImageAlt:
-    "Sudha Agarwaal practicing Extended Side Angle Pose in a sunlit yoga studio",
+    "Suddha Agarwaal practising a standing balance posture",
 };
 
 export const TRUST_HIGHLIGHTS = [
@@ -223,7 +229,7 @@ export const SERVICE_DIVISIONS = [
     badge: "Division 03 • JCI National Trainer",
     title: "Personal Growth, Leadership & Training",
     description:
-      "Over 30 proposed personal development, communication, leadership, student and corporate wellness workshops for individuals, institutions and organisations.",
+      "Selected soft-skills and wellbeing workshops for individuals, institutions and organisations, by enquiry.",
     ctaLabel: "Explore Training & Workshops",
     href: "/training-workshops",
   },
@@ -235,10 +241,10 @@ export const DEFAULT_WELLNESS_COACHING_CONFIG: WellnessCoachingConfig = {
     "Personalised international coaching built around the Suddha 5-Pillar Wellness Method. Programme duration and session structure are tailored and finalised during your discovery call.",
   priceUsdMinor: 49900,
   priceGbpMinor: 49900,
-  priceAudMinor: 76900,
+  priceAudMinor: 74900,
   priceInrMinor: 4199900,
   isPriceEditableNote:
-    "Indicative premium coaching fee (approximately $499 / £499). Editable via the Admin Dashboard; final duration and session cadence are confirmed after your Free Discovery Call.",
+    "Indicative premium coaching fee (approximately $499 / £499). Final duration and session cadence are confirmed after your Free Discovery Call.",
   durationNote:
     "Final duration, session frequency and inclusions are confirmed personally once your goals are assessed.",
   includedPillars: [
@@ -253,11 +259,11 @@ export const DEFAULT_WELLNESS_COACHING_CONFIG: WellnessCoachingConfig = {
 };
 
 export const ABOUT_CONTENT = {
-  heading: "Meet Sudha Agarwaal",
+  heading: "Meet Suddha Agarwaal",
   subtitle:
     "Yoga Trainer | Life Coach | Wellness & Personal Development Professional | JCI National Trainer of India",
   paragraphs: [
-    "Namaste! I am Sudha Agarwaal, founder of Yoga with Suddha, bringing 15 years of experience across yoga, holistic wellness, mindset development and personal growth.",
+    "Namaste! I am Suddha Agarwaal, founder of Yoga with Suddha, bringing 15 years of experience across yoga, holistic wellness, mindset development and personal growth.",
     "My work integrates authentic yoga practice, breathwork and meditation with practical life coaching and leadership training—allowing me to support individuals seeking physical vitality as well as professionals, students and organisations pursuing clarity and resilience.",
     "I believe lasting transformation is never only physical. It grows when mindset, daily lifestyle habits, movement, mindful nourishment and breath work in harmony.",
     "Whether guiding an international 1-to-1 coaching client, leading a gentle wellness batch in India, or facilitating a leadership workshop as a National Trainer of JCI India, my focus remains warmth, authenticity and steady personal attention.",
@@ -268,30 +274,35 @@ export const ABOUT_CONTENT = {
     "312-Hour Yoga Teacher Training",
     "Holistic 5-Pillar Methodology",
   ],
-  portraitImage: "/images/suddha-meditation-clean.jpg",
-  portraitAlt: "Sudha Agarwaal seated in calm meditation for Yoga with Suddha",
+  portraitImage: "/images/suddha-online-teaching-frame.jpg",
+  portraitAlt: "Suddha Agarwaal teaching live online for Yoga with Suddha",
   practiceGallery: [
     {
-      src: "/images/suddha-lunge.jpg",
-      alt: "Sudha practicing a low lunge posture on a sage mat in a sunlit studio",
-      caption: "Mobility & Strength",
-    },
-    {
-      src: "/images/suddha-forward-fold.jpg",
-      alt: "Sudha practicing a standing forward fold posture with mindful alignment",
-      caption: "Flexibility & Alignment",
-    },
-    {
-      src: "/images/suddha-side-angle.jpg",
-      alt: "Sudha practicing an extended side-angle posture in natural daylight",
+      src: "/images/suddha-dancer-original.jpg",
+      alt: "Suddha Agarwaal practising a standing balance posture",
       caption: "Balance & Focus",
+    },
+    {
+      src: "/images/suddha-breathwork-original.jpg",
+      alt: "Suddha Agarwaal practising breathwork with a raised arm",
+      caption: "Breathwork",
+    },
+    {
+      src: "/images/suddha-intro-frame.jpg",
+      alt: "Suddha Agarwaal speaking to camera in her welcome video",
+      caption: "Meet Suddha",
+    },
+    {
+      src: "/images/suddha-online-teaching-frame.jpg",
+      alt: "Suddha Agarwaal teaching a live online session",
+      caption: "Live Online Teaching",
     },
   ],
   introVideo: {
     mp4Src: "/videos/suddha-intro.mp4",
     movSrc: "/videos/suddha-intro.mov",
     posterSrc: "/images/suddha-intro-poster.png",
-    caption: "A personal welcome message from Sudha Agarwaal",
+    caption: "A personal welcome message from Suddha Agarwaal",
   },
 };
 
@@ -332,9 +343,22 @@ export const CREDENTIALS: CredentialItem[] = [
     dateLabel: "1 July 2022 (Training: 22 Nov 2021 – 14 May 2022)",
     description:
       "Completed 312 hours covering primary knowledge of Yoga Asanas, Pranayam, Therapeutic Yoga, Yoga Parichay and Jivan Darshan, passing the May 2022 examination.",
-    imageUrl: "/images/certificates/aadarsh-amdavad.jpg",
+    imageUrl: "/images/certificates/aadarsh-amdavad-original.jpg",
     isPublished: true,
     sortOrder: 1,
+  },
+  {
+    id: "cred-yog-namaste-100h",
+    title: "100 Hours Yoga Teacher Training Program",
+    category: "YOGA_WELLNESS",
+    issuer: "Yog Namaste Academy",
+    dateLabel: "Traditional Yoga Teacher Training (100-hour credit)",
+    certificateNo: "Enrolment No. 700000110",
+    description:
+      "Completed the Traditional Yoga Teacher Training Program (100-hour credit) and graduated as a qualified yoga teacher, observing professional conduct and yogic values.",
+    imageUrl: "/images/certificates/yog-namaste-100h.jpg",
+    isPublished: true,
+    sortOrder: 2,
   },
   {
     id: "cred-iias-thyroid",
@@ -348,7 +372,7 @@ export const CREDENTIALS: CredentialItem[] = [
       "Holistic Thyroid Healing & Hormone Balance Certificate Program covering yoga therapy, Ayurveda, nutrition, lifestyle modification and naturopathy.",
     imageUrl: "/images/certificates/iias-thyroid.jpg",
     isPublished: true,
-    sortOrder: 2,
+    sortOrder: 3,
   },
   {
     id: "cred-gyanish-props",
@@ -358,9 +382,9 @@ export const CREDENTIALS: CredentialItem[] = [
     dateLabel: "18–19 December 2025",
     description:
       "Certificate of Completion for the Props Yoga Certification Course focusing on accessible, prop-supported posture alignment.",
-    imageUrl: "/images/certificates/gyanish-props.jpg",
+    imageUrl: "/images/certificates/gyanish-props-original.jpg",
     isPublished: true,
-    sortOrder: 3,
+    sortOrder: 4,
   },
 
   // B. Leadership & Professional Training
@@ -373,9 +397,9 @@ export const CREDENTIALS: CredentialItem[] = [
     certificateNo: "Graduation No. NT/1092/15",
     description:
       "Graduated in the National Train the Trainer Seminar and awarded the status of \"National Trainer of JCI India\".",
-    imageUrl: "/images/certificates/jci-national-trainer.jpg",
+    imageUrl: "/images/certificates/jci-national-trainer-original.jpg",
     isPublished: true,
-    sortOrder: 4,
+    sortOrder: 5,
   },
   {
     id: "cred-jci-graduation",
@@ -388,7 +412,7 @@ export const CREDENTIALS: CredentialItem[] = [
       "Confirms successful graduation from Junior Chamber International – India and leadership skills acquired through training and leadership opportunities.",
     imageUrl: "/images/certificates/jci-graduation.jpg",
     isPublished: true,
-    sortOrder: 5,
+    sortOrder: 6,
   },
   {
     id: "cred-nalanda",
@@ -399,9 +423,9 @@ export const CREDENTIALS: CredentialItem[] = [
     dateLabel: "12–15 August 2014",
     description:
       "Graduated the JCI India Leadership Training Workshop at Coimbatore under the National Academy of Leadership And Administration.",
-    imageUrl: "/images/certificates/nalanda.jpg",
+    imageUrl: "/images/certificates/nalanda-straight.jpg",
     isPublished: true,
-    sortOrder: 6,
+    sortOrder: 7,
   },
   {
     id: "cred-iild-speed",
@@ -411,9 +435,9 @@ export const CREDENTIALS: CredentialItem[] = [
     dateLabel: "20 November 2015",
     description:
       "Certificate of Completion for successfully completing the Entrepreneur Training Program SPEED (Batch 2015–2016).",
-    imageUrl: "/images/certificates/speed-iild.jpg",
+    imageUrl: "/images/certificates/speed-iild-straight.jpg",
     isPublished: true,
-    sortOrder: 7,
+    sortOrder: 8,
   },
   {
     id: "cred-jci-nttts-photo",
@@ -423,10 +447,10 @@ export const CREDENTIALS: CredentialItem[] = [
     dateLabel: "9–12 April 2015",
     description:
       "Archival training cohort photograph from the National Train the Trainer Seminar (North) at Marugarh Resort, Jodhpur (journey highlight, not a separate qualification).",
-    imageUrl: "/images/certificates/jci-nttts-2015.jpg",
+    imageUrl: "/images/certificates/jci-nttts-2015-straight.jpg",
     isEventPhoto: true,
     isPublished: true,
-    sortOrder: 8,
+    sortOrder: 9,
   },
 
   // C. Coaching, Mindset & Personal Development
@@ -441,7 +465,7 @@ export const CREDENTIALS: CredentialItem[] = [
       "Certificate confirming satisfactory completion of the Silva Mind Control Basic Lecture Series 101 through 404.",
     imageUrl: "/images/certificates/silva-mind-control.jpg",
     isPublished: true,
-    sortOrder: 9,
+    sortOrder: 10,
   },
   {
     id: "cred-nuviscoach",
@@ -452,9 +476,9 @@ export const CREDENTIALS: CredentialItem[] = [
     dateLabel: "Verified Certificate",
     description:
       "Certificate issued by nuvisCOACH confirming completion of capability installation coaching modules.",
-    imageUrl: "/images/certificates/nuviscoach.jpg",
+    imageUrl: "/images/certificates/nuviscoach-straight.jpg",
     isPublished: true,
-    sortOrder: 10,
+    sortOrder: 11,
   },
   {
     id: "cred-hypnosis-workshop",
@@ -464,9 +488,9 @@ export const CREDENTIALS: CredentialItem[] = [
     dateLabel: "13 June 2010",
     description:
       "Workshop participation certificate in self-improvement through focused relaxation and self-hypnosis.",
-    imageUrl: "/images/certificates/hypnosis-league.jpg",
-    isPublished: true,
-    sortOrder: 11,
+    imageUrl: "/images/certificates/hypnosis-league-straight.jpg",
+    isPublished: false,
+    sortOrder: 12,
   },
   {
     id: "cred-sneh-desai",
@@ -476,9 +500,9 @@ export const CREDENTIALS: CredentialItem[] = [
     dateLabel: "December 2011",
     description:
       "Participation certificate from the Mind Power seminar conducted in Ahmedabad.",
-    imageUrl: "/images/certificates/fan-club-sneh-desai.jpg",
-    isPublished: true,
-    sortOrder: 12,
+    imageUrl: "/images/certificates/fan-club-sneh-desai-straight.jpg",
+    isPublished: false,
+    sortOrder: 13,
   },
 
   // D. Meditation & Personal Practice
@@ -491,7 +515,7 @@ export const CREDENTIALS: CredentialItem[] = [
     description:
       "Completed two silent 10-day residential Vipassana meditation retreats as part of ongoing personal mindfulness and spiritual discipline (not presented as a teaching certification).",
     isPublished: true,
-    sortOrder: 13,
+    sortOrder: 14,
   },
   {
     id: "cred-osho",
@@ -502,7 +526,7 @@ export const CREDENTIALS: CredentialItem[] = [
     description:
       "Long-term personal engagement with active and silent Osho meditation practices.",
     isPublished: true,
-    sortOrder: 14,
+    sortOrder: 15,
   },
   {
     id: "cred-aol",
@@ -513,102 +537,41 @@ export const CREDENTIALS: CredentialItem[] = [
     description:
       "Personal training and practice in Sudarshan Kriya breathwork and meditative awareness.",
     isPublished: true,
-    sortOrder: 15,
+    sortOrder: 16,
   },
 ];
 
 export const TRAINING_CATEGORIES: TrainingModuleCategory[] = [
   {
-    id: "personal-development",
-    title: "Personal Development",
-    subtitle: "Inner clarity, confidence and intentional daily habits.",
-    modules: [
-      "Personality Development",
-      "Self-Confidence",
-      "Positive Attitude",
-      "Goal Setting",
-      "Time Management",
-      "Self-Awareness",
-    ],
-  },
-  {
     id: "communication-skills",
-    title: "Communication Skills",
-    subtitle: "Clarity, presence and authentic connection in every room.",
-    modules: [
-      "Effective Communication",
-      "Public Speaking",
-      "Presentation Skills",
-      "Listening Skills",
-      "Interpersonal Skills",
-    ],
+    title: "Communication & Presence",
+    subtitle: "Speak clearly, listen well and present with confidence.",
+    modules: ["Effective Communication", "Public Speaking & Presentation", "Professional Etiquette"],
   },
   {
     id: "leadership-development",
-    title: "Leadership Development",
-    subtitle: "Empowering individuals and teams to lead with poise.",
-    modules: [
-      "Leadership Skills",
-      "Team Building",
-      "Decision-Making",
-      "Delegation",
-      "Conflict Management",
-    ],
+    title: "Leadership & Teamwork",
+    subtitle: "Practical leadership for teams, institutions and community groups.",
+    modules: ["Leadership Skills", "Team Building & Decision-Making", "Conflict Management"],
   },
   {
-    id: "professional-etiquette",
-    title: "Professional Etiquette",
-    subtitle: "Executive presence, grace and modern workplace conduct.",
-    modules: [
-      "Business Etiquette",
-      "Manners & Professional Conduct",
-      "Workplace Behaviour",
-      "Professional Image",
-    ],
-  },
-  {
-    id: "emotional-intelligence",
-    title: "Emotional Intelligence & Effectiveness",
-    subtitle: "Composure, adaptability and resilient everyday performance.",
-    modules: [
-      "Emotional Intelligence",
-      "Resilience",
-      "Managing Everyday Stress",
-      "Personal Effectiveness",
-    ],
-  },
-  {
-    id: "student-development",
-    title: "Student Development",
-    subtitle: "Focus, confidence and foundational skills for young learners.",
-    modules: [
-      "Student Personality Development",
-      "Study Skills",
-      "Exam Confidence",
-      "Student Leadership",
-      "Communication Skills",
-    ],
+    id: "personal-development",
+    title: "Confidence & Personal Effectiveness",
+    subtitle: "Focus, habits and composure for everyday performance.",
+    modules: ["Self-Confidence & Goal Setting", "Time Management", "Emotional Intelligence & Resilience"],
   },
   {
     id: "corporate-wellness",
-    title: "Corporate Wellness",
-    subtitle: "Practical mind-body resets tailored for modern workdays.",
-    modules: [
-      "Mindful Breaks",
-      "Desk Yoga",
-      "Breath Awareness",
-      "Work-Life Balance",
-    ],
+    title: "Workplace & Student Wellbeing",
+    subtitle: "Gentle mind-body resets for workdays and student life.",
+    modules: ["Desk Yoga & Mindful Breaks", "Breath Awareness & Stress Management", "Student Focus & Exam Confidence"],
   },
 ];
 
 export const TRAINING_AUDIENCES = [
   "Individuals",
-  "Schools",
-  "Colleges",
-  "Educational Institutions",
-  "Companies",
-  "Corporate Organisations",
+  "Schools & Colleges",
+  "Companies & Organisations",
   "Community Groups",
 ];
 
@@ -622,7 +585,7 @@ export const DEFAULT_YOGA_BATCHES: YogaBatchItem[] = [
     timezone: "Asia/Kolkata",
     locationLabel: "Live Interactive Zoom Session",
     levelLabel: "All Levels & Beginners Welcome",
-    instructorNote: "Editable batch timing via Admin Dashboard",
+    instructorNote: "Batch timing confirmed on enquiry",
     isActive: true,
   },
   {
@@ -634,7 +597,7 @@ export const DEFAULT_YOGA_BATCHES: YogaBatchItem[] = [
     timezone: "Asia/Kolkata",
     locationLabel: "Studio (Ahmedabad) + Live Online",
     levelLabel: "Gentle to Intermediate",
-    instructorNote: "Editable batch timing & studio address via Admin Dashboard",
+    instructorNote: "Studio address and batch timing confirmed on enquiry",
     isActive: true,
   },
   {
@@ -646,7 +609,7 @@ export const DEFAULT_YOGA_BATCHES: YogaBatchItem[] = [
     timezone: "Asia/Kolkata",
     locationLabel: "Live Interactive Zoom Session",
     levelLabel: "Stress Relief & Flexibility",
-    instructorNote: "Editable batch timing via Admin Dashboard",
+    instructorNote: "Batch timing confirmed on enquiry",
     isActive: true,
   },
 ];
@@ -664,7 +627,7 @@ export const DEFAULT_INDIA_MEMBERSHIPS: MembershipPlanItem[] = [
       "Live guided daily batch access (Mon–Fri)",
       "Asana, pranayama & guided relaxation",
       "Posture adaptations for beginners & 35–70 age group",
-      "Editable plan pricing & batch slots in Admin",
+      "Plan pricing and batch slots confirmed on enquiry",
     ],
     isPopular: false,
     isActive: true,
@@ -680,8 +643,8 @@ export const DEFAULT_INDIA_MEMBERSHIPS: MembershipPlanItem[] = [
     features: [
       "Full access to chosen online or studio batch",
       "Progressive flexibility, balance & habit support",
-      "Periodic progress check-in with Sudha Agarwaal",
-      "Editable plan pricing & features in Admin",
+      "Periodic progress check-in with Suddha Agarwaal",
+      "Plan pricing and features confirmed on enquiry",
     ],
     isPopular: true,
     isActive: true,
@@ -698,7 +661,7 @@ export const DEFAULT_INDIA_MEMBERSHIPS: MembershipPlanItem[] = [
       "6 months of guided practice & routine consistency",
       "Switch flexibly between online & available studio batches",
       "Mindful breathing, meditation & lifestyle alignment",
-      "Editable plan pricing & features in Admin",
+      "Plan pricing and features confirmed on enquiry",
     ],
     isPopular: false,
     isActive: true,
@@ -724,8 +687,8 @@ export const PROGRAMS: ProgramItem[] = [
     pricesMinor: {
       USD: 49900,
       GBP: 49900,
-      AUD: 76900,
-      AED: 183500,
+      AUD: 74900,
+      AED: 189900,
       INR: 4199900,
     },
     isRecommended: true,
@@ -749,8 +712,8 @@ export const PROGRAMS: ProgramItem[] = [
     pricesMinor: {
       USD: 49900,
       GBP: 49900,
-      AUD: 76900,
-      AED: 183500,
+      AUD: 74900,
+      AED: 189900,
       INR: 4199900,
     },
     isRecommended: false,
@@ -816,13 +779,13 @@ export const FAQS: FaqItem[] = [
     question:
       "Can schools, colleges or companies book customised training workshops?",
     answer:
-      "Yes. As a National Trainer of JCI India, Sudha facilitates workshops across personal development, communication, leadership, professional etiquette, student effectiveness and corporate wellness—both online and on-site. Use the 'Request a Training Proposal' form for a tailored proposal.",
+      "Yes. As a National Trainer of JCI India, Suddha facilitates workshops across personal development, communication, leadership, professional etiquette, student effectiveness and corporate wellness—both online and on-site. Use the 'Request a Training Proposal' form for a tailored proposal.",
   },
   {
     id: "faq-india-classes",
     question: "How do the India Yoga Classes work?",
     answer:
-      "You can join live online batches or studio batches across morning, mid-morning and evening timings. Monthly and multi-month plans are available, and batch timings or prices can be updated directly from the admin panel.",
+      "You can join live online batches or studio batches across morning, mid-morning and evening timings. Monthly and multi-month plans are available, and batch timings and current fees are confirmed when you enquire.",
   },
   {
     id: "faq-equipment",
@@ -834,7 +797,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-payment",
     question: "How are payments handled securely?",
     answer:
-      "Payments are processed through Razorpay and verified cryptographically on the server before confirming any booking. International currency support (USD, GBP, AUD, AED) depends on Razorpay international activation.",
+      "Payments are processed securely through Razorpay. If your currency is not available at checkout, please message us on WhatsApp and we will help you complete your booking.",
   },
 ];
 

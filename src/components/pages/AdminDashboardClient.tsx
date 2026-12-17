@@ -300,7 +300,7 @@ export function AdminDashboardClient() {
             { id: "india", label: "Group Yoga & Attendance", icon: Users },
             { id: "credentials", label: "Credentials", icon: Award },
             { id: "testimonials", label: "Testimonials", icon: MessageSquare },
-            { id: "meetSuddha", label: "Meet Sudha", icon: ImageIcon },
+            { id: "meetSuddha", label: "Meet Suddha", icon: ImageIcon },
           ].map((t) => {
             const Icon = t.icon;
             return (

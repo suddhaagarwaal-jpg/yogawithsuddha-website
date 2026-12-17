@@ -70,7 +70,7 @@ export function ContactPageClient() {
               Connect Worldwide
             </span>
             <h1 className="font-display text-4xl font-semibold text-[#1D2722] sm:text-5xl">
-              Begin a Conversation with Sudha
+              Begin a Conversation with Suddha
             </h1>
             <p className="text-base leading-relaxed text-[#4A5750]">
               Whether you are in the USA, UK, Australia, UAE or India—book a
@@ -100,12 +100,6 @@ export function ContactPageClient() {
                 <Mail className="h-4 w-4 text-[#5B6D56]" />
                 <a href={`mailto:${BRAND_CONTACT.email}`} className="hover:underline">
                   {BRAND_CONTACT.email}
-                </a>
-              </p>
-              <p className="flex items-center gap-2 text-xs text-[#4A5750]">
-                <Mail className="h-3.5 w-3.5 text-[#5B6D56]" />
-                <a href={`mailto:${BRAND_CONTACT.secondaryEmail}`} className="hover:underline">
-                  {BRAND_CONTACT.secondaryEmail}
                 </a>
               </p>
               <p className="text-xs font-medium text-[#263B32]">

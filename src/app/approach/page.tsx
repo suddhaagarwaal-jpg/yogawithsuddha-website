@@ -23,7 +23,7 @@ export default function ApproachPage() {
           </h1>
           <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-[#4A5750] sm:text-lg">
             Sustainable wellbeing rarely comes from isolated exercises alone.
-            Across 15 years of coaching, Sudha Agarwaal has seen lasting balance
+            Across 15 years of coaching, Suddha Agarwaal has seen lasting balance
             emerge when five interconnected pillars work together in daily
             life.
           </p>

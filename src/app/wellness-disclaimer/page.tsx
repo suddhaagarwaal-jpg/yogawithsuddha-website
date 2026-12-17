@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Wellness & Medical Disclaimer" };
+export const metadata: Metadata = { title: "Wellness & Medical Disclaimer", description: "Wellness scope and medical disclaimer for Yoga with Suddha programmes." };
 
 export default function WellnessDisclaimerPage() {
   return (
@@ -16,7 +16,7 @@ export default function WellnessDisclaimerPage() {
           educational practices.
         </p>
         <p>
-          Sudha Agarwaal is a Yoga Trainer, Life Coach, Wellness &amp; Personal
+          Suddha Agarwaal is a Yoga Trainer, Life Coach, Wellness &amp; Personal
           Development Professional and JCI National Trainer of India. She is not
           a licensed physician, psychologist, psychiatrist or clinical mental
           health therapist.

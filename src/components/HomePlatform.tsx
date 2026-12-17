@@ -4,14 +4,13 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   Award,
-  Briefcase,
   Calendar,
   CheckCircle2,
-  Compass,
   PhoneCall,
   Play,
   ShieldCheck,
   Sparkles,
+  Star,
   X,
 } from "lucide-react";
 import Image from "next/image";
@@ -30,20 +29,19 @@ import {
   TiltCard3D,
 } from "@/components/motion/MotionPrimitives";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { LocalReelVideo } from "@/components/sections/LocalReelVideo";
 import { MeetSuddhaCollage } from "@/components/sections/MeetSuddhaCollage";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { useSiteModals } from "@/components/SiteShell";
 import {
   ABOUT_CONTENT,
   BRAND_CONTACT,
-  COACHING_PROCESS_STEPS,
   type CredentialItem,
   DEFAULT_MEET_SUDDHA_IMAGES,
   type FaqItem,
   FIVE_PILLARS,
   HERO_CONTENT,
   type MeetSuddhaImagesConfig,
-  SERVICE_DIVISIONS,
   type TestimonialItem,
 } from "@/data/site-content";
 import {
@@ -187,7 +185,7 @@ export function HomePlatform({
               className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#82927A]/35 bg-[#EDE8DD] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#263B32]"
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#B69B65]" />
-              <span>15+ Years Experience • Teaching Clients Worldwide</span>
+              <span>15 Years Experience • Live Online from India</span>
             </motion.span>
 
             <h1 className="font-display mt-5 text-[2.2rem] font-semibold leading-[1.08] tracking-tight text-[#1D2722] sm:text-5xl lg:text-[2.65rem] xl:text-[2.95rem]">
@@ -213,7 +211,7 @@ export function HomePlatform({
               }}
               className="mt-5 max-w-xl text-base leading-relaxed text-[#4A5750] sm:text-lg"
             >
-              Personalized online yoga and wellness coaching with Sudha: live
+              Personalized online yoga and wellness coaching with Suddha: live
               1:1 and small-group sessions, from anywhere in the world.
             </motion.p>
 
@@ -253,6 +251,27 @@ export function HomePlatform({
               Flexible timings for US, UK, Australia &amp; UAE time zones.
             </p>
 
+            <a
+              href={BRAND_CONTACT.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-[#263B32] underline-offset-4 hover:underline sm:text-sm"
+              aria-label={`Rated ${BRAND_CONTACT.googleRating} out of 5 from ${BRAND_CONTACT.googleReviewCountLabel} Google reviews — read them on Google`}
+            >
+              <span className="flex items-center gap-0.5" aria-hidden="true">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star
+                    key={i}
+                    className="h-3.5 w-3.5 fill-[#B69B65] text-[#B69B65]"
+                  />
+                ))}
+              </span>
+              <span>
+                {BRAND_CONTACT.googleRating} ·{" "}
+                {BRAND_CONTACT.googleReviewCountLabel} Google reviews
+              </span>
+            </a>
+
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -269,12 +288,6 @@ export function HomePlatform({
                 </span>
                 <span>Watch Welcome Message</span>
               </button>
-              <Link
-                href="/training-workshops"
-                className="text-xs font-semibold text-[#5B6D56] underline underline-offset-4 hover:text-[#263B32]"
-              >
-                Corporate Training &rarr;
-              </Link>
             </motion.div>
           </div>
 
@@ -322,7 +335,7 @@ export function HomePlatform({
               <div
                 key={stat.label}
                 data-stagger-item
-                className="rounded-3xl border border-[#82927A]/20 bg-[#FFFEFA] p-6 shadow-sm"
+                className="premium-lift rounded-3xl border border-[#82927A]/20 bg-[#FFFEFA] p-6 shadow-sm"
               >
                 <p className="font-display text-4xl font-semibold text-[#263B32]">
                   <AnimatedCounter target={stat.target} suffix={stat.suffix} />
@@ -352,19 +365,19 @@ export function HomePlatform({
             {/* Right Column (~55%): Short Intro, 2x2 Chips & Aligned CTAs */}
             <FadeInUp className="space-y-4">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#82927A]/30 bg-[#EDE8DD] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#263B32]">
-                <span>MEET SUDHA &bull; 15+ YEARS EXPERIENCE</span>
+                <span>MEET SUDDHA &bull; 15+ YEARS EXPERIENCE</span>
               </span>
 
               <h2 className="font-display text-3xl font-semibold text-[#1D2722] sm:text-4xl lg:text-5xl">
-                Meet Sudha Agarwal
+                Meet Suddha Agarwaal
               </h2>
 
               <p className="text-sm font-semibold text-[#5B6D56] sm:text-base">
-                Certified Yoga Trainer | Life Coach | JCI International Soft Skills Trainer
+                Certified Yoga Trainer | Life Coach | JCI National Trainer of India
               </p>
 
               <p className="text-base leading-relaxed text-[#4A5750]">
-                Hi, I&apos;m Sudha. I help adults aged 35 to 75 feel stronger,
+                Hi, I&apos;m Suddha. I help adults aged 35 to 75 feel stronger,
                 lighter and healthier through personalized online yoga and
                 wellness coaching.
               </p>
@@ -399,7 +412,7 @@ export function HomePlatform({
                     href="/about"
                     className="inline-flex items-center gap-2 rounded-full bg-[#263B32] px-6 py-3 text-sm font-semibold text-[#F8F6F0] transition-colors hover:bg-[#1B2B24]"
                   >
-                    <span>Read Sudha&apos;s Story</span>
+                    <span>Read Suddha&apos;s Story</span>
                     <ArrowRight className="h-4 w-4 text-[#B69B65]" />
                   </Link>
                 </MagneticButton>
@@ -410,11 +423,108 @@ export function HomePlatform({
                     className="inline-flex items-center gap-2 rounded-full border border-[#82927A]/40 bg-[#FFFEFA] px-6 py-3 text-sm font-semibold text-[#263B32] transition-colors hover:bg-[#EDE8DD]"
                   >
                     <Calendar className="h-4 w-4 text-[#82927A]" />
-                    <span>Book a Free Trial Session</span>
+                    <span>Book a Trial Session</span>
                   </button>
                 </MagneticButton>
               </div>
             </FadeInUp>
+          </div>
+        </div>
+      </section>
+
+      {/* Meet Suddha on video + premium practice gallery */}
+      <section className="bg-[#FFFEFA] py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <FadeInUp className="lg:col-span-7">
+              <span className="inline-block rounded-full border border-[#82927A]/30 bg-[#EDE8DD] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B6D56]">
+                Meet Suddha
+              </span>
+              <h2 className="font-display mt-4 text-3xl font-semibold leading-tight text-[#1D2722] sm:text-4xl">
+                A balanced approach,{" "}
+                <span className="italic font-normal text-[#5B6D56]">
+                  taught personally.
+                </span>
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#4A5750]">
+                Weight management is not about starving yourself. Suddha
+                Agarwaal teaches a steadier way — consistent yoga, mindful
+                eating habits, breathwork and lifestyle guidance, live online
+                for students in India and around the world.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3.5">
+                <MagneticButton>
+                  <button
+                    type="button"
+                    onClick={() => setVideoOpen(true)}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#263B32] px-6 py-3 text-sm font-semibold text-[#F8F6F0] transition-colors hover:bg-[#1B2B24]"
+                  >
+                    <Play className="h-4 w-4 fill-current text-[#B69B65]" />
+                    <span>Watch Suddha&apos;s Welcome Video</span>
+                  </button>
+                </MagneticButton>
+                <Link
+                  href="https://instagram.com/yogawithsuddha"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-semibold text-[#263B32] underline decoration-[#B69B65] decoration-2 underline-offset-4 hover:text-[#5B6D56]"
+                >
+                  @yogawithsuddha on Instagram
+                </Link>
+              </div>
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {[
+                  {
+                    src: "/images/suddha-dancer-original.jpg",
+                    alt: "Suddha Agarwaal practising a standing balance posture",
+                    caption: "Balance & Focus",
+                  },
+                  {
+                    src: "/images/suddha-online-teaching-frame.jpg",
+                    alt: "Suddha Agarwaal teaching a live online session",
+                    caption: "Live Online Teaching",
+                  },
+                  {
+                    src: "/images/suddha-breathwork-original.jpg",
+                    alt: "Suddha Agarwaal practising breathwork with a raised arm",
+                    caption: "Breathwork",
+                  },
+                  {
+                    src: "/images/suddha-intro-frame.jpg",
+                    alt: "Suddha Agarwaal speaking to camera in her welcome video",
+                    caption: "Meet Suddha",
+                  },
+                ].map((photo) => (
+                  <figure
+                    key={photo.src}
+                    className="premium-lift group overflow-hidden rounded-3xl border border-[#82927A]/20 bg-[#EDE8DD] shadow-sm"
+                  >
+                    <div className="relative aspect-[4/5] overflow-hidden">
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 640px) 50vw, 220px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <figcaption className="px-3 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-[#263B32]">
+                      {photo.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </FadeInUp>
+            <div className="mx-auto w-full max-w-sm lg:col-span-5">
+              <LocalReelVideo
+                videoSrc="/videos/suddha-intro.mp4"
+                posterSrc="/images/suddha-intro-frame.jpg"
+                title="Meet Suddha Agarwaal"
+                eyebrow="Meet Suddha Agarwaal"
+                caption="A personal welcome from Suddha Agarwaal, in her own words."
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -541,13 +651,10 @@ export function HomePlatform({
                     One-Time 60-Minute Session (USA, UK, AU, UAE)
                   </span>
                   <h3 className="font-display mt-2 text-2xl font-semibold text-[#1D2722]">
-                    Introductory Session with Sudha
+                    Introductory Session with Suddha
                   </h3>
                   <p className="font-display mt-4 text-4xl font-semibold text-[#263B32]">
-                    {formatFixedPrice(trialPrice, market.currency)}{" "}
-                    <span className="font-sans text-xs font-normal text-[#4A5750]">
-                      {market.currency}
-                    </span>
+                    {formatFixedPrice(trialPrice, market.currency)}
                   </p>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-[#4A5750]">
                     {toUsHomepageText(catalog.trialSession.description)} Credited
@@ -588,7 +695,7 @@ export function HomePlatform({
                         href="/contact"
                         className="inline-flex w-full items-center justify-center rounded-full border border-[#263B32] py-3 text-sm font-semibold text-[#263B32] transition-colors hover:bg-[#263B32] hover:text-[#F8F6F0]"
                       >
-                        Contact Sudha Directly
+                        Contact Suddha Directly
                       </Link>
                     </MagneticButton>
                   </div>
@@ -606,10 +713,7 @@ export function HomePlatform({
                   {toUsHomepageText(catalog.privateCoaching.title)}
                 </h3>
                 <p className="font-display mt-4 text-4xl font-semibold text-[#E2D4B7]">
-                  {formatFixedPrice(privatePrice, market.currency)}{" "}
-                  <span className="font-sans text-xs font-normal text-[#F8F6F0]/80">
-                    {market.currency}
-                  </span>
+                  {formatFixedPrice(privatePrice, market.currency)}
                 </p>
                 <p className="mt-1 text-xs text-[#E2D4B7]">
                   {catalog.privateCoaching.totalSessions} sessions ×{" "}
@@ -674,6 +778,14 @@ export function HomePlatform({
                     ? "Includes 7 AM Unisex and 11 AM Female-Only batches."
                     : "Displayed in your local time zone on registration."}
                 </p>
+                {!isIndia && (
+                  <p className="mt-2 rounded-2xl bg-[#EDE8DD] px-4 py-3 text-xs leading-relaxed text-[#263B32]">
+                    In December, 7:00 AM IST is the previous evening in the
+                    USA and lunchtime in Sydney; 11:00 AM IST is 9:30 AM in
+                    Dubai and 4:30 PM in Sydney. Times shift when clocks
+                    change — your local time is shown on registration.
+                  </p>
+                )}
                 <div className="mt-6">
                   <MagneticButton className="w-full">
                     <Link
@@ -746,9 +858,9 @@ export function HomePlatform({
                 Certifications &amp; Professional Credentials
               </h2>
               <p className="mt-3 text-base text-[#4A5750]">
-                Grounded in 15+ years of accredited yoga education, leadership
-                training with JCI India, and holistic personal development
-                credentials.
+                312-hour yoga teacher training, JCI India national trainer
+                recognition, and 15 years across yoga, wellness and personal
+                development.
               </p>
             </div>
 
@@ -816,8 +928,7 @@ export function HomePlatform({
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base text-[#F8F6F0]/85">
             Schedule your 60-minute introductory trial session in your local
-            time zone, book a Free Discovery Call, or inquire about
-            institutional training workshops.
+            time zone, or book a Free Discovery Call.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3.5">
             <MagneticButton>
@@ -840,15 +951,6 @@ export function HomePlatform({
                 <span>Book a Free Discovery Call</span>
               </button>
             </MagneticButton>
-            <MagneticButton>
-              <Link
-                href="/training-workshops"
-                className="inline-flex items-center gap-2 rounded-full border border-[#F8F6F0]/35 px-7 py-3.5 text-sm font-semibold text-[#F8F6F0] transition-colors hover:bg-[#F8F6F0]/10"
-              >
-                <Briefcase className="h-4 w-4 text-[#B69B65]" />
-                <span>Inquire About Training</span>
-              </Link>
-            </MagneticButton>
           </div>
         </div>
       </section>
@@ -858,7 +960,7 @@ export function HomePlatform({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Welcome message from Sudha Agarwaal"
+          aria-label="Welcome message from Suddha Agarwaal"
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#1B2B24]/82 p-4 backdrop-blur-sm sm:p-6 md:p-8"
           onClick={() => setVideoOpen(false)}
         >

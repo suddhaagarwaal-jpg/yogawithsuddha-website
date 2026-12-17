@@ -552,10 +552,7 @@ export function BookingModal({
                 <div className="flex justify-between border-t border-[#82927A]/15 pt-3 items-baseline">
                   <strong>Net Payable</strong>
                   <span className="font-display text-3xl font-semibold text-[#263B32]">
-                    {formatFixedPrice(finalPriceMinor, market.currency)}{" "}
-                    <span className="text-xs font-sans font-normal text-[#4A5750]">
-                      {market.currency}
-                    </span>
+                    {formatFixedPrice(finalPriceMinor, market.currency)}
                   </span>
                 </div>
               </div>
@@ -591,8 +588,7 @@ export function BookingModal({
                         {formatFixedPrice(
                           orderInfo.amountMinor,
                           market.currency
-                        )}{" "}
-                        {orderInfo.currency}
+                        )}
                       </strong>
                       .
                     </p>

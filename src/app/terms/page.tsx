@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Terms & Conditions" };
+export const metadata: Metadata = { title: "Terms & Conditions", description: "Terms for using the Yoga with Suddha website, bookings and programmes." };
 
 export default function TermsPage() {
   return (
@@ -16,7 +16,7 @@ export default function TermsPage() {
         </p>
         <p>
           Participants are responsible for ensuring they have medical clearance
-          for physical movement where appropriate and for informing Sudha
+          for physical movement where appropriate and for informing Suddha
           Agarwaal of any injuries, surgeries or mobility restrictions prior to
           practice.
         </p>

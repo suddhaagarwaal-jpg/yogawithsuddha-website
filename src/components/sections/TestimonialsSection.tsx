@@ -4,10 +4,12 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   Maximize2,
   Play,
   Quote,
   ShieldCheck,
+  Star,
   Video,
   X,
 } from "lucide-react";
@@ -20,7 +22,8 @@ import {
   BotanicalLineSvg,
   MagneticButton,
 } from "@/components/motion/MotionPrimitives";
-import { ABOUT_CONTENT, type TestimonialItem } from "@/data/site-content";
+import { LocalReelVideo } from "@/components/sections/LocalReelVideo";
+import { ABOUT_CONTENT, BRAND_CONTACT, type TestimonialItem } from "@/data/site-content";
 
 interface TestimonialsSectionProps {
   testimonials: TestimonialItem[];
@@ -151,7 +154,7 @@ export function TestimonialsSection({
                     className="inline-flex items-center gap-2.5 rounded-full bg-[#263B32] px-6 py-3 text-sm font-semibold text-[#F8F6F0] shadow-sm transition-colors hover:bg-[#1B2B24]"
                   >
                     <Play className="h-4 w-4 fill-current text-[#B69B65]" />
-                    <span>Watch Sudha&apos;s Welcome Video</span>
+                    <span>Watch Suddha&apos;s Welcome Video</span>
                   </button>
                 </MagneticButton>
                 {!isHomeSection && (
@@ -198,7 +201,7 @@ export function TestimonialsSection({
                   <button
                     type="button"
                     onClick={() => setInlinePlaying(true)}
-                    aria-label="Play Sudha's welcome video"
+                    aria-label="Play Suddha's welcome video"
                     className="group relative block h-full w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B69B65]"
                   >
                     <Image
@@ -245,6 +248,9 @@ export function TestimonialsSection({
               </div>
             </div>
           </div>
+        </div>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <InstagramStudentWords compact={isHomeSection} />
         </div>
       </section>
     );
@@ -443,6 +449,10 @@ export function TestimonialsSection({
         </div>
       </div>
 
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <InstagramStudentWords compact={isHomeSection} />
+      </div>
+
       {/* Full-Screen Video-Only Pop-Up Portal */}
       {isClient &&
         createPortal(
@@ -508,5 +518,157 @@ export function TestimonialsSection({
           document.body
         )}
     </section>
+  );
+}
+
+
+/**
+ * Real student-testimonial Reels from @yogawithsuddha, hosted locally
+ * like the other video testimonials. Audited 17 Dec 2026 across 247 posts,
+ * then Jigisha Pujara and Anushika Bhatia added at Suddha's request.
+ * Renuka Ben videos were removed 17 Dec 2026 at Suddha's request
+ * (she identified them as AI-made; originals only on the site).
+ * Homepage leads with the most-watched client story and
+ * Anushika Bhatia, whose online + studio experience is the strongest
+ * online-student proof available. Jigisha Pujara is testimonials-page
+ * only: her Reel/caption uses "medicine-free life" wording, a
+ * medical-claims risk for international visitors, so it is not featured
+ * on the homepage. No quotes are invented here — students speak in
+ * their own words. Homepage shows two; the page shows the full set.
+ */
+/**
+ * Google Business Profile trust banner. Verified 17 Dec 2026: "Yoga with
+ * Suddha" (ISCON Platinum, Bopal, Ahmedabad) rated 4.9 from 77 Google
+ * reviews. Copy uses "75+" so it stays honest as reviews grow; no
+ * individual review text is copied here — visitors read them on Google.
+ */
+function GoogleReviewsBanner() {
+  return (
+    <div className="mb-12 flex flex-col items-center gap-5 rounded-[1.75rem] border border-[#82927A]/25 bg-[#FFFEFA] px-6 py-7 text-center shadow-[0_20px_50px_-24px_rgba(38,59,50,0.22)] sm:flex-row sm:justify-between sm:px-9 sm:text-left">
+      <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-5">
+        <div
+          className="flex items-center gap-1"
+          role="img"
+          aria-label={`Rated ${BRAND_CONTACT.googleRating} out of 5 on Google`}
+        >
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Star
+              key={i}
+              aria-hidden="true"
+              className="h-5 w-5 fill-[#B69B65] text-[#B69B65]"
+            />
+          ))}
+        </div>
+        <div>
+          <p className="font-display text-xl font-semibold leading-tight text-[#1D2722] sm:text-2xl">
+            {BRAND_CONTACT.googleRating} from{" "}
+            {BRAND_CONTACT.googleReviewCountLabel} Google reviews
+          </p>
+          <p className="mt-1 text-sm text-[#4A5750]">
+            Yoga with Suddha on Google — rated by students, as shown on our
+            Google profile.
+          </p>
+        </div>
+      </div>
+      <a
+        href={BRAND_CONTACT.googleReviewsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#263B32] px-6 py-3 text-sm font-semibold text-[#F8F6F0] shadow-sm transition-colors hover:bg-[#1B2B24]"
+      >
+        <span>Read reviews on Google</span>
+        <ExternalLink className="h-4 w-4 text-[#B69B65]" aria-hidden="true" />
+      </a>
+    </div>
+  );
+}
+
+function InstagramStudentWords({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className="mx-auto mt-14 max-w-6xl">
+      <GoogleReviewsBanner />
+      <div className="text-center">
+        <span className="inline-block rounded-full border border-[#82927A]/30 bg-[#F8F6F0] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B6D56]">
+          Student Words
+        </span>
+        <h3 className="font-display mt-4 text-2xl font-semibold leading-tight text-[#1D2722] sm:text-3xl">
+          Hear it from Suddha&apos;s students
+        </h3>
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#4A5750] sm:text-base">
+          Real testimonial Reels first shared on{" "}
+          <a
+            href={BRAND_CONTACT.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#263B32] underline decoration-[#B69B65] decoration-2 underline-offset-4 hover:text-[#5B6D56]"
+          >
+            @yogawithsuddha
+          </a>
+          . Individual experiences vary and are not a promise of the same
+          result for every client.
+        </p>
+      </div>
+      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <LocalReelVideo
+          videoSrc="/videos/testimonial-real-stories.mp4"
+          posterSrc="/images/testimonial-real-stories-poster.jpg"
+          reelUrl="https://www.instagram.com/reel/Dbdcj1cIqLX/"
+          title="Real stories, real results"
+          caption="A student's own account of her journey with Suddha Agarwaal — our most-watched client story on Instagram."
+        />
+        <LocalReelVideo
+          videoSrc="/videos/testimonial-anushika-bhatia.mp4"
+          posterSrc="/images/testimonial-anushika-bhatia-poster.jpg"
+          reelUrl="https://www.instagram.com/reel/DSVPTiJjZdZ/"
+          title="Anushika Bhatia — online + studio student"
+          caption="Anushika Bhatia practised online before joining in the studio, and shares how personal attention stayed the same in both."
+        />
+        {!compact && (
+          <>
+            <LocalReelVideo
+              videoSrc="/videos/testimonial-member-voices.mp4"
+              posterSrc="/images/testimonial-member-voices-poster.jpg"
+              reelUrl="https://www.instagram.com/reel/DZuchW4o4M8/"
+              title="Unscripted member voices"
+              caption="Members speaking spontaneously at the one-year wellness celebration — no rehearsals, no scripts."
+            />
+            <LocalReelVideo
+              videoSrc="/videos/testimonial-sangeeta-kotecha.mp4"
+              posterSrc="/images/testimonial-sangeeta-kotecha-poster.jpg"
+              reelUrl="https://www.instagram.com/reel/Dba70F-oPpk/"
+              title="Sangeeta Kotecha's tribute"
+              caption="Student Sangeeta Kotecha's heartfelt poem and blessings for her teacher."
+            />
+            <LocalReelVideo
+              videoSrc="/videos/testimonial-jigisha-pujara.mp4"
+              posterSrc="/images/testimonial-jigisha-pujara-poster.jpg"
+              reelUrl="https://www.instagram.com/reel/DSmu3ZciIoS/"
+              title="Jigisha Pujara shares her experience"
+              caption="Jigisha Pujara, a student of several months, speaks about her progress in the postures and the personal attention she receives."
+            />
+            <figure className="flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-[#82927A]/25 bg-[#263B32] p-6 text-[#F8F6F0] shadow-[0_20px_50px_-24px_rgba(38,59,50,0.35)] sm:p-7">
+              <div>
+                <Quote className="h-6 w-6 text-[#B69B65]" />
+                <blockquote className="font-display mt-4 text-2xl font-normal leading-relaxed">
+                  &ldquo;After every session, I feel calm, peaceful, and full
+                  of positive energy.&rdquo;
+                </blockquote>
+                <figcaption className="mt-4 text-sm text-[#F8F6F0]/80">
+                  Sumita — nine-month yoga journey with Yoga with Suddha
+                </figcaption>
+              </div>
+              <a
+                href="https://www.instagram.com/p/DT38vIUjcLC/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-[#B69B65] hover:text-[#F8F6F0]"
+              >
+                Originally on Instagram @yogawithsuddha
+              </a>
+            </figure>
+          </>
+        )}
+      </div>
+    </div>
   );
 }

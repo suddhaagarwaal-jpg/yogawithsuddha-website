@@ -17,16 +17,18 @@ interface SiteHeaderProps {
 
 const CENTER_NAV = [
   { label: "Home", href: "/" },
-  { label: "About Sudha", href: "/about" },
+  { label: "About Suddha", href: "/about" },
   { label: "My Approach", href: "/approach" },
   { label: "Wellness Coaching", href: "/wellness-coaching" },
-  { label: "Training & Workshops", href: "/training-workshops" },
   { label: "Online Programs", href: "/#programs" },
+  { label: "India Classes", href: "/india-yoga-classes" },
   { label: "Credentials", href: "/credentials" },
 ];
 
 const DRAWER_NAV = [
   ...CENTER_NAV,
+  { label: "Testimonials", href: "/testimonials" },
+  { label: "Training & Workshops", href: "/training-workshops" },
   { label: "Contact", href: "/contact" },
 ];
 

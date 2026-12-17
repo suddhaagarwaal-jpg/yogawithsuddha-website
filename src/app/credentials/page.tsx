@@ -6,7 +6,7 @@ import { getCredentialsList } from "@/lib/platform-store";
 export const metadata: Metadata = {
   title: "Credentials & Qualifications",
   description:
-    "Verified certifications, yoga teacher training, JCI National Trainer qualification, mindset education and personal meditation practice of Sudha Agarwaal.",
+    "Verified certifications, yoga teacher training, JCI National Trainer qualification, mindset education and personal meditation practice of Suddha Agarwaal.",
 };
 
 export const dynamic = "force-dynamic";
@@ -31,12 +31,11 @@ export default async function CredentialsPage() {
             issuing organisation, completion date and factual scope. Click any
             certificate image to enlarge and inspect it clearly.
           </p>
-          <div className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-[#82927A]/20 bg-[#FFFEFA] px-4 py-2.5 text-xs text-[#4A5750]">
-            <ShieldCheck className="h-4 w-4 text-[#5B6D56]" />
+          <div className="mt-5 flex items-start gap-2 rounded-2xl text-left border border-[#82927A]/20 bg-[#FFFEFA] px-4 py-2.5 text-xs text-[#4A5750]">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#5B6D56]" />
             <span>
-              Additional verified qualifications (including Kids Yoga and
-              specialist trainings) can be added directly via the Admin
-              Dashboard as certificates are supplied.
+              Additional verified qualifications and specialist trainings
+              will be added here as certificates are supplied.
             </span>
           </div>
         </div>

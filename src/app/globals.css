@@ -37,6 +37,63 @@
 html {
   scroll-padding-top: 5.5rem;
   overflow-x: clip;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Cinematic editorial typography: balanced headlines, calmer body copy */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Accessible, on-brand keyboard focus (Apple-style clarity) */
+:focus-visible {
+  outline: 2px solid var(--brand-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+:where(a, button) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+ * Premium card micro-interaction: gentle lift + deepening shadow.
+ * Pointer-fine only so touch devices never get stuck hover states;
+ * neutralised under prefers-reduced-motion below.
+ */
+.premium-lift {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .premium-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -24px rgba(38, 59, 50, 0.28);
+    border-color: rgba(182, 155, 101, 0.55);
+  }
+}
+
+/* Slow, elegant image settle inside media cards */
+.premium-media img {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .premium-media:hover img {
+    transform: scale(1.035);
+  }
 }
 
 @keyframes gradientAura {

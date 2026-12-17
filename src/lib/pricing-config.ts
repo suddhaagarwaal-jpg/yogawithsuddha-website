@@ -139,9 +139,9 @@ export const DEFAULT_PRICING_CATALOG: PricingCatalogConfig = {
     ],
   },
   trialSession: {
-    title: "Book a 60-Minute Introductory Session with Sudha",
+    title: "Book a 60-Minute Introductory Session with Suddha",
     description:
-      "Experience a personalised introductory session with Sudha. Discuss your wellness goals, experience the coaching approach and understand whether the programme is suitable for you.",
+      "Experience a personalised introductory session with Suddha. Discuss your wellness goals, experience the coaching approach and understand whether the programme is suitable for you.",
     durationMin: 60,
     pricesMinor: {
       USA: 2500, // $25 USD

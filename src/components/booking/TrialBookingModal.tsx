@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { BRAND_CONTACT } from "@/data/site-content";
 import {
   formatFixedPrice,
   MARKET_COUNTRIES,
@@ -352,7 +353,7 @@ export function TrialBookingModal({
                       {trialPriceFormatted}
                     </p>
                     <p className="text-[11px] text-[#4A5750]">
-                      {market.currency}
+                      60-minute private session
                     </p>
                   </div>
                 </div>
@@ -361,7 +362,7 @@ export function TrialBookingModal({
                 <p className="rounded-xl border border-[#82927A]/20 bg-[#EDE8DD] px-3.5 py-2.5 text-xs text-[#263B32]">
                   Introductory 60-minute trial sessions are exclusively for{" "}
                   <strong>USA, UK, Australia &amp; UAE / Dubai</strong>{" "}
-                  clients. Slots automatically exclude Sudha&apos;s 7:00–8:00 AM
+                  clients. Slots automatically exclude Suddha&apos;s 7:00–8:00 AM
                   IST &amp; 11:00–12:00 PM IST group classes and all
                   already-booked sessions.
                 </p>
@@ -413,10 +414,25 @@ export function TrialBookingModal({
                       Loading real-time availability...
                     </p>
                   ) : availableDates.length === 0 ? (
-                    <p className="text-sm text-[#4A5750]">
-                      No available trial dates in the next 3 weeks. Please check
-                      back shortly or contact Sudha.
-                    </p>
+                    <div className="rounded-2xl border border-[#B69B65]/45 bg-[#EDE8DD] p-4">
+                      <p className="text-sm font-semibold text-[#263B32]">
+                        No available trial dates in the next 3 weeks.
+                      </p>
+                      <p className="mt-1 text-sm leading-relaxed text-[#4A5750]">
+                        No slot suits you? Message Suddha on WhatsApp and we
+                        will help you find a suitable time.
+                      </p>
+                      <a
+                        href={`${BRAND_CONTACT.whatsappHref}?text=${encodeURIComponent(
+                          "Namaste Suddha, I would like to book a trial session. Please share suitable times for my time zone."
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 inline-flex items-center justify-center rounded-full bg-[#263B32] px-5 py-2.5 text-sm font-semibold text-[#F8F6F0] transition-colors hover:bg-[#1B2B24]"
+                      >
+                        Message on WhatsApp
+                      </a>
+                    </div>
                   ) : (
                     <div className="flex flex-wrap gap-2">
                       {availableDates.slice(0, 12).map((dateStr) => {
@@ -486,7 +502,7 @@ export function TrialBookingModal({
               <div className="space-y-4">
                 <div className="rounded-2xl border border-[#82927A]/18 bg-[#EDE8DD] p-4 text-xs space-y-1">
                   <p className="font-semibold text-[#263B32]">
-                    Selected Appointment ({trialPriceFormatted} {market.currency})
+                    Selected Appointment ({trialPriceFormatted})
                   </p>
                   <p className="text-[#1D2722]">
                     Your Local Time: <strong>{selectedSlot.clientDateDisplay}</strong>,{" "}
@@ -618,8 +634,7 @@ export function TrialBookingModal({
                       {formatFixedPrice(
                         orderState.amountMinor,
                         orderState.currency as typeof market.currency
-                      )}{" "}
-                      {orderState.currency}
+                      )}
                     </p>
                     <button
                       type="button"
@@ -639,7 +654,7 @@ export function TrialBookingModal({
                       Trial order <code>{orderState.razorpayOrderId}</code>{" "}
                       ready for{" "}
                       <strong>
-                        {trialPriceFormatted} {orderState.currency}
+                        {trialPriceFormatted}
                       </strong>
                       .
                     </p>

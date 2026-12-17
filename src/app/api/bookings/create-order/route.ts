@@ -123,7 +123,7 @@ export async function POST(request: Request) {
         return NextResponse.json(
           {
             error:
-              "Unable to create Razorpay order for the selected currency. Please confirm international currency activation in your Razorpay dashboard or contact Sudha for an approved payment link.",
+              "Unable to create Razorpay order for the selected currency. Please confirm international currency activation in your Razorpay dashboard or contact Suddha for an approved payment link.",
             details: errorMessage,
           },
           { status: 422 }
