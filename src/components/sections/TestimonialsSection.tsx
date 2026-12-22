@@ -650,6 +650,13 @@ function InstagramStudentWords({ compact = false }: { compact?: boolean }) {
             </figcaption>
           </div>
         </figure>
+        <LocalReelVideo
+          videoSrc="/videos/testimonial-rashmi-soni.mp4"
+          posterSrc="/images/testimonial-rashmi-soni-poster.jpg"
+          reelUrl="https://www.instagram.com/reel/DhQST9ruFne/"
+          title="Rashmi Soni — Ahmedabad, online student, 4 months"
+          caption="Rashmi Soni, learning online for four months, shares in her own words how her leg, joint and back pain have eased, with diet guidance and fresher, less tired mornings."
+        />
         {!compact && (
           <>
             <LocalReelVideo
