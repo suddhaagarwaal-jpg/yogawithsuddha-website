@@ -623,6 +623,33 @@ function InstagramStudentWords({ compact = false }: { compact?: boolean }) {
           title="Anushika Bhatia — online + studio student"
           caption="Anushika Bhatia practised online before joining in the studio, and shares how personal attention stayed the same in both."
         />
+        <figure className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[#82927A]/25 bg-[#FFFEFA] shadow-[0_20px_50px_-24px_rgba(38,59,50,0.22)]">
+          <div className="relative aspect-[4/3] overflow-hidden">
+            <Image
+              src="/images/testimonial-divya-bhojwani-poster.jpg"
+              alt="Divya Bhojwani, online yoga student from Navi Mumbai"
+              fill
+              loading="lazy"
+              sizes="(max-width: 640px) 100vw, 33vw"
+              className="object-cover object-[center_22%]"
+            />
+          </div>
+          <div className="flex flex-1 flex-col p-6">
+            <Quote className="h-6 w-6 text-[#B69B65]" />
+            <blockquote className="mt-3 flex-1 text-base leading-relaxed text-[#263B32]">
+              &ldquo;Your classes have really helped me relax my mind, improve
+              my flexibility, work on my weight loss, and feel more energetic.
+              One thing I really love is that your classes are never boring
+              — there&apos;s always something new to learn.&rdquo;
+            </blockquote>
+            <figcaption className="mt-4 text-sm text-[#4A5750]">
+              <span className="font-semibold text-[#1D2722]">
+                Divya Bhojwani
+              </span>{" "}
+              — Navi Mumbai, online student since Feb 2025, in her own words
+            </figcaption>
+          </div>
+        </figure>
         {!compact && (
           <>
             <LocalReelVideo
