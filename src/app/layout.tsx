@@ -51,9 +51,9 @@ export const metadata: Metadata = {
       "Personalised yoga, holistic wellness, lifestyle coaching, mindset development and professional learning with Suddha Agarwaal.",
     images: [
       {
-        url: "/images/suddha-dancer-original.jpg",
+        url: "/images/og-suddha-standing-white.jpg",
         width: 1200,
-        height: 1600,
+        height: 630,
         alt: "Suddha Agarwaal — Yoga with Suddha",
       },
     ],
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     title: "Yoga with Suddha | Wellness Coaching & Personal Growth",
     description:
       "15 years of experience in yoga, wellness, mindset development and leadership training.",
-    images: ["/images/suddha-dancer-original.jpg"],
+    images: ["/images/og-suddha-standing-white.jpg"],
   },
   robots: {
     index: true,
