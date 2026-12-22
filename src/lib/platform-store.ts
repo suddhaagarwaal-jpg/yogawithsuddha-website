@@ -237,16 +237,32 @@ export async function getWellnessCoachingConfig(): Promise<WellnessCoachingConfi
 function normalizeMeetSuddhaImages(
   raw: Partial<MeetSuddhaImagesConfig> | null | undefined
 ): MeetSuddhaImagesConfig {
+  // Photo plan approved 22 Dec 2026: stored values equal to the previous
+  // defaults (incl. the unconfirmed online-teaching frame) are treated as
+  // unset so the new originals show without an admin edit. Any other
+  // admin-chosen image is respected.
+  const LEGACY_DEFAULTS = new Set([
+    "/images/suddha-intro-frame.jpg",
+    "/images/suddha-online-teaching-frame.jpg",
+  ]);
+  const rawImg1 =
+    typeof raw?.image1Url === "string" ? raw.image1Url.trim() : "";
   const img1 =
-    typeof raw?.image1Url === "string" && raw.image1Url.trim()
-      ? raw.image1Url.trim()
+    rawImg1 && !LEGACY_DEFAULTS.has(rawImg1)
+      ? rawImg1
       : DEFAULT_MEET_SUDDHA_IMAGES.image1Url;
 
+  const rawImg2 =
+    raw && "image2Url" in raw && typeof raw.image2Url === "string"
+      ? raw.image2Url.trim()
+      : "";
   const img2 =
     raw && "image2Url" in raw
-      ? typeof raw.image2Url === "string" && raw.image2Url.trim()
-        ? raw.image2Url.trim()
-        : null
+      ? rawImg2 && !LEGACY_DEFAULTS.has(rawImg2)
+        ? rawImg2
+        : rawImg2
+          ? DEFAULT_MEET_SUDDHA_IMAGES.image2Url
+          : null
       : DEFAULT_MEET_SUDDHA_IMAGES.image2Url;
 
   return { image1Url: img1, image2Url: img2 };
