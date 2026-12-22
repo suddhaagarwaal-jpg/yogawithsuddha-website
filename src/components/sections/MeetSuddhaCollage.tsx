@@ -68,7 +68,7 @@ export function MeetSuddhaCollage({
           {/* Floating Experience Pill */}
           <span className="pointer-events-none absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-[#82927A]/35 bg-[#EDE8DD]/95 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#263B32] shadow-[0_10px_28px_-8px_rgba(29,39,34,0.28)] backdrop-blur-sm sm:top-5 sm:left-5">
             <Sparkles className="h-3 w-3 shrink-0 text-[#B69B65]" />
-            <span>15+ Years Experience</span>
+            <span>15 Years Coaching Experience</span>
           </span>
         </div>
 

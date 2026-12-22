@@ -613,15 +613,15 @@ function InstagramStudentWords({ compact = false }: { compact?: boolean }) {
           videoSrc="/videos/testimonial-real-stories.mp4"
           posterSrc="/images/testimonial-real-stories-poster.jpg"
           reelUrl="https://www.instagram.com/reel/Dbdcj1cIqLX/"
-          title="Real stories, real results"
+          title="A student's story, in her own words"
           caption="A student's own account of her journey with Suddha Agarwaal — our most-watched client story on Instagram."
         />
         <LocalReelVideo
           videoSrc="/videos/testimonial-anushika-bhatia.mp4"
           posterSrc="/images/testimonial-anushika-bhatia-poster.jpg"
           reelUrl="https://www.instagram.com/reel/DSVPTiJjZdZ/"
-          title="Anushika Bhatia — online + studio student"
-          caption="Anushika Bhatia practised online before joining in the studio, and shares how personal attention stayed the same in both."
+          title="Anushika Bhatia — Ahmedabad, online + studio student"
+          caption="Anushika Bhatia, from Suddha's Ahmedabad society, practised online before joining in the studio, and shares how personal attention stayed the same in both."
         />
         <figure className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[#82927A]/25 bg-[#FFFEFA] shadow-[0_20px_50px_-24px_rgba(38,59,50,0.22)]">
           <div className="relative aspect-[4/3] overflow-hidden">
@@ -656,14 +656,14 @@ function InstagramStudentWords({ compact = false }: { compact?: boolean }) {
               videoSrc="/videos/testimonial-member-voices.mp4"
               posterSrc="/images/testimonial-member-voices-poster.jpg"
               reelUrl="https://www.instagram.com/reel/DZuchW4o4M8/"
-              title="Unscripted member voices"
+              title="Ahmedabad studio members, unscripted"
               caption="Members speaking spontaneously at the one-year wellness celebration — no rehearsals, no scripts."
             />
             <LocalReelVideo
               videoSrc="/videos/testimonial-sangeeta-kotecha.mp4"
               posterSrc="/images/testimonial-sangeeta-kotecha-poster.jpg"
               reelUrl="https://www.instagram.com/reel/Dba70F-oPpk/"
-              title="Sangeeta Kotecha's tribute"
+              title="Sangeeta Kotecha — student tribute"
               caption="Student Sangeeta Kotecha's heartfelt poem and blessings for her teacher."
             />
             <LocalReelVideo
@@ -671,7 +671,7 @@ function InstagramStudentWords({ compact = false }: { compact?: boolean }) {
               posterSrc="/images/testimonial-jigisha-pujara-poster.jpg"
               reelUrl="https://www.instagram.com/reel/DSmu3ZciIoS/"
               title="Jigisha Pujara shares her experience"
-              caption="Jigisha Pujara, a student of several months, speaks about her progress in the postures and the personal attention she receives."
+              caption="Jigisha Pujara from ISKCON Platinum, Ahmedabad, a student for 5–6 months, speaks about her progress in the postures and the personal attention she receives."
             />
             <figure className="flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-[#82927A]/25 bg-[#263B32] p-6 text-[#F8F6F0] shadow-[0_20px_50px_-24px_rgba(38,59,50,0.35)] sm:p-7">
               <div>
@@ -681,7 +681,7 @@ function InstagramStudentWords({ compact = false }: { compact?: boolean }) {
                   of positive energy.&rdquo;
                 </blockquote>
                 <figcaption className="mt-4 text-sm text-[#F8F6F0]/80">
-                  Sumita — nine-month yoga journey with Yoga with Suddha
+                  Sumita, student — nine-month yoga journey with Yoga with Suddha
                 </figcaption>
               </div>
               <a
