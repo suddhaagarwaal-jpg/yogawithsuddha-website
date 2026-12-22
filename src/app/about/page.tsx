@@ -7,7 +7,7 @@ import { ABOUT_CONTENT, BRAND_CONTACT } from "@/data/site-content";
 export const metadata: Metadata = {
   title: "About Suddha Agarwaal",
   description:
-    "Meet Suddha Agarwaal—Yoga Trainer, Life Coach, Wellness & Personal Development Professional and JCI National Trainer of India with 15 years of experience.",
+    "Meet Suddha Agarwaal—Yoga Trainer, Life Coach, Wellness & Personal Development Professional and JCI National Trainer of India with 15 years of coaching and training experience.",
 };
 
 export default function AboutPage() {
