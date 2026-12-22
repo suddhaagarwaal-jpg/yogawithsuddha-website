@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Yoga with Suddha | Wellness Coaching & Personal Growth",
     description:
-      "15 years of experience in yoga, wellness, mindset development and leadership training.",
+      "15 years of coaching and training experience in wellness, mindset development and leadership training.",
     images: ["/images/og-suddha-standing-white.jpg"],
   },
   robots: {
