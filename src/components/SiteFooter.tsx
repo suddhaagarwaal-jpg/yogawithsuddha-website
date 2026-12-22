@@ -67,8 +67,8 @@ export function SiteFooter() {
               </div>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#F8F6F0]/78">
-              15 years of experience in yoga, holistic wellness, mindset
-              development and professional training—supporting international and
+              15 years of coaching and training experience in holistic wellness,
+              mindset development and professional training—supporting international and
               Indian clients with warmth, integrity and personal guidance.
             </p>
           </div>

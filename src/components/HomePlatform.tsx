@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { CountrySelector } from "@/components/CountrySelector";
 import { FadeInUp } from "@/components/MotionWrapper";
 import {
@@ -91,7 +91,7 @@ const EXPERIENCE_COUNTERS = [
   {
     target: 15,
     suffix: "+",
-    label: "Years of experience in Yoga, Holistic Wellness & Personal Development",
+    label: "Years of coaching & training experience in wellness and personal development",
   },
   {
     target: 312,
@@ -109,6 +109,115 @@ const EXPERIENCE_COUNTERS = [
     label: "Leadership, Mindset & Corporate Wellness Workshops (JCI National Trainer)",
   },
 ];
+
+const BATCH_CITIES = [
+  { city: "Dubai", timeZone: "Asia/Dubai" },
+  { city: "London", timeZone: "Europe/London" },
+  { city: "Sydney", timeZone: "Australia/Sydney" },
+  { city: "New York", timeZone: "America/New_York" },
+] as const;
+
+// Static December equivalents for first paint; replaced on mount with
+// equivalents computed for today, so daylight-saving shifts stay correct.
+const BATCH_FALLBACK: Record<string, [string, string]> = {
+  Dubai: ["5:30 AM", "9:30 AM"],
+  London: ["1:30 AM", "5:30 AM"],
+  Sydney: ["12:30 PM", "4:30 PM"],
+  "New York": ["8:30 PM (previous evening)", "12:30 AM"],
+};
+
+function batchTimeIn(timeZone: string, istHour: number): string {
+  // Today's batch instant: istHour:00 in Asia/Kolkata (UTC+5:30, no DST).
+  const now = new Date();
+  const istNow = new Date(now.getTime() + 5.5 * 60 * 60 * 1000);
+  const utcMs =
+    Date.UTC(
+      istNow.getUTCFullYear(),
+      istNow.getUTCMonth(),
+      istNow.getUTCDate(),
+      istHour,
+      0
+    ) -
+    5.5 * 60 * 60 * 1000;
+  const instant = new Date(utcMs);
+  const time = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(instant);
+  const dayInCity = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(instant);
+  const dayInIst = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(instant);
+  if (dayInCity < dayInIst) return `${time} (previous evening)`;
+  if (dayInCity > dayInIst) return `${time} (next day)`;
+  return time;
+}
+
+let batchTimesCache: Record<string, [string, string]> | null = null;
+function clientBatchTimes(): Record<string, [string, string]> {
+  if (!batchTimesCache) {
+    batchTimesCache = {};
+    for (const { city, timeZone } of BATCH_CITIES) {
+      batchTimesCache[city] = [
+        batchTimeIn(timeZone, 7),
+        batchTimeIn(timeZone, 11),
+      ];
+    }
+  }
+  return batchTimesCache;
+}
+const EMPTY_SUBSCRIBE = () => () => {};
+
+function BatchTimeZoneStrip() {
+  const times = useSyncExternalStore(
+    EMPTY_SUBSCRIBE,
+    clientBatchTimes,
+    () => BATCH_FALLBACK
+  );
+
+  return (
+    <div className="mt-10 rounded-[2rem] border border-[#82927A]/25 bg-[#FFFEFA] p-6 shadow-sm sm:p-8">
+      <h3 className="font-display text-xl font-semibold text-[#1D2722] sm:text-2xl">
+        Batch times in your city
+      </h3>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4A5750]">
+        Our live batches run at 7:00 AM and 11:00 AM India time (IST). Here
+        is what that means where you are — times are approximate and shift by
+        an hour when daylight-saving clocks change, so please confirm your
+        local time when you register.
+      </p>
+      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {BATCH_CITIES.map(({ city }) => (
+          <div
+            key={city}
+            className="rounded-2xl border border-[#82927A]/20 bg-[#F8F6F0] px-4 py-3.5"
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5B6D56]">
+              {city}
+            </p>
+            <p className="mt-1.5 text-sm text-[#263B32]">
+              7:00 AM IST batch —{" "}
+              <span className="font-semibold">{times[city][0]}</span>
+            </p>
+            <p className="mt-0.5 text-sm text-[#263B32]">
+              11:00 AM IST batch —{" "}
+              <span className="font-semibold">{times[city][1]}</span>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function HomePlatform({
   faqs,
@@ -185,7 +294,7 @@ export function HomePlatform({
               className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#82927A]/35 bg-[#EDE8DD] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#263B32]"
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#B69B65]" />
-              <span>15 Years Experience • Live Online from India</span>
+              <span>15 Years Coaching Experience • Live Online from India</span>
             </motion.span>
 
             <h1 className="font-display mt-5 text-[2.2rem] font-semibold leading-[1.08] tracking-tight text-[#1D2722] sm:text-5xl lg:text-[2.65rem] xl:text-[2.95rem]">
@@ -211,8 +320,9 @@ export function HomePlatform({
               }}
               className="mt-5 max-w-xl text-base leading-relaxed text-[#4A5750] sm:text-lg"
             >
-              Personalized online yoga and wellness coaching with Suddha: live
-              1:1 and small-group sessions, from anywhere in the world.
+              Gentle yoga for women 35+ — and everyone who wants to move
+              with ease — live online from India, in your time zone.
+              Personal 1:1 and small-group sessions with Suddha.
             </motion.p>
 
             <motion.div
@@ -311,7 +421,7 @@ export function HomePlatform({
                     {BRAND_CONTACT.founderName} • Yoga with Suddha
                   </p>
                   <p className="font-display text-lg font-medium sm:text-2xl">
-                    Yoga Trainer | Life Coach | 15+ Years Experience
+                    Yoga Trainer | Life Coach | 15 Years Coaching Experience
                   </p>
                 </div>
               </div>
@@ -365,7 +475,7 @@ export function HomePlatform({
             {/* Right Column (~55%): Short Intro, 2x2 Chips & Aligned CTAs */}
             <FadeInUp className="space-y-4">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#82927A]/30 bg-[#EDE8DD] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#263B32]">
-                <span>MEET SUDDHA &bull; 15+ YEARS EXPERIENCE</span>
+                <span>MEET SUDDHA &bull; 15 YEARS COACHING EXPERIENCE</span>
               </span>
 
               <h2 className="font-display text-3xl font-semibold text-[#1D2722] sm:text-4xl lg:text-5xl">
@@ -374,6 +484,11 @@ export function HomePlatform({
 
               <p className="text-sm font-semibold text-[#5B6D56] sm:text-base">
                 Certified Yoga Trainer | Life Coach | JCI National Trainer of India
+              </p>
+
+              <p className="text-sm leading-relaxed text-[#4A5750]">
+                312-hour yoga teacher training; certified soft-skills trainer
+                with 15 years of training experience.
               </p>
 
               <p className="text-base leading-relaxed text-[#4A5750]">
@@ -391,7 +506,7 @@ export function HomePlatform({
 
               <div className="grid grid-cols-1 gap-2.5 pt-2 sm:grid-cols-2">
                 {[
-                  "15+ Years Experience",
+                  "15 Years Coaching Experience",
                   "Certified Yoga Trainer (312-Hour)",
                   "JCI National & International Trainer",
                   "5-Pillar Method for Ages 35 to 75",
@@ -475,9 +590,9 @@ export function HomePlatform({
               <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {[
                   {
-                    src: "/images/suddha-dancer-original.jpg",
-                    alt: "Suddha Agarwaal practising a standing balance posture",
-                    caption: "Balance & Focus",
+                    src: "/images/suddha-king-pigeon-original.jpg",
+                    alt: "Suddha Agarwaal in an advanced seated yoga pose",
+                    caption: "Flexibility & Focus",
                   },
                   {
                     src: "/images/class-meditation.jpg",
@@ -798,10 +913,8 @@ export function HomePlatform({
                 </p>
                 {!isIndia && (
                   <p className="mt-2 rounded-2xl bg-[#EDE8DD] px-4 py-3 text-xs leading-relaxed text-[#263B32]">
-                    In December, 7:00 AM IST is the previous evening in the
-                    USA and lunchtime in Sydney; 11:00 AM IST is 9:30 AM in
-                    Dubai and 4:30 PM in Sydney. Times shift when clocks
-                    change — your local time is shown on registration.
+                    See both batch times in Dubai, London, Sydney and New
+                    York time just below.
                   </p>
                 )}
                 <div className="mt-6">
@@ -817,6 +930,8 @@ export function HomePlatform({
               </TiltCard3D>
             </div>
           </StaggerRevealGrid>
+
+          <BatchTimeZoneStrip />
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
             {[
@@ -916,8 +1031,8 @@ export function HomePlatform({
               </h2>
               <p className="mt-3 text-base text-[#4A5750]">
                 312-hour yoga teacher training, JCI India national trainer
-                recognition, and 15 years across yoga, wellness and personal
-                development.
+                recognition, and certified soft-skills training with 15 years
+                of training experience.
               </p>
             </div>
 
