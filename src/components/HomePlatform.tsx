@@ -300,7 +300,7 @@ export function HomePlatform({
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
+                  className="object-cover object-[center_18%]"
                 />
                 <div
                   aria-hidden="true"
@@ -480,19 +480,19 @@ export function HomePlatform({
                     caption: "Balance & Focus",
                   },
                   {
-                    src: "/images/suddha-online-teaching-frame.jpg",
-                    alt: "Suddha Agarwaal teaching a live online session",
-                    caption: "Live Online Teaching",
+                    src: "/images/class-meditation.jpg",
+                    alt: "Students seated in meditation during a class with Suddha Agarwaal",
+                    caption: "Meditation & Calm",
                   },
                   {
-                    src: "/images/suddha-breathwork-original.jpg",
-                    alt: "Suddha Agarwaal practising breathwork with a raised arm",
-                    caption: "Breathwork",
+                    src: "/images/suddha-tree-pose-yellow.jpg",
+                    alt: "Suddha Agarwaal smiling in tree pose wearing yellow",
+                    caption: "Balance & Joy",
                   },
                   {
-                    src: "/images/suddha-intro-frame.jpg",
-                    alt: "Suddha Agarwaal speaking to camera in her welcome video",
-                    caption: "Meet Suddha",
+                    src: "/images/suddha-stick-support-teaching.jpg",
+                    alt: "Suddha Agarwaal personally assisting a student with stick support",
+                    caption: "Personal Attention",
                   },
                 ].map((photo) => (
                   <figure
@@ -567,6 +567,24 @@ export function HomePlatform({
               </div>
             ))}
           </StaggerRevealGrid>
+
+          <FadeInUp className="mx-auto mt-10 max-w-4xl">
+            <figure className="premium-media overflow-hidden rounded-[2rem] border border-[#82927A]/25 bg-[#FFFEFA] shadow-sm">
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <Image
+                  src="/images/community-healthy-food.jpg"
+                  alt="Suddha Agarwaal sharing a healthy meal outdoors with her students"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 896px"
+                  className="object-cover object-center"
+                />
+              </div>
+              <figcaption className="px-5 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.14em] text-[#263B32]">
+                Lifestyle &amp; Food — healthy habits, shared together
+              </figcaption>
+            </figure>
+          </FadeInUp>
 
           {/* <div className="mt-10 text-center">
             <Link
@@ -799,6 +817,45 @@ export function HomePlatform({
               </TiltCard3D>
             </div>
           </StaggerRevealGrid>
+
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
+            {[
+              {
+                src: "/images/studio-batch-practice.jpg",
+                alt: "Students practising together in Suddha Agarwaal's Ahmedabad studio batch",
+                caption: "Ahmedabad Studio Batch",
+              },
+              {
+                src: "/images/ladies-batch-class.jpg",
+                alt: "Women seated in a circle during the 11 AM ladies yoga batch",
+                caption: "11 AM Ladies Batch",
+              },
+              {
+                src: "/images/suddha-assisting-student.jpg",
+                alt: "Suddha Agarwaal giving hands-on personal attention to a student",
+                caption: "Personal 1-to-1 Attention",
+              },
+            ].map((photo) => (
+              <figure
+                key={photo.src}
+                className="premium-lift group overflow-hidden rounded-3xl border border-[#82927A]/20 bg-[#FFFEFA] shadow-sm"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 640px) 100vw, 33vw"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                </div>
+                <figcaption className="px-4 py-3 text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-[#263B32]">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
 
           {/* Compact Three Service Divisions Row */}
           {/* <div className="mt-16 border-t border-[#82927A]/20 pt-12">
