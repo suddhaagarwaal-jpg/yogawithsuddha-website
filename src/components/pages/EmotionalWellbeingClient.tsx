@@ -67,7 +67,7 @@ export function EmotionalWellbeingClient() {
             Emotional Wellbeing &amp; Mind-Body Support
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#4A5750] sm:text-lg">
-            Alongside 15 years in wellness and personal development, Suddha
+            Alongside 15 years of coaching experience in wellness and personal development, Suddha
             supports clients navigating everyday stress, low energy and
             emotional overwhelm through gentle, structured lifestyle, yoga and
             mindfulness practices.
