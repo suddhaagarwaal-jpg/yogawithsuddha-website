@@ -112,8 +112,8 @@ export type MeetSuddhaImagesConfig = {
 };
 
 export const DEFAULT_MEET_SUDDHA_IMAGES: MeetSuddhaImagesConfig = {
-  image1Url: "/images/suddha-intro-frame.jpg",
-  image2Url: "/images/suddha-online-teaching-frame.jpg",
+  image1Url: "/images/suddha-meet-seated-white.jpg",
+  image2Url: "/images/studio-plus-online-class.jpg",
 };
 
 export const BRAND_CONTACT = {
@@ -148,9 +148,9 @@ export const HERO_CONTENT = {
   primaryCta: "Book a Discovery Call",
   secondaryCta: "Explore Programmes",
   tertiaryCta: "Enquire About Training",
-  heroImage: "/images/suddha-dancer-original.jpg",
+  heroImage: "/images/suddha-standing-white-smiling.jpg",
   heroImageAlt:
-    "Suddha Agarwaal practising a standing balance posture",
+    "Suddha Agarwaal smiling at the camera in white practice clothing",
 };
 
 export const TRUST_HIGHLIGHTS = [
@@ -274,8 +274,8 @@ export const ABOUT_CONTENT = {
     "312-Hour Yoga Teacher Training",
     "Holistic 5-Pillar Methodology",
   ],
-  portraitImage: "/images/suddha-online-teaching-frame.jpg",
-  portraitAlt: "Suddha Agarwaal teaching live online for Yoga with Suddha",
+  portraitImage: "/images/suddha-guru-purnima-smiling.jpg",
+  portraitAlt: "Suddha Agarwaal smiling warmly at her Ahmedabad studio",
   practiceGallery: [
     {
       src: "/images/suddha-dancer-original.jpg",
@@ -283,19 +283,19 @@ export const ABOUT_CONTENT = {
       caption: "Balance & Focus",
     },
     {
-      src: "/images/suddha-breathwork-original.jpg",
-      alt: "Suddha Agarwaal practising breathwork with a raised arm",
-      caption: "Breathwork",
+      src: "/images/class-meditation.jpg",
+      alt: "Students seated in meditation during a class with Suddha Agarwaal",
+      caption: "Meditation & Calm",
     },
     {
-      src: "/images/suddha-intro-frame.jpg",
-      alt: "Suddha Agarwaal speaking to camera in her welcome video",
-      caption: "Meet Suddha",
+      src: "/images/suddha-tree-pose-yellow.jpg",
+      alt: "Suddha Agarwaal smiling in tree pose wearing yellow",
+      caption: "Balance & Joy",
     },
     {
-      src: "/images/suddha-online-teaching-frame.jpg",
-      alt: "Suddha Agarwaal teaching a live online session",
-      caption: "Live Online Teaching",
+      src: "/images/suddha-stick-support-teaching.jpg",
+      alt: "Suddha Agarwaal personally assisting a student with stick support",
+      caption: "Personal Attention",
     },
   ],
   introVideo: {
