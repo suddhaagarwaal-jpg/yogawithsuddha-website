@@ -156,7 +156,7 @@ export const HERO_CONTENT = {
 export const TRUST_HIGHLIGHTS = [
   {
     value: "15 Years",
-    label: "Experience in Yoga, Wellness & Personal Development",
+    label: "Coaching & Training Experience in Wellness & Personal Development",
   },
   {
     value: "JCI India",
@@ -263,13 +263,13 @@ export const ABOUT_CONTENT = {
   subtitle:
     "Yoga Trainer | Life Coach | Wellness & Personal Development Professional | JCI National Trainer of India",
   paragraphs: [
-    "Namaste! I am Suddha Agarwaal, founder of Yoga with Suddha, bringing 15 years of experience across yoga, holistic wellness, mindset development and personal growth.",
+    "Namaste! I am Suddha Agarwaal, founder of Yoga with Suddha, bringing 15 years of coaching and training experience across holistic wellness, mindset development and personal growth.",
     "My work integrates authentic yoga practice, breathwork and meditation with practical life coaching and leadership training—allowing me to support individuals seeking physical vitality as well as professionals, students and organisations pursuing clarity and resilience.",
     "I believe lasting transformation is never only physical. It grows when mindset, daily lifestyle habits, movement, mindful nourishment and breath work in harmony.",
     "Whether guiding an international 1-to-1 coaching client, leading a gentle wellness batch in India, or facilitating a leadership workshop as a National Trainer of JCI India, my focus remains warmth, authenticity and steady personal attention.",
   ],
   highlights: [
-    "15 Years of Experience",
+    "15 Years of Coaching & Training Experience",
     "JCI National Trainer of India",
     "312-Hour Yoga Teacher Training",
     "Holistic 5-Pillar Methodology",
@@ -278,9 +278,9 @@ export const ABOUT_CONTENT = {
   portraitAlt: "Suddha Agarwaal smiling warmly at her Ahmedabad studio",
   practiceGallery: [
     {
-      src: "/images/suddha-dancer-original.jpg",
-      alt: "Suddha Agarwaal practising a standing balance posture",
-      caption: "Balance & Focus",
+      src: "/images/suddha-king-pigeon-original.jpg",
+      alt: "Suddha Agarwaal in an advanced seated yoga pose",
+      caption: "Flexibility & Focus",
     },
     {
       src: "/images/class-meditation.jpg",
@@ -751,15 +751,15 @@ export const TESTIMONIALS: TestimonialItem[] = [];
 export const FAQS: FaqItem[] = [
   {
     id: "faq-beginners",
-    question: "Is your yoga program suitable for beginners?",
+    question: "I am a beginner and my body feels stiff. Can I still join?",
     answer:
-      "Yes. Sessions are thoughtfully paced and welcoming for beginners as well as returning practitioners. With 15 years of experience and props-assisted yoga training, postures and breathing practices are adapted to your comfort level.",
+      "Yes, you are welcome exactly as you are. Sessions are thoughtfully paced for beginners and returning practitioners, including if you cannot sit on the floor comfortably yet. With 15 years of coaching experience and props-assisted yoga training, postures and breathing practices are adapted to your comfort level — nothing is forced.",
   },
   {
     id: "faq-international",
     question: "Can I join from the USA, UK, Australia or UAE?",
     answer:
-      "Yes. International 1-to-1 Wellness Coaching and Discovery Calls are designed specifically across US, UK, Australian, UAE and Indian timezones. Your local timezone is automatically captured when booking.",
+      "Yes. International 1-to-1 Wellness Coaching and Discovery Calls are designed specifically across US, UK, Australian, UAE and Indian timezones. The group batches run at 7:00 AM and 11:00 AM India time (IST) — for example, 7:00 AM IST is the previous evening in New York and lunchtime in Sydney, while 11:00 AM IST is 9:30 AM in Dubai. These equivalents shift by an hour when daylight-saving clocks change, and your local time is shown when you register.",
   },
   {
     id: "faq-discovery-call",
@@ -773,6 +773,18 @@ export const FAQS: FaqItem[] = [
       "Is your Emotional Wellbeing support a clinical therapy or medical treatment?",
     answer:
       "No. Emotional Wellbeing & Mind-Body Support offers non-clinical lifestyle practices—gentle movement, breathwork, mindfulness and daily routine support. It is not psychological therapy, psychiatric care or a substitute for professional medical diagnosis or treatment.",
+  },
+  {
+    id: "faq-camera",
+    question: "Do I need to keep my camera on during online sessions?",
+    answer:
+      "Keeping your camera on helps Suddha see your posture and guide you personally, which is the heart of these live sessions. If you are uncomfortable on a particular day, tell Suddha at the start — you will never be forced, and she will still guide you by voice.",
+  },
+  {
+    id: "faq-medical-care",
+    question: "Can yoga replace my doctor or my medicines?",
+    answer:
+      "No. Yoga with Suddha supports your lifestyle, mobility, stress and sleep alongside your medical care — it does not diagnose, treat or replace your doctor's advice or prescribed medicines. Please continue your medical treatment and tell Suddha about any health condition so your practice can be adapted safely.",
   },
   {
     id: "faq-corporate",
@@ -795,9 +807,9 @@ export const FAQS: FaqItem[] = [
   },
   {
     id: "faq-payment",
-    question: "How are payments handled securely?",
+    question: "How do I pay from outside India?",
     answer:
-      "Payments are processed securely through Razorpay. If your currency is not available at checkout, please message us on WhatsApp and we will help you complete your booking.",
+      "Trial and program prices are shown in your country's currency (USD, GBP, AUD or AED) and payment is taken securely through Razorpay at booking. If checkout does not accept your card or currency, please message us on WhatsApp before paying anywhere else and we will help you complete your booking safely.",
   },
 ];
 
