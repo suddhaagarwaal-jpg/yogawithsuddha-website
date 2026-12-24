@@ -657,6 +657,20 @@ function InstagramStudentWords({ compact = false }: { compact?: boolean }) {
           title="Rashmi Soni — Ahmedabad, online student, 4 months"
           caption="Rashmi Soni, learning online for four months, shares in her own words how her leg, joint and back pain have eased, with diet guidance and fresher, less tired mornings."
         />
+        <LocalReelVideo
+          videoSrc="/videos/testimonial-zeel-shah.mp4"
+          posterSrc="/images/testimonial-zeel-shah-poster.jpg"
+          reelUrl="https://www.instagram.com/reel/DhQoqwDO1J8/"
+          title="Zeel Shah — Ahmedabad, online student, 3 months"
+          caption="Zeel Shah, learning online for three months, shares in her own words how yoga practice and food guidance with Suddha have supported her: &ldquo;She has a solution for every problem.&rdquo;"
+        />
+        <LocalReelVideo
+          videoSrc="/videos/testimonial-dinesh-agarwal.mp4"
+          posterSrc="/images/testimonial-dinesh-agarwal-poster.jpg"
+          eyebrow="Family words"
+          title="Dinesh Agarwal — Delhi"
+          caption="Suddha&apos;s uncle-in-law Dinesh Agarwal shares in his own words: after 40 years of acidity, Suddha&apos;s lifestyle and yoga guidance brought him much relief."
+        />
         {!compact && (
           <>
             <LocalReelVideo
