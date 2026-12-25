@@ -84,6 +84,8 @@ const actionSchema = z.discriminatedUnion("action", [
     slotDurationMin: z.number().int().min(15).max(120),
     bufferMin: z.number().int().min(0).max(60),
     isEnabled: z.boolean(),
+  }).refine((r) => r.startTimeIst < r.endTimeIst, {
+    message: "Start time must be before end time.",
   }),
   z.object({
     action: z.literal("add_blocked_date"),
