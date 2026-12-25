@@ -409,7 +409,8 @@ export function HomePlatform({
                   alt={HERO_CONTENT.heroImageAlt}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  unoptimized
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 640px, 50vw"
                   className="object-cover object-top"
                 />
                 <div
