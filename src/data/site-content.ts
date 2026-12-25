@@ -112,8 +112,8 @@ export type MeetSuddhaImagesConfig = {
 };
 
 export const DEFAULT_MEET_SUDDHA_IMAGES: MeetSuddhaImagesConfig = {
-  image1Url: "/images/suddha-meet-seated-white.jpg",
-  image2Url: "/images/studio-plus-online-class.jpg",
+  image1Url: "/images/suddha-white-standing.jpg",
+  image2Url: "/images/suddha-stretch-class.jpg",
 };
 
 export const BRAND_CONTACT = {
@@ -148,9 +148,9 @@ export const HERO_CONTENT = {
   primaryCta: "Book a Discovery Call",
   secondaryCta: "Explore Programmes",
   tertiaryCta: "Enquire About Training",
-  heroImage: "/images/suddha-standing-white-smiling.jpg",
+  heroImage: "/images/suddha-white-calm.jpg",
   heroImageAlt:
-    "Suddha Agarwaal smiling at the camera in white practice clothing",
+    "Suddha Agarwaal in white practice clothing with a calm smile",
 };
 
 export const TRUST_HIGHLIGHTS = [
