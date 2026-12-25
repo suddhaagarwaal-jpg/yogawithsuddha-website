@@ -26,7 +26,7 @@ export default function AboutPage() {
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="object-cover"
+                      className="object-cover object-[center_18%]"
                     />
                   </div>
                 </div>
@@ -41,7 +41,7 @@ export default function AboutPage() {
                         alt={photo.alt}
                         fill
                         sizes="180px"
-                        className="object-cover"
+                        className="object-cover object-[center_22%]"
                       />
                     </div>
                   ))}
