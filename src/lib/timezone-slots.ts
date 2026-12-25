@@ -63,6 +63,35 @@ export const DEFAULT_AVAILABILITY_RULES: AvailabilityRuleItem[] = [
   isEnabled: true,
 }));
 
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+/**
+ * Merge stored rules over the defaults so every weekday always exists.
+ * A partial database (e.g. only a Sunday row created by one admin edit)
+ * must never hide Mon-Sat, and a corrupted range (start >= end, from an
+ * accidental time-picker touch) falls back to the default times while
+ * keeping the stored enabled/disabled choice.
+ */
+export function mergeAvailabilityRules(
+  stored: AvailabilityRuleItem[] | null | undefined
+): AvailabilityRuleItem[] {
+  const byWeekday = new Map((stored ?? []).map((r) => [r.weekday, r]));
+  return DEFAULT_AVAILABILITY_RULES.map((def) => {
+    const row = byWeekday.get(def.weekday);
+    if (!row) return { ...def };
+    const validRange =
+      TIME_RE.test(row.startTimeIst) &&
+      TIME_RE.test(row.endTimeIst) &&
+      row.startTimeIst < row.endTimeIst;
+    return {
+      ...def,
+      ...row,
+      startTimeIst: validRange ? row.startTimeIst : def.startTimeIst,
+      endTimeIst: validRange ? row.endTimeIst : def.endTimeIst,
+    };
+  });
+}
+
 function parseMinutes(hhmm: string): number {
   const [h, m] = hhmm.split(":").map(Number);
   return h * 60 + m;

@@ -16,6 +16,7 @@ import {
   type CustomSlotItem,
   DEFAULT_AVAILABILITY_RULES,
   getIstTodayStr,
+  mergeAvailabilityRules,
   isUtcRangeBlockedByGroupClassIst,
 } from "@/lib/timezone-slots";
 
@@ -164,7 +165,7 @@ export async function getAvailabilityData(): Promise<{
         endUtc: new Date(b.slotEndUtc),
       }));
     return {
-      rules: state.rules,
+      rules: mergeAvailabilityRules(state.rules),
       blockedDates: state.blockedDates,
       customSlots: state.customSlots,
       bookedRanges,
@@ -191,7 +192,7 @@ export async function getAvailabilityData(): Promise<{
   ]);
 
   return {
-    rules: rules.length > 0 ? rules : DEFAULT_AVAILABILITY_RULES,
+    rules: mergeAvailabilityRules(rules),
     blockedDates,
     customSlots,
     bookedRanges: activeBookings.map((b) => ({
