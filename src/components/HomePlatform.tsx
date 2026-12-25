@@ -403,14 +403,14 @@ export function HomePlatform({
 
           <div className="lg:col-span-6">
             <HeroImageReveal>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-[#B69B65]/35 bg-[#EDE8DD] shadow-[0_28px_70px_-24px_rgba(38,59,50,0.28)]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-[#B69B65]/35 bg-[#EDE8DD] shadow-[0_28px_70px_-24px_rgba(38,59,50,0.28)] sm:aspect-[4/3]">
                 <Image
                   src={HERO_CONTENT.heroImage}
                   alt={HERO_CONTENT.heroImageAlt}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-[center_18%]"
+                  className="object-cover object-top"
                 />
                 <div
                   aria-hidden="true"
@@ -592,22 +592,22 @@ export function HomePlatform({
                   {
                     src: "/images/suddha-king-pigeon-original.jpg",
                     alt: "Suddha Agarwaal in an advanced seated yoga pose",
-                    caption: "Flexibility & Focus",
+                    caption: "Flexibility & Focus", pos: "object-center",
                   },
                   {
                     src: "/images/class-meditation.jpg",
                     alt: "Students seated in meditation during a class with Suddha Agarwaal",
-                    caption: "Meditation & Calm",
+                    caption: "Meditation & Calm", pos: "object-[center_30%]",
                   },
                   {
                     src: "/images/suddha-tree-pose-yellow.jpg",
                     alt: "Suddha Agarwaal smiling in tree pose wearing yellow",
-                    caption: "Balance & Joy",
+                    caption: "Balance & Joy", pos: "object-top",
                   },
                   {
                     src: "/images/suddha-stick-support-teaching.jpg",
                     alt: "Suddha Agarwaal personally assisting a student with stick support",
-                    caption: "Personal Attention",
+                    caption: "Personal Attention", pos: "object-[68%_center]",
                   },
                 ].map((photo) => (
                   <figure
@@ -621,7 +621,7 @@ export function HomePlatform({
                         fill
                         loading="lazy"
                         sizes="(max-width: 640px) 50vw, 220px"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        className={`object-cover ${photo.pos} transition-transform duration-500 group-hover:scale-[1.04]`}
                       />
                     </div>
                     <figcaption className="px-3 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-[#263B32]">
@@ -692,7 +692,7 @@ export function HomePlatform({
                   fill
                   loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 896px"
-                  className="object-cover object-center"
+                  className="object-cover object-[center_38%]"
                 />
               </div>
               <figcaption className="px-5 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.14em] text-[#263B32]">
@@ -938,17 +938,17 @@ export function HomePlatform({
               {
                 src: "/images/studio-batch-practice.jpg",
                 alt: "Students practising together in Suddha Agarwaal's Ahmedabad studio batch",
-                caption: "Ahmedabad Studio Batch",
+                caption: "Ahmedabad Studio Batch", pos: "object-[center_72%]",
               },
               {
                 src: "/images/ladies-batch-class.jpg",
                 alt: "Women seated in a circle during the 11 AM ladies yoga batch",
-                caption: "11 AM Ladies Batch",
+                caption: "11 AM Ladies Batch", pos: "object-center",
               },
               {
                 src: "/images/suddha-assisting-student.jpg",
                 alt: "Suddha Agarwaal giving hands-on personal attention to a student",
-                caption: "Personal 1-to-1 Attention",
+                caption: "Personal 1-to-1 Attention", pos: "object-[center_35%]",
               },
             ].map((photo) => (
               <figure
@@ -962,7 +962,7 @@ export function HomePlatform({
                     fill
                     loading="lazy"
                     sizes="(max-width: 640px) 100vw, 33vw"
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+                    className={`object-cover ${photo.pos} transition-transform duration-500 group-hover:scale-[1.04]`}
                   />
                 </div>
                 <figcaption className="px-4 py-3 text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-[#263B32]">
