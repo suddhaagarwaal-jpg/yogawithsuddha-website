@@ -42,9 +42,11 @@ export interface ComputedTimeSlot {
   clientTimezone: string;
 }
 
-// Suddha confirmed 17 Dec 2026: trial sessions all days, 12:30-5:00 PM IST.
-// These are code defaults/fallback only; live AvailabilityRule rows in the
-// database (editable in admin) override them when present.
+// Suddha confirmed 25 Dec 2026: Mon-Sat trial sessions 12:30-7:00 PM IST
+// (Sunday unchanged at 12:30-5:00 PM). These are code defaults/fallback
+// only; live AvailabilityRule rows in the database (editable in admin)
+// override them when present, except rows still holding the old
+// 12:30-5:00 PM default, which mergeAvailabilityRules upgrades (below).
 export const DEFAULT_AVAILABILITY_RULES: AvailabilityRuleItem[] = [
   "sun",
   "mon",
@@ -57,7 +59,7 @@ export const DEFAULT_AVAILABILITY_RULES: AvailabilityRuleItem[] = [
   id: `rule-${day}`,
   weekday,
   startTimeIst: "12:30",
-  endTimeIst: "17:00",
+  endTimeIst: weekday === 0 ? "17:00" : "19:00",
   slotDurationMin: 60,
   bufferMin: 15,
   isEnabled: true,
@@ -70,7 +72,9 @@ const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
  * A partial database (e.g. only a Sunday row created by one admin edit)
  * must never hide Mon-Sat, and a corrupted range (start >= end, from an
  * accidental time-picker touch) falls back to the default times while
- * keeping the stored enabled/disabled choice.
+ * keeping the stored enabled/disabled choice. A stored Mon-Sat row still
+ * holding the old 12:30-5:00 PM default is upgraded to the new 7:00 PM
+ * end; any other stored times are a deliberate admin choice and are kept.
  */
 export function mergeAvailabilityRules(
   stored: AvailabilityRuleItem[] | null | undefined
@@ -83,11 +87,16 @@ export function mergeAvailabilityRules(
       TIME_RE.test(row.startTimeIst) &&
       TIME_RE.test(row.endTimeIst) &&
       row.startTimeIst < row.endTimeIst;
+    const isOldDefault =
+      def.weekday !== 0 &&
+      row.startTimeIst === "12:30" &&
+      row.endTimeIst === "17:00";
     return {
       ...def,
       ...row,
       startTimeIst: validRange ? row.startTimeIst : def.startTimeIst,
-      endTimeIst: validRange ? row.endTimeIst : def.endTimeIst,
+      endTimeIst:
+        validRange && !isOldDefault ? row.endTimeIst : def.endTimeIst,
     };
   });
 }
