@@ -582,7 +582,7 @@ export function AdminDashboardClient() {
                 duration and buffer between appointments.
               </p>
               <div className="space-y-3">
-                {snapshot.availability.rules.map((rule) => (
+                {[...snapshot.availability.rules].sort((a, b) => ((a.weekday + 6) % 7) - ((b.weekday + 6) % 7)).map((rule) => (
                   <div
                     key={rule.weekday}
                     className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#82927A]/15 bg-[#F8F6F0] p-3 text-xs"
@@ -607,33 +607,45 @@ export function AdminDashboardClient() {
                     </label>
                     <input
                       type="time"
+                      key={`start-${rule.weekday}-${rule.startTimeIst}`}
                       defaultValue={rule.startTimeIst}
-                      onBlur={(e) =>
+                      onBlur={(e) => {
+                        const v = e.target.value;
+                        if (!v || v === rule.startTimeIst || v >= rule.endTimeIst) {
+                          e.target.value = rule.startTimeIst;
+                          return;
+                        }
                         runAction(
                           {
                             action: "save_availability_rule",
                             ...rule,
-                            startTimeIst: e.target.value,
+                            startTimeIst: v,
                           },
                           `Updated ${WEEKDAY_NAMES[rule.weekday]} start time`
-                        )
-                      }
+                        );
+                      }}
                       className="rounded-lg border border-[#82927A]/25 bg-white px-2 py-1"
                     />
                     <span>to</span>
                     <input
                       type="time"
+                      key={`end-${rule.weekday}-${rule.endTimeIst}`}
                       defaultValue={rule.endTimeIst}
-                      onBlur={(e) =>
+                      onBlur={(e) => {
+                        const v = e.target.value;
+                        if (!v || v === rule.endTimeIst || v <= rule.startTimeIst) {
+                          e.target.value = rule.endTimeIst;
+                          return;
+                        }
                         runAction(
                           {
                             action: "save_availability_rule",
                             ...rule,
-                            endTimeIst: e.target.value,
+                            endTimeIst: v,
                           },
                           `Updated ${WEEKDAY_NAMES[rule.weekday]} end time`
-                        )
-                      }
+                        );
+                      }}
                       className="rounded-lg border border-[#82927A]/25 bg-white px-2 py-1"
                     />
                     <span className="text-[#4A5750]">
