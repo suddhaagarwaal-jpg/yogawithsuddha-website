@@ -31,7 +31,7 @@ function CollagePhoto({
       loading="lazy"
       sizes={sizes}
       unoptimized={isCustomOrBlob}
-      className="block h-full w-full object-cover object-center"
+      className="block h-full w-full object-cover object-top"
     />
   );
 }
@@ -87,7 +87,7 @@ export function MeetSuddhaCollage({
                   }
             }
             whileHover={prefersReduced ? undefined : { y: -5, scale: 1.015 }}
-            className="absolute right-0 bottom-0 z-20 aspect-[4/5] w-[40.5%] overflow-hidden rounded-2xl border-[5px] border-white bg-[#EDE8DD] shadow-[0_22px_52px_-14px_rgba(29,39,34,0.34)] sm:rounded-[1.5rem] sm:border-[6px]"
+            className="absolute right-0 bottom-0 z-20 aspect-[4/3] w-[46%] overflow-hidden rounded-2xl border-[5px] border-white bg-[#EDE8DD] shadow-[0_22px_52px_-14px_rgba(29,39,34,0.34)] sm:rounded-[1.5rem] sm:border-[6px]"
           >
             <CollagePhoto
               src={image2Url}
