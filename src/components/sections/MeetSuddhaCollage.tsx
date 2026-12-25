@@ -14,14 +14,13 @@ function CollagePhoto({
   src,
   alt,
   sizes,
+  position = "object-top",
 }: {
   src: string;
   alt: string;
   sizes: string;
+  position?: string;
 }) {
-  const isCustomOrBlob =
-    src.startsWith("/api/") || src.startsWith("blob:") || src.startsWith("data:");
-
   return (
     <Image
       src={src}
@@ -30,8 +29,8 @@ function CollagePhoto({
       height={1080}
       loading="lazy"
       sizes={sizes}
-      unoptimized={isCustomOrBlob}
-      className="block h-full w-full object-cover object-top"
+      unoptimized
+      className={`block h-full w-full object-cover ${position}`}
     />
   );
 }
@@ -61,7 +60,7 @@ export function MeetSuddhaCollage({
         >
           <CollagePhoto
             src={image1Url}
-            alt="Suddha Agarwaal teaching yoga"
+            alt="Suddha Agarwaal standing calmly in white practice clothing"
             sizes="(max-width: 1024px) 92vw, 42vw"
           />
 
@@ -91,8 +90,9 @@ export function MeetSuddhaCollage({
           >
             <CollagePhoto
               src={image2Url}
-              alt="Suddha Agarwaal online yoga session"
+              alt="Suddha Agarwaal practising a standing stretch in class"
               sizes="(max-width: 1024px) 42vw, 20vw"
+              position="object-[center_38%]"
             />
           </motion.div>
         )}
