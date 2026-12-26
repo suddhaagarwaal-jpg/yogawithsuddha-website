@@ -942,9 +942,9 @@ export function HomePlatform({
                 caption: "Ahmedabad Studio Batch", pos: "object-center",
               },
               {
-                src: "/images/ladies-batch-class.jpg",
-                alt: "Women seated in a circle during the 11 AM ladies yoga batch",
-                caption: "11 AM Ladies Batch", pos: "object-center",
+                src: "/images/yoga-community-group.jpg",
+                alt: "Suddha Agarwaal smiling with her women students",
+                caption: "11 AM Ladies Batch", pos: "object-[center_30%]",
               },
               {
                 src: "/images/suddha-assisting-student.jpg",
