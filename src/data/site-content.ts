@@ -112,8 +112,8 @@ export type MeetSuddhaImagesConfig = {
 };
 
 export const DEFAULT_MEET_SUDDHA_IMAGES: MeetSuddhaImagesConfig = {
-  image1Url: "/images/suddha-white-standing.jpg",
-  image2Url: "/images/suddha-stretch-class.jpg",
+  image1Url: "/images/suddha-meet-seated-white.jpg",
+  image2Url: "/images/class-strength-wide.jpg",
 };
 
 export const BRAND_CONTACT = {
