@@ -596,9 +596,9 @@ export function HomePlatform({
                     caption: "Flexibility & Focus", pos: "object-center",
                   },
                   {
-                    src: "/images/class-meditation.jpg",
-                    alt: "Students seated in meditation during a class with Suddha Agarwaal",
-                    caption: "Meditation & Calm", pos: "object-[center_30%]",
+                    src: "/images/yoga-community-group.jpg",
+                    alt: "Suddha Agarwaal smiling outdoors with her yoga students",
+                    caption: "Our Yoga Community", pos: "object-center",
                   },
                   {
                     src: "/images/suddha-tree-pose-yellow.jpg",
@@ -937,9 +937,9 @@ export function HomePlatform({
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
             {[
               {
-                src: "/images/studio-batch-practice.jpg",
-                alt: "Students practising together in Suddha Agarwaal's Ahmedabad studio batch",
-                caption: "Ahmedabad Studio Batch", pos: "object-[center_72%]",
+                src: "/images/class-strength-wide.jpg",
+                alt: "A large group of women practising breathwork together in Suddha Agarwaal's Ahmedabad class",
+                caption: "Ahmedabad Studio Batch", pos: "object-center",
               },
               {
                 src: "/images/ladies-batch-class.jpg",
