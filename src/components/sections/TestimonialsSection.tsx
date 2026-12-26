@@ -650,6 +650,35 @@ function InstagramStudentWords({ compact = false }: { compact?: boolean }) {
             </figcaption>
           </div>
         </figure>
+        <figure className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[#82927A]/25 bg-[#FFFEFA] shadow-[0_20px_50px_-24px_rgba(38,59,50,0.22)]">
+          <div className="relative aspect-[4/3] overflow-hidden">
+            <Image
+              src="/images/testimonial-bina-patel.jpg"
+              alt="Bina Patel, online yoga student from South Africa"
+              fill
+              loading="lazy"
+              sizes="(max-width: 640px) 100vw, 33vw"
+              className="object-cover object-[center_22%]"
+            />
+          </div>
+          <div className="flex flex-1 flex-col p-6">
+            <Quote className="h-6 w-6 text-[#B69B65]" />
+            <blockquote className="mt-3 flex-1 text-base leading-relaxed text-[#263B32]">
+              &ldquo;I&apos;ve been practicing with Sudhaji for over 8
+              months, and I&apos;m noticeably stronger. My core strength and
+              stability have improved, and so has my leg strength. I&apos;ve
+              also lost weight through consistent practice, and her classes
+              have motivated me to make lifestyle changes beyond the mat.
+              Highly recommend!&rdquo;
+            </blockquote>
+            <figcaption className="mt-4 text-sm text-[#4A5750]">
+              <span className="font-semibold text-[#1D2722]">
+                Bina Patel
+              </span>{" "}
+              — South Africa, online student for 8 months, in her own words
+            </figcaption>
+          </div>
+        </figure>
         <LocalReelVideo
           videoSrc="/videos/testimonial-rashmi-soni.mp4"
           posterSrc="/images/testimonial-rashmi-soni-poster.jpg"
