@@ -244,10 +244,11 @@ function normalizeMeetSuddhaImages(
   const LEGACY_DEFAULTS = new Set([
     "/images/suddha-intro-frame.jpg",
     "/images/suddha-online-teaching-frame.jpg",
-    // 25 Dec 2026 calm-photo swap: previous defaults must not override
-    // the new white-calm originals when stored in the database.
-    "/images/suddha-meet-seated-white.jpg",
     "/images/studio-plus-online-class.jpg",
+    // 26 Dec 2026: Suddha preferred the previous closer seated portrait;
+    // distant standing/stretch defaults must not override it.
+    "/images/suddha-white-standing.jpg",
+    "/images/suddha-stretch-class.jpg",
   ]);
   const rawImg1 =
     typeof raw?.image1Url === "string" ? raw.image1Url.trim() : "";
