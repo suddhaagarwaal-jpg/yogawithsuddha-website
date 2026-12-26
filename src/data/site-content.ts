@@ -283,9 +283,9 @@ export const ABOUT_CONTENT = {
       caption: "Flexibility & Focus",
     },
     {
-      src: "/images/class-meditation.jpg",
-      alt: "Students seated in meditation during a class with Suddha Agarwaal",
-      caption: "Meditation & Calm",
+      src: "/images/class-strength-wide.jpg",
+      alt: "A large group of women practising breathwork together in Suddha Agarwaal's Ahmedabad class",
+      caption: "Breathwork & Calm",
     },
     {
       src: "/images/suddha-tree-pose-yellow.jpg",
