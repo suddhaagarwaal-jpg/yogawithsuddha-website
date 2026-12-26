@@ -60,7 +60,7 @@ export function MeetSuddhaCollage({
         >
           <CollagePhoto
             src={image1Url}
-            alt="Suddha Agarwaal standing calmly in white practice clothing"
+            alt="Suddha Agarwaal seated in white practice clothing"
             sizes="(max-width: 1024px) 92vw, 42vw"
           />
 
@@ -90,9 +90,9 @@ export function MeetSuddhaCollage({
           >
             <CollagePhoto
               src={image2Url}
-              alt="Suddha Agarwaal practising a standing stretch in class"
+              alt="Suddha Agarwaal's large Ahmedabad yoga class practising together"
               sizes="(max-width: 1024px) 42vw, 20vw"
-              position="object-[center_38%]"
+              position="object-center"
             />
           </motion.div>
         )}
