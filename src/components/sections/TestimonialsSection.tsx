@@ -680,6 +680,13 @@ function InstagramStudentWords({ compact = false }: { compact?: boolean }) {
           </div>
         </figure>
         <LocalReelVideo
+          videoSrc="/videos/testimonial-anita-bansal.mp4"
+          posterSrc="/images/testimonial-anita-bansal-poster.jpg"
+          reelUrl="https://www.instagram.com/reel/DhfaQO0suOb/"
+          title="Anita Bansal — Sardarsahar, Rajasthan, online student, 11 months"
+          caption="Anita Bansal, learning online for 11 months from Sardarsahar, Rajasthan, shares in her own words how her energy has increased and her days feel happier and more positive."
+        />
+        <LocalReelVideo
           videoSrc="/videos/testimonial-rashmi-soni.mp4"
           posterSrc="/images/testimonial-rashmi-soni-poster.jpg"
           reelUrl="https://www.instagram.com/reel/DhQST9ruFne/"
