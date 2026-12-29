@@ -29,6 +29,7 @@ import {
   TiltCard3D,
 } from "@/components/motion/MotionPrimitives";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { FreeDemoSection } from "@/components/sections/FreeDemoSection";
 import { LocalReelVideo } from "@/components/sections/LocalReelVideo";
 import { MeetSuddhaCollage } from "@/components/sections/MeetSuddhaCollage";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
@@ -430,6 +431,8 @@ export function HomePlatform({
           </div>
         </div>
       </section>
+
+      <FreeDemoSection />
 
       {/* Scroll-Reactive Kinetic Philosophy Track */}
       <KineticPhilosophyTrack
