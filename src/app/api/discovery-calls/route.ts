@@ -36,9 +36,9 @@ export async function POST(request: Request) {
       whatsappNumber: parsed.data.whatsappNumber,
       timezone: parsed.data.timezone,
       preferredSlot: parsed.data.preferredSlot,
-      preferredDate: parsed.data.preferredDate || null,
+      preferredDate: parsed.data.preferredDate || undefined,
       serviceInterest: parsed.data.serviceInterest,
-      goals: parsed.data.goals || null,
+      goals: parsed.data.goals || undefined,
     });
 
     const alert = await sendEnquiryAlert({
