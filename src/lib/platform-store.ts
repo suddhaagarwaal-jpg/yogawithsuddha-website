@@ -691,36 +691,48 @@ export async function createDiscoveryCallRecord(input: {
 }): Promise<{ record: DiscoveryCallRecord; persistedToDatabase: boolean }> {
   const reference = generateShortReference("CALL");
   const dbReady = await isDatabaseAvailable();
+  const fallbackRecord = (): DiscoveryCallRecord => ({
+    id: `call_${crypto.randomUUID()}`,
+    reference,
+    ...input,
+    preferredDate: input.preferredDate ?? null,
+    goals: input.goals ?? null,
+    status: "REQUESTED",
+    createdAt: new Date().toISOString(),
+  });
 
   if (!dbReady) {
-    const record: DiscoveryCallRecord = {
-      id: `call_${crypto.randomUUID()}`,
-      reference,
-      ...input,
-      preferredDate: input.preferredDate ?? null,
-      goals: input.goals ?? null,
-      status: "REQUESTED",
-      createdAt: new Date().toISOString(),
-    };
+const record = fallbackRecord();
     getPreviewState().discoveryCalls.unshift(record);
     return { record, persistedToDatabase: false };
   }
 
-  const created = await prisma.discoveryCall.create({
-    data: {
-      reference,
-      fullName: input.fullName,
-      email: input.email.toLowerCase(),
-      country: input.country,
-      whatsappCode: input.whatsappCode,
-      whatsappNumber: input.whatsappNumber,
-      timezone: input.timezone,
-      preferredSlot: input.preferredSlot,
-      preferredDate: input.preferredDate || null,
-      serviceInterest: input.serviceInterest,
-      goals: input.goals || null,
-    },
-  });
+  let created;
+  try {
+    created = await prisma.discoveryCall.create({
+      data: {
+        reference,
+        fullName: input.fullName,
+        email: input.email.toLowerCase(),
+        country: input.country,
+        whatsappCode: input.whatsappCode,
+        whatsappNumber: input.whatsappNumber,
+        timezone: input.timezone,
+        preferredSlot: input.preferredSlot,
+        preferredDate: input.preferredDate || null,
+        serviceInterest: input.serviceInterest,
+        goals: input.goals || null,
+      },
+    });
+  } catch (error) {
+    // Save failed after the connectivity probe passed. Report it honestly
+    // (persistedToDatabase: false) so the caller can alert by email or
+    // show the visitor a real error instead of a false success.
+    console.error("Discovery call database save failed:", error);
+    const record = fallbackRecord();
+    getPreviewState().discoveryCalls.unshift(record);
+    return { record, persistedToDatabase: false };
+  }
 
   return {
     record: {
@@ -752,34 +764,44 @@ export async function createEnquiryRecord(input: {
   const reference = generateShortReference("ENQ");
   const dbReady = await isDatabaseAvailable();
 
+  const fallbackRecord = (): EnquiryRecord => ({
+    id: `enq_${crypto.randomUUID()}`,
+    reference,
+    ...input,
+    status: "NEW",
+    createdAt: new Date().toISOString(),
+  });
+
   if (!dbReady) {
-    const record: EnquiryRecord = {
-      id: `enq_${crypto.randomUUID()}`,
-      reference,
-      ...input,
-      status: "NEW",
-      createdAt: new Date().toISOString(),
-    };
+    const record = fallbackRecord();
     getPreviewState().enquiries.unshift(record);
     return { record, persistedToDatabase: false };
   }
 
-  const created = await prisma.enquiry.create({
-    data: {
-      reference,
-      enquiryType: input.enquiryType,
-      fullName: input.fullName,
-      email: input.email.toLowerCase(),
-      phone: input.phone || null,
-      country: input.country || null,
-      organisation: input.organisation || null,
-      audienceSize: input.audienceSize || null,
-      deliveryMode: input.deliveryMode || null,
-      durationPreference: input.durationPreference || null,
-      moduleCategoriesJson: input.moduleCategories ?? [],
-      message: input.message,
-    },
-  });
+  let created;
+  try {
+    created = await prisma.enquiry.create({
+      data: {
+        reference,
+        enquiryType: input.enquiryType,
+        fullName: input.fullName,
+        email: input.email.toLowerCase(),
+        phone: input.phone || null,
+        country: input.country || null,
+        organisation: input.organisation || null,
+        audienceSize: input.audienceSize || null,
+        deliveryMode: input.deliveryMode || null,
+        durationPreference: input.durationPreference || null,
+        moduleCategoriesJson: input.moduleCategories ?? [],
+        message: input.message,
+      },
+    });
+  } catch (error) {
+    console.error("Enquiry database save failed:", error);
+    const record = fallbackRecord();
+    getPreviewState().enquiries.unshift(record);
+    return { record, persistedToDatabase: false };
+  }
 
   return {
     record: {
